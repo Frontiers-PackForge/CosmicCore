@@ -38,8 +38,8 @@ public final class CosmicCoverItems {
             .lang("Steam Conveyor")
             .onRegister(attach(new CoverPlaceBehavior(CosmicCovers.STEAM_CONVEYOR)))
             .onRegister(attach(new TooltipBehavior(lines -> {
-                lines.add(Component.translatable("item.cosmiccore.steam_conveyor.tooltip"));
-                lines.add(Component.translatable("cosmiccore.universal.tooltip.item_transfer_rate",
+                lines.tooltip(Component.translatable("item.cosmiccore.steam_conveyor.tooltip"));
+                lines.tooltip(Component.translatable("cosmiccore.universal.tooltip.item_transfer_rate",
                         CosmicCovers.STEAM_ITEM_TRANSFER_RATE));
             })))
             .tag(CustomTags.CONVEYOR_MODULES)
@@ -51,8 +51,8 @@ public final class CosmicCoverItems {
             .lang("Steam Pump")
             .onRegister(attach(new CoverPlaceBehavior(CosmicCovers.STEAM_PUMP)))
             .onRegister(attach(new TooltipBehavior(lines -> {
-                lines.add(Component.translatable("item.cosmiccore.steam_pump.tooltip"));
-                lines.add(Component.translatable("cosmiccore.universal.tooltip.fluid_transfer_rate",
+                lines.tooltip(Component.translatable("item.cosmiccore.steam_pump.tooltip"));
+                lines.tooltip(Component.translatable("cosmiccore.universal.tooltip.fluid_transfer_rate",
                         CosmicCovers.STEAM_FLUID_TRANSFER_RATE));
             })))
             .tag(CustomTags.ELECTRIC_PUMPS)
@@ -64,8 +64,8 @@ public final class CosmicCoverItems {
             .lang("Steam Robot Arm")
             .onRegister(attach(new CoverPlaceBehavior(CosmicCovers.STEAM_ROBOT_ARM)))
             .onRegister(attach(new TooltipBehavior(lines -> {
-                lines.add(Component.translatable("item.cosmiccore.steam_robot_arm.tooltip"));
-                lines.add(Component.translatable("cosmiccore.universal.tooltip.item_transfer_rate",
+                lines.tooltip(Component.translatable("item.cosmiccore.steam_robot_arm.tooltip"));
+                lines.tooltip(Component.translatable("cosmiccore.universal.tooltip.item_transfer_rate",
                         CosmicCovers.STEAM_ITEM_TRANSFER_RATE));
             })))
             .tag(CustomTags.ROBOT_ARMS)
@@ -77,8 +77,8 @@ public final class CosmicCoverItems {
             .lang("Steam Fluid Regulator")
             .onRegister(attach(new CoverPlaceBehavior(CosmicCovers.STEAM_FLUID_REGULATOR)))
             .onRegister(attach(new TooltipBehavior(lines -> {
-                lines.add(Component.translatable("item.cosmiccore.steam_fluid_regulator.tooltip"));
-                lines.add(Component.translatable("cosmiccore.universal.tooltip.fluid_transfer_rate",
+                lines.tooltip(Component.translatable("item.cosmiccore.steam_fluid_regulator.tooltip"));
+                lines.tooltip(Component.translatable("cosmiccore.universal.tooltip.fluid_transfer_rate",
                         CosmicCovers.STEAM_FLUID_TRANSFER_RATE));
             })))
             .tag(CustomTags.FLUID_REGULATORS)

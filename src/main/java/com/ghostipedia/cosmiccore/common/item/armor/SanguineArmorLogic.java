@@ -7,9 +7,7 @@ import com.gregtechceu.gtceu.api.capability.IElectricItem;
 import com.gregtechceu.gtceu.api.item.armor.ArmorLogicSuite;
 import com.gregtechceu.gtceu.api.item.armor.ArmorUtils;
 import com.gregtechceu.gtceu.api.item.datacomponents.GTArmor;
-import com.gregtechceu.gtceu.common.data.GTItems;
 import com.gregtechceu.gtceu.common.data.item.GTDataComponents;
-import com.gregtechceu.gtceu.core.IFireImmuneEntity;
 import com.gregtechceu.gtceu.utils.input.SyncedKeyMappings;
 
 import net.minecraft.client.gui.GuiGraphics;
@@ -73,10 +71,6 @@ public abstract class SanguineArmorLogic extends ArmorLogicSuite {
         byte runningTimer = data.runningTimer();
         byte boostedJumpTimer = data.boostedJumpTimer();
 
-        if (!player.getItemBySlot(EquipmentSlot.CHEST).is(GTItems.QUANTUM_CHESTPLATE.get())) {
-            if (!level.isClientSide) ((IFireImmuneEntity) player).gtceu$setFireImmune(false);
-        }
-
         boolean ret = false;
         if (type == ArmorItem.Type.HELMET) {
 
@@ -121,9 +115,6 @@ public abstract class SanguineArmorLogic extends ArmorLogicSuite {
 
             data.nightVisionTimer(nightVisionTimer);
             data.toggleTimer(toggleTimer);
-        } else if (type == ArmorItem.Type.CHESTPLATE && !player.fireImmune()) {
-            ((IFireImmuneEntity) player).gtceu$setFireImmune(true);
-            if (player.isOnFire()) player.extinguishFire();
         } else if (type == ArmorItem.Type.LEGGINGS) {
             boolean canUseEnergy = item.canUse(energyPerUse / 100);
             boolean sprinting = SyncedKeyMappings.VANILLA_FORWARD.isKeyDown(player) && player.isSprinting();

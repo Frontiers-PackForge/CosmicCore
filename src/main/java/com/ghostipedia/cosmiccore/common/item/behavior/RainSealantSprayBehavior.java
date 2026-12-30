@@ -6,7 +6,7 @@ import com.gregtechceu.gtceu.api.machine.MetaMachine;
 import com.gregtechceu.gtceu.common.data.GTItems;
 import com.gregtechceu.gtceu.common.data.GTSoundEntries;
 import com.gregtechceu.gtceu.common.item.behavior.ColorSprayBehaviour;
-import com.gregtechceu.gtceu.data.lang.LangHandler;
+import com.gregtechceu.gtceu.utils.lang.LangUtil;
 
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionResult;
@@ -20,7 +20,7 @@ import java.util.List;
 public final class RainSealantSprayBehavior extends ColorSprayBehaviour {
 
     public RainSealantSprayBehavior() {
-        super(GTItems.SPRAY_EMPTY::asStack, 256, -1);
+        super(GTItems.SPRAY_EMPTY::asStack, 256, null);
     }
 
     @Override
@@ -53,7 +53,7 @@ public final class RainSealantSprayBehavior extends ColorSprayBehaviour {
 
     @Override
     public void appendHoverText(ItemStack stack, Item.TooltipContext context, List<Component> lines, TooltipFlag flag) {
-        lines.addAll(LangHandler.getMultiLang("cosmiccore.sealant.tooltip"));
+        lines.addAll(LangUtil.getListMultiLang("cosmiccore.sealant.tooltip"));
         lines.add(Component.translatable("behaviour.paintspray.uses", getUsesLeft(stack)));
     }
 }

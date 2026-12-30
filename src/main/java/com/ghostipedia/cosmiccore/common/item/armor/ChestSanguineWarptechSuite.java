@@ -12,7 +12,6 @@ import com.gregtechceu.gtceu.api.capability.GTCapabilityHelper;
 import com.gregtechceu.gtceu.api.capability.IElectricItem;
 import com.gregtechceu.gtceu.api.item.armor.ArmorUtils;
 import com.gregtechceu.gtceu.common.item.armor.IJetpack;
-import com.gregtechceu.gtceu.core.IFireImmuneEntity;
 import com.gregtechceu.gtceu.utils.GTUtil;
 import com.gregtechceu.gtceu.utils.input.SyncedKeyMappings;
 
@@ -144,11 +143,6 @@ public class ChestSanguineWarptechSuite extends SanguineArmorLogic implements IJ
 
         if (toggleTimer > 0) toggleTimer--;
         data.putByte("toggleTimer", toggleTimer);
-
-        if (type == ArmorItem.Type.CHESTPLATE && !player.fireImmune()) {
-            ((IFireImmuneEntity) player).gtceu$setFireImmune(true);
-            if (player.isOnFire()) player.extinguishFire();
-        }
 
         // Smart Flight
         Abilities abilities = player.getAbilities();

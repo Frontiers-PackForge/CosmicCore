@@ -139,13 +139,13 @@ public class CosmicItems {
             .model((context, provider) -> provider.withExistingParent(context.getName(),
                     CosmicCore.id("item/unique/leyline_orrery")))
             .onRegister(attach(new TooltipBehavior(list -> {
-                list.add(Component.translatable("item.cosmiccore.orrery_desc.tooltip.0"));
-                list.add(Component.translatable("item.cosmiccore.orrery_desc.tooltip.1"));
-                list.add(Component.translatable("item.cosmiccore.orrery_desc.tooltip.2"));
-                list.add(Component.translatable("item.cosmiccore.orrery_desc.tooltip.3"));
-                list.add(Component.translatable("item.cosmiccore.orrery_desc.tooltip.4"));
-                list.add(Component.translatable("item.cosmiccore.orrery_desc.tooltip.5"));
-                list.add(Component.translatable("item.cosmiccore.orrery_desc.tooltip.6"));
+                list.tooltip(Component.translatable("item.cosmiccore.orrery_desc.tooltip.0"));
+                list.tooltip(Component.translatable("item.cosmiccore.orrery_desc.tooltip.1"));
+                list.tooltip(Component.translatable("item.cosmiccore.orrery_desc.tooltip.2"));
+                list.tooltip(Component.translatable("item.cosmiccore.orrery_desc.tooltip.3"));
+                list.tooltip(Component.translatable("item.cosmiccore.orrery_desc.tooltip.4"));
+                list.tooltip(Component.translatable("item.cosmiccore.orrery_desc.tooltip.5"));
+                list.tooltip(Component.translatable("item.cosmiccore.orrery_desc.tooltip.6"));
             })))
             .register();
 
@@ -223,7 +223,7 @@ public class CosmicItems {
             .item("firmament_ascent_ritual", ComponentItem::new)
             .lang("Ascension to the Firmament")
             .properties(p -> p.stacksTo(1).rarity(Rarity.UNCOMMON))
-            .onRegister(attach(new TooltipBehavior(lines -> lines.add(
+            .onRegister(attach(new TooltipBehavior(lines -> lines.tooltip(
                     Component.translatable("item.cosmiccore.firmament_ascent_ritual.tooltip")))))
             .model(NonNullBiConsumer.noop())
             .register();
@@ -1506,8 +1506,8 @@ public class CosmicItems {
                     .addEffect(() -> new MobEffectInstance(MobEffects.UNLUCK, 10, 5), 1.0F)
                     .addEffect(() -> new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 10, 1), 1.0F),
                     new TooltipBehavior(list -> {
-                        list.add(Component.translatable("item.cosmiccore.the_one_ring.tooltip.0"));
-                        list.add(Component.translatable("item.cosmiccore.the_one_ring.tooltip.1"));
+                        list.tooltip(Component.translatable("item.cosmiccore.the_one_ring.tooltip.0"));
+                        list.tooltip(Component.translatable("item.cosmiccore.the_one_ring.tooltip.1"));
                     })))
             .register();
     // public static final ItemEntry<ComponentItem> PARADOX_ECHOS = REGISTRATE.item("paradox_harmonics",
@@ -1540,7 +1540,7 @@ public class CosmicItems {
             .lang("Space Radio")
             .properties(p -> p.stacksTo(1).fireResistant())
             .onRegister(attach(new TooltipBehavior(list -> {
-                list.add(Component.translatable("item.cosmiccore.space_radio.tooltip"));
+                list.tooltip(Component.translatable("item.cosmiccore.space_radio.tooltip"));
             })))
             .register();
 
@@ -1550,7 +1550,7 @@ public class CosmicItems {
             .model((ctx, prov) -> prov.generated(ctx, CosmicCore.id("item/simple_rebreather_module")))
             .properties(p -> p.stacksTo(1).fireResistant())
             .onRegister(attach(new TooltipBehavior(list -> {
-                list.add(Component.translatable("item.cosmiccore.simple_rebreather.tooltip"));
+                list.tooltip(Component.translatable("item.cosmiccore.simple_rebreather.tooltip"));
             })))
             .register();
 
@@ -1560,7 +1560,7 @@ public class CosmicItems {
             .model((ctx, prov) -> prov.generated(ctx, CosmicCore.id("item/advanced_rebreather_module")))
             .properties(p -> p.stacksTo(1).fireResistant())
             .onRegister(attach(new TooltipBehavior(list -> {
-                list.add(Component.translatable("item.cosmiccore.pressurized_rebreather.tooltip"));
+                list.tooltip(Component.translatable("item.cosmiccore.pressurized_rebreather.tooltip"));
             })))
             .register();
 
@@ -1569,7 +1569,7 @@ public class CosmicItems {
             .lang("Palms of the Globestrider")
             .properties(p -> p.stacksTo(1))
             .onRegister(attach(new TooltipBehavior(list -> {
-                list.add(Component.translatable("item.cosmiccore.palms_of_the_globestrider.tooltip"));
+                list.tooltip(Component.translatable("item.cosmiccore.palms_of_the_globestrider.tooltip"));
             })))
             .register();
 
@@ -1887,11 +1887,11 @@ public class CosmicItems {
                     ResourceLocation.fromNamespaceAndPath(CosmicCore.MOD_ID, "block/iris/rnd/tentacle_halo"), true,
                     false)))
             .onRegister(attach(new TooltipBehavior(lines -> {
-                lines.add(Component.literal(StringUtil
+                lines.tooltip(Component.literal(StringUtil
                         .rainbowDancing(Component.translatable("cosmiccore.circuit.lore.tier.max.0").getString())));
-                lines.add(Component.translatable("cosmiccore.circuit.lore.tier.max.1"));
-                lines.add(Component.translatable("cosmiccore.circuit.lore.tier.max.2"));
-                lines.add(Component.translatable("cosmiccore.circuit.lore.tier.max.3"));
+                lines.tooltip(Component.translatable("cosmiccore.circuit.lore.tier.max.1"));
+                lines.tooltip(Component.translatable("cosmiccore.circuit.lore.tier.max.2"));
+                lines.tooltip(Component.translatable("cosmiccore.circuit.lore.tier.max.3"));
 
             })))
             .defaultModel()
@@ -1904,7 +1904,7 @@ public class CosmicItems {
             .lang("Wicked Essence")
             .properties(p -> p.stacksTo(64))
             .onRegister(attach(new TooltipBehavior(lines -> {
-                lines.add(Component.literal(StringUtil
+                lines.tooltip(Component.literal(StringUtil
                         .goldFlicker(Component.translatable("cosmiccore.lore.broken_virtue.0").getString())));
             })))
             .defaultModel()
@@ -1915,7 +1915,7 @@ public class CosmicItems {
             .lang("Â§6Aberrant Essence")
             .properties(p -> p.stacksTo(64))
             .onRegister(attach(new TooltipBehavior(lines -> {
-                lines.add(Component.literal(StringUtil
+                lines.tooltip(Component.literal(StringUtil
                         .midnightOscillation(Component.translatable("cosmiccore.lore.broken_virtue.1").getString())));
             })))
             .defaultModel()
@@ -2016,7 +2016,7 @@ public class CosmicItems {
                                     ConfigHolder.INSTANCE.tools.voltageTierAdvQuarkTech)))
             // TODO(stellaris): AA ModItemTags (SPACE_SUITS/FREEZE/HEAT) dropped with Ad Astra; oxygen-tank sub-feature
             // removed (now plain armor)
-            .tag(CosmicItemTags.QUARKTECH_SPACE_SUITE)
+            .tag(CosmicItemTags.QUARKTECH_SPACE_SUITE, CustomTags.FIRE_IMMUNE_WEARABLES)
             .lang("Sanguine WarpTech Gravplate")
             .properties(p -> p.rarity(Rarity.EPIC))
             .register();
@@ -2053,7 +2053,7 @@ public class CosmicItems {
             .properties(p -> p.stacksTo(64))
             .tag(CustomTags.LV_CIRCUITS)
             .onRegister(attach(new TooltipBehavior(tooltips -> {
-                tooltips.add(Component.translatable("cosmiccore.omnia_circuit.lv"));
+                tooltips.tooltip(Component.translatable("cosmiccore.omnia_circuit.lv"));
             })))
             .defaultModel()
             .register();
@@ -2063,7 +2063,7 @@ public class CosmicItems {
             .properties(p -> p.stacksTo(64))
             .tag(CustomTags.MV_CIRCUITS)
             .onRegister(attach(new TooltipBehavior(tooltips -> {
-                tooltips.add(Component.translatable("cosmiccore.omnia_circuit.mv"));
+                tooltips.tooltip(Component.translatable("cosmiccore.omnia_circuit.mv"));
             })))
             .defaultModel()
             .register();
@@ -2073,7 +2073,7 @@ public class CosmicItems {
             .properties(p -> p.stacksTo(64))
             .tag(CustomTags.HV_CIRCUITS)
             .onRegister(attach(new TooltipBehavior(tooltips -> {
-                tooltips.add(Component.translatable("cosmiccore.omnia_circuit.hv"));
+                tooltips.tooltip(Component.translatable("cosmiccore.omnia_circuit.hv"));
             })))
             .defaultModel()
             .register();
@@ -2083,7 +2083,7 @@ public class CosmicItems {
             .properties(p -> p.stacksTo(64))
             .tag(CustomTags.EV_CIRCUITS)
             .onRegister(attach(new TooltipBehavior(tooltips -> {
-                tooltips.add(Component.translatable("cosmiccore.omnia_circuit.ev"));
+                tooltips.tooltip(Component.translatable("cosmiccore.omnia_circuit.ev"));
             })))
             .defaultModel()
             .register();
@@ -2093,7 +2093,7 @@ public class CosmicItems {
             .properties(p -> p.stacksTo(64))
             .tag(CustomTags.IV_CIRCUITS)
             .onRegister(attach(new TooltipBehavior(tooltips -> {
-                tooltips.add(Component.translatable("cosmiccore.omnia_circuit.iv"));
+                tooltips.tooltip(Component.translatable("cosmiccore.omnia_circuit.iv"));
             })))
             .defaultModel()
             .register();
@@ -2103,7 +2103,7 @@ public class CosmicItems {
             .properties(p -> p.stacksTo(64))
             .tag(CustomTags.LuV_CIRCUITS)
             .onRegister(attach(new TooltipBehavior(tooltips -> {
-                tooltips.add(Component.translatable("cosmiccore.omnia_circuit.luv"));
+                tooltips.tooltip(Component.translatable("cosmiccore.omnia_circuit.luv"));
             })))
             .defaultModel()
             .register();
@@ -2113,7 +2113,7 @@ public class CosmicItems {
             .properties(p -> p.stacksTo(64))
             .tag(CustomTags.ZPM_CIRCUITS)
             .onRegister(attach(new TooltipBehavior(tooltips -> {
-                tooltips.add(Component.translatable("cosmiccore.omnia_circuit.zpm"));
+                tooltips.tooltip(Component.translatable("cosmiccore.omnia_circuit.zpm"));
             })))
             .defaultModel()
             .register();
@@ -2123,7 +2123,7 @@ public class CosmicItems {
             .properties(p -> p.stacksTo(64))
             .tag(CustomTags.UV_CIRCUITS)
             .onRegister(attach(new TooltipBehavior(tooltips -> {
-                tooltips.add(Component.translatable("cosmiccore.omnia_circuit.uv"));
+                tooltips.tooltip(Component.translatable("cosmiccore.omnia_circuit.uv"));
             })))
             .defaultModel()
             .register();
@@ -2133,7 +2133,7 @@ public class CosmicItems {
             .tag(CustomTags.UHV_CIRCUITS)
             .properties(p -> p.stacksTo(64))
             .onRegister(attach(new TooltipBehavior(tooltips -> {
-                tooltips.add(Component.translatable("cosmiccore.omnia_circuit.uhv"));
+                tooltips.tooltip(Component.translatable("cosmiccore.omnia_circuit.uhv"));
             })))
             .defaultModel()
             .register();
@@ -2143,7 +2143,7 @@ public class CosmicItems {
             .tag(CustomTags.UEV_CIRCUITS)
             .properties(p -> p.stacksTo(64))
             .onRegister(attach(new TooltipBehavior(tooltips -> {
-                tooltips.add(Component.translatable("cosmiccore.omnia_circuit.uev"));
+                tooltips.tooltip(Component.translatable("cosmiccore.omnia_circuit.uev"));
             })))
             .defaultModel()
             .register();
@@ -2153,7 +2153,7 @@ public class CosmicItems {
             .tag(CustomTags.UIV_CIRCUITS)
             .properties(p -> p.stacksTo(64))
             .onRegister(attach(new TooltipBehavior(tooltips -> {
-                tooltips.add(Component.translatable("cosmiccore.omnia_circuit.uiv"));
+                tooltips.tooltip(Component.translatable("cosmiccore.omnia_circuit.uiv"));
             })))
             .defaultModel()
             .register();
@@ -2163,7 +2163,7 @@ public class CosmicItems {
             .tag(CustomTags.UXV_CIRCUITS)
             .properties(p -> p.stacksTo(64))
             .onRegister(attach(new TooltipBehavior(tooltips -> {
-                tooltips.add(Component.translatable("cosmiccore.omnia_circuit.uxv"));
+                tooltips.tooltip(Component.translatable("cosmiccore.omnia_circuit.uxv"));
             })))
             .defaultModel()
             .register();
@@ -2173,7 +2173,7 @@ public class CosmicItems {
             .tag(CustomTags.OpV_CIRCUITS)
             .properties(p -> p.stacksTo(64))
             .onRegister(attach(new TooltipBehavior(tooltips -> {
-                tooltips.add(Component.translatable("cosmiccore.omnia_circuit.opv"));
+                tooltips.tooltip(Component.translatable("cosmiccore.omnia_circuit.opv"));
             })))
             .defaultModel()
             .register();
@@ -2182,9 +2182,9 @@ public class CosmicItems {
             .lang("Rune Slate [Arklys]")
             .properties(p -> p.stacksTo(64))
             .onRegister(attach(new TooltipBehavior(tooltips -> {
-                tooltips.add(Component.translatable("cosmiccore.arklys.1"));
-                tooltips.add(Component.translatable("cosmiccore.arklys.2"));
-                tooltips.add(Component.translatable("cosmiccore.rune_vague"));
+                tooltips.tooltip(Component.translatable("cosmiccore.arklys.1"));
+                tooltips.tooltip(Component.translatable("cosmiccore.arklys.2"));
+                tooltips.tooltip(Component.translatable("cosmiccore.rune_vague"));
             })))
             .defaultModel()
             .register();
@@ -2193,9 +2193,9 @@ public class CosmicItems {
             .lang("Rune Slate [Tylomir]")
             .properties(p -> p.stacksTo(64))
             .onRegister(attach(new TooltipBehavior(tooltips -> {
-                tooltips.add(Component.translatable("cosmiccore.tylomir.1"));
-                tooltips.add(Component.translatable("cosmiccore.tylomir.2"));
-                tooltips.add(Component.translatable("cosmiccore.rune_vague"));
+                tooltips.tooltip(Component.translatable("cosmiccore.tylomir.1"));
+                tooltips.tooltip(Component.translatable("cosmiccore.tylomir.2"));
+                tooltips.tooltip(Component.translatable("cosmiccore.rune_vague"));
             })))
             .defaultModel()
             .register();
@@ -2204,9 +2204,9 @@ public class CosmicItems {
             .lang("Rune Slate [Khoruth]")
             .properties(p -> p.stacksTo(64))
             .onRegister(attach(new TooltipBehavior(tooltips -> {
-                tooltips.add(Component.translatable("cosmiccore.khoruth.1"));
-                tooltips.add(Component.translatable("cosmiccore.khoruth.2"));
-                tooltips.add(Component.translatable("cosmiccore.rune_vague"));
+                tooltips.tooltip(Component.translatable("cosmiccore.khoruth.1"));
+                tooltips.tooltip(Component.translatable("cosmiccore.khoruth.2"));
+                tooltips.tooltip(Component.translatable("cosmiccore.rune_vague"));
             })))
             .defaultModel()
             .register();
@@ -2215,9 +2215,9 @@ public class CosmicItems {
             .lang("Rune Slate [Zelothar]")
             .properties(p -> p.stacksTo(64))
             .onRegister(attach(new TooltipBehavior(tooltips -> {
-                tooltips.add(Component.translatable("cosmiccore.zelothar.1"));
-                tooltips.add(Component.translatable("cosmiccore.zelothar.2"));
-                tooltips.add(Component.translatable("cosmiccore.rune_vague"));
+                tooltips.tooltip(Component.translatable("cosmiccore.zelothar.1"));
+                tooltips.tooltip(Component.translatable("cosmiccore.zelothar.2"));
+                tooltips.tooltip(Component.translatable("cosmiccore.rune_vague"));
             })))
             .defaultModel()
             .register();
@@ -2226,9 +2226,9 @@ public class CosmicItems {
             .lang("Rune Slate [Tenura]")
             .properties(p -> p.stacksTo(64))
             .onRegister(attach(new TooltipBehavior(tooltips -> {
-                tooltips.add(Component.translatable("cosmiccore.tenura.1"));
-                tooltips.add(Component.translatable("cosmiccore.tenura.2"));
-                tooltips.add(Component.translatable("cosmiccore.rune_vague"));
+                tooltips.tooltip(Component.translatable("cosmiccore.tenura.1"));
+                tooltips.tooltip(Component.translatable("cosmiccore.tenura.2"));
+                tooltips.tooltip(Component.translatable("cosmiccore.rune_vague"));
             })))
             .defaultModel()
             .register();
@@ -2238,9 +2238,9 @@ public class CosmicItems {
             .lang("Rune Slate [Valdris]")
             .properties(p -> p.stacksTo(64))
             .onRegister(attach(new TooltipBehavior(tooltips -> {
-                tooltips.add(Component.translatable("cosmiccore.valdris.1"));
-                tooltips.add(Component.translatable("cosmiccore.valdris.2"));
-                tooltips.add(Component.translatable("cosmiccore.rune_vague"));
+                tooltips.tooltip(Component.translatable("cosmiccore.valdris.1"));
+                tooltips.tooltip(Component.translatable("cosmiccore.valdris.2"));
+                tooltips.tooltip(Component.translatable("cosmiccore.rune_vague"));
             })))
             .defaultModel()
             .register();
@@ -2250,11 +2250,11 @@ public class CosmicItems {
             .lang("Rune Conjunction [Valkruth]")
             .properties(p -> p.stacksTo(64))
             .onRegister(attach(new TooltipBehavior(tooltips -> {
-                tooltips.add(Component.translatable("cosmiccore.conjuct_valkruth.1"));
-                tooltips.add(Component.translatable("cosmiccore.conjuct_valkruth.2"));
-                tooltips.add(Component.translatable("cosmiccore.conjuct_valkruth_emotion.1"));
-                tooltips.add(Component.translatable("cosmiccore.rune_emotion_weak.1"));
-                tooltips.add(Component.translatable("cosmiccore.rune_emotion_weak.2"));
+                tooltips.tooltip(Component.translatable("cosmiccore.conjuct_valkruth.1"));
+                tooltips.tooltip(Component.translatable("cosmiccore.conjuct_valkruth.2"));
+                tooltips.tooltip(Component.translatable("cosmiccore.conjuct_valkruth_emotion.1"));
+                tooltips.tooltip(Component.translatable("cosmiccore.rune_emotion_weak.1"));
+                tooltips.tooltip(Component.translatable("cosmiccore.rune_emotion_weak.2"));
             })))
             .defaultModel()
             .register();
@@ -2264,11 +2264,11 @@ public class CosmicItems {
             .lang("Rune Conjunction [Kholys]")
             .properties(p -> p.stacksTo(64))
             .onRegister(attach(new TooltipBehavior(tooltips -> {
-                tooltips.add(Component.translatable("cosmiccore.conjuct_kholys.1"));
-                tooltips.add(Component.translatable("cosmiccore.conjuct_kholys.2"));
-                tooltips.add(Component.translatable("cosmiccore.conjuct_kholys_emotion.1"));
-                tooltips.add(Component.translatable("cosmiccore.rune_emotion_weak.1"));
-                tooltips.add(Component.translatable("cosmiccore.rune_emotion_weak.2"));
+                tooltips.tooltip(Component.translatable("cosmiccore.conjuct_kholys.1"));
+                tooltips.tooltip(Component.translatable("cosmiccore.conjuct_kholys.2"));
+                tooltips.tooltip(Component.translatable("cosmiccore.conjuct_kholys_emotion.1"));
+                tooltips.tooltip(Component.translatable("cosmiccore.rune_emotion_weak.1"));
+                tooltips.tooltip(Component.translatable("cosmiccore.rune_emotion_weak.2"));
             })))
             .defaultModel()
             .register();
@@ -2278,11 +2278,11 @@ public class CosmicItems {
             .lang("Rune Conjunction [Arklythar]")
             .properties(p -> p.stacksTo(64))
             .onRegister(attach(new TooltipBehavior(tooltips -> {
-                tooltips.add(Component.translatable("cosmiccore.conjuct_arklythar.1"));
-                tooltips.add(Component.translatable("cosmiccore.conjuct_arklythar.2"));
-                tooltips.add(Component.translatable("cosmiccore.conjuct_arklythar_emotion.1"));
-                tooltips.add(Component.translatable("cosmiccore.rune_emotion_weak.1"));
-                tooltips.add(Component.translatable("cosmiccore.rune_emotion_weak.2"));
+                tooltips.tooltip(Component.translatable("cosmiccore.conjuct_arklythar.1"));
+                tooltips.tooltip(Component.translatable("cosmiccore.conjuct_arklythar.2"));
+                tooltips.tooltip(Component.translatable("cosmiccore.conjuct_arklythar_emotion.1"));
+                tooltips.tooltip(Component.translatable("cosmiccore.rune_emotion_weak.1"));
+                tooltips.tooltip(Component.translatable("cosmiccore.rune_emotion_weak.2"));
             })))
             .defaultModel()
             .register();
@@ -2293,7 +2293,7 @@ public class CosmicItems {
             .tag()
             .properties(p -> p.stacksTo(64))
             .onRegister(attach(new TooltipBehavior(tooltips -> {
-                tooltips.add(Component.translatable("item.cosmiccore.portable_gravity_core.tooltip"));
+                tooltips.tooltip(Component.translatable("item.cosmiccore.portable_gravity_core.tooltip"));
             })))
             .defaultModel()
             .register();
@@ -2932,7 +2932,7 @@ public class CosmicItems {
             @Override
             public Component getItemName(ItemStack stack) {
                 Component prefix = FluidUtil.getFluidContained(stack).map(FluidStack::getDisplayName)
-                        .orElse(Component.translatable("gtceu.fluid.empty"));
+                        .orElse(Component.translatable("common.gtceu.empty"));
                 return Component.translatable(stack.getDescriptionId(), prefix);
             }
         };

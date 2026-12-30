@@ -56,7 +56,7 @@ public final class UtilityArmorModule extends ItemModule {
     @Override
     public Component getInfo() {
         return Component.translatable(role == Role.PDA ? "cosmiccore.wireless_pda.tooltip.bind" :
-                "tooltip.gtceu.armor.trait.fall");
+                "tooltip.gtceu.armor.trait.fall_protection");
     }
 
     @Override
