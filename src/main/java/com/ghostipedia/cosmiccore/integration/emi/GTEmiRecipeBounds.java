@@ -1,5 +1,7 @@
 package com.ghostipedia.cosmiccore.integration.emi;
 
+import com.ghostipedia.cosmiccore.common.machine.generator.GeneratorFuelGrades;
+
 import com.gregtechceu.gtceu.api.capability.recipe.CWURecipeCapability;
 import com.gregtechceu.gtceu.api.capability.recipe.EURecipeCapability;
 import com.gregtechceu.gtceu.api.capability.recipe.FluidRecipeCapability;
@@ -57,6 +59,7 @@ public final class GTEmiRecipeBounds {
 
     private static Bounds tryEstimate(GTRecipe recipe) {
         GTRecipeType recipeType = recipe.getType();
+        if (GeneratorFuelGrades.isGradedRecipeType(recipeType.id)) return null;
         GTRecipeTypeUILayout layout = recipeType.getUiLayout();
         if (layout == null || !recipe.conditions.isEmpty() || !layout.getRecipeUIModifiers().isEmpty() ||
                 layout.getCustomUIBuilder() != null || !hasDefaultProgressSupplier(layout) ||

@@ -28,12 +28,8 @@ public abstract class FuelGradeRecipeViewerMixin {
         }
         widget.textComponents.child(new TextWidget<>(Text.lang("cosmiccore.fuel_grade.label", grade,
                 GTValues.VN[grade])).color(0xFF404040));
-        widget.textComponents.child(new TextWidget<>(Text.lang("cosmiccore.fuel_grade.normal",
-                GTValues.VN[grade])).color(0xFF404040));
         widget.textComponents.child(new TextWidget<>(Text.lang("cosmiccore.fuel_grade.migration_density",
                 GTValues.VN[grade + 1])).color(0xFF404040));
-        widget.textComponents.child(new TextWidget<>(Text.lang("cosmiccore.fuel_grade.migration_power",
-                GTValues.VN[grade + 1], GTValues.VN[grade])).color(0xFF404040));
         widget.textComponents.child(new TextWidget<>(Text.lang("cosmiccore.fuel_grade.cutoff",
                 GTValues.VN[grade + 2])).color(0xFFAA3333));
     }
