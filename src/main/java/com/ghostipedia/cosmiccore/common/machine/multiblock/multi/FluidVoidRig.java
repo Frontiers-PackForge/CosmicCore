@@ -30,7 +30,7 @@ public class FluidVoidRig {
     public final static MachineEntry<MultiblockMachineDefinition> VOID_MINER = REGISTRATE
             .multiblock("void_fluid_rig",
                     VoidFluidDrillMachine::new)
-            .langValue("§cVoid Fluid Rig")
+            .lang("§cVoid Fluid Rig")
             .rotationState(RotationState.NON_Y_AXIS)
             .recipeType(CosmicRecipeTypes.VOID_MINER)
             .appearanceBlock(GILDED_PTHANTERUM_CASING)

@@ -28,7 +28,7 @@ public class VileFissionReactor {
     public final static MachineEntry<MultiblockMachineDefinition> VILE_FISSION_REACTOR = REGISTRATE
             .multiblock("vile_fission",
                     WorkableElectricMultiblockMachine::new)
-            .langValue("§cFestering Fission Reactor")
+            .lang("§cFestering Fission Reactor")
             .rotationState(RotationState.NON_Y_AXIS)
             .recipeType(CosmicRecipeTypes.VILE_FISSION)
             .appearanceBlock(HIGH_TEMP_FISSION_CASING)

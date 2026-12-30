@@ -24,7 +24,7 @@ public class LARVA {
 
     public final static MachineEntry<MultiblockMachineDefinition> LARVA = REGISTRATE
             .multiblock("larva", LarvaMachine::new)
-            .langValue("Logistic Asteroid Reclamation and Valuing Assembly [LARVA]")
+            .lang("Logistic Asteroid Reclamation and Valuing Assembly [LARVA]")
             .rotationState(RotationState.NON_Y_AXIS)
             .recipeType(GTRecipeTypes.DUMMY_RECIPES)
             .recipeModifier(RecipeModifier.NO_MODIFIER)

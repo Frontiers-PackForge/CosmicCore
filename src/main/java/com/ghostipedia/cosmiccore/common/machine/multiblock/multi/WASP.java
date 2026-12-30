@@ -25,7 +25,7 @@ public class WASP {
 
     public final static MachineEntry<MultiblockMachineDefinition> WASP = REGISTRATE
             .multiblock("wasp", WorkableElectricMultiblockMachine::new)
-            .langValue("Wide Asteroid Separation Platform [WASP]")
+            .lang("Wide Asteroid Separation Platform [WASP]")
             .rotationState(RotationState.NON_Y_AXIS)
             .recipeType(CosmicRecipeTypes.WASP_RECIPES)
             .recipeModifier(CosmicRecipeModifiers::asteroidYieldModifier)

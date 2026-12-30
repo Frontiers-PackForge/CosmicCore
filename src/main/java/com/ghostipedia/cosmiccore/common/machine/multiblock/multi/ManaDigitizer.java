@@ -30,7 +30,7 @@ public class ManaDigitizer {
     public final static MachineEntry<MultiblockMachineDefinition> BOTANICAL_SIMULATION_COMPLEX = REGISTRATE
             .multiblock("botanical_simulation_complex",
                     WorkableElectricMultiblockMachine::new)
-            .langValue("§aBotanical Simulation Complex")
+            .lang("§aBotanical Simulation Complex")
             .rotationState(RotationState.NON_Y_AXIS)
             .recipeTypes(CosmicRecipeTypes.MANA_DIGITIZER, CosmicRecipeTypes.MANA_FLUIDIZER)
             .appearanceBlock(CYCLOZINE_CHEMICALLY_REPELLING_CASING)

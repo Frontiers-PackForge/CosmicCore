@@ -58,7 +58,7 @@ public final class BloomwyrmSystem {
 
     public static final MachineEntry<MultiblockMachineDefinition> BLOOMWYRM_HEART = REGISTRATE
             .multiblock("bloomwyrm_heart", BloomwyrmHeartMachine::new)
-            .langValue("Bloomwyrm Heart")
+            .lang("Bloomwyrm Heart")
             .tooltips(
                     Component.translatable("cosmiccore.machine.bloomwyrm_heart.tooltip.0"),
                     Component.translatable("cosmiccore.machine.bloomwyrm_heart.tooltip.1"),
@@ -123,7 +123,7 @@ public final class BloomwyrmSystem {
 
     public static final MachineEntry<MultiblockMachineDefinition> ABYSSAL_CULTURE_VAT = REGISTRATE
             .multiblock("abyssal_culture_vat", AbyssalCultureVatMachine::new)
-            .langValue("Abyssal Culture Vat")
+            .lang("Abyssal Culture Vat")
             .tooltips(
                     Component.translatable("cosmiccore.machine.abyssal_culture_vat.tooltip.0"),
                     Component.translatable("cosmiccore.machine.abyssal_culture_vat.tooltip.1"))
@@ -155,7 +155,7 @@ public final class BloomwyrmSystem {
 
     public static final MachineEntry<MultiblockMachineDefinition> BIOMELD_VIVARIUM = REGISTRATE
             .multiblock("biomeld_vivarium", BiomeldVivariumMachine::new)
-            .langValue("Biomeld Vivarium")
+            .lang("Biomeld Vivarium")
             .tooltips(
                     Component.translatable("cosmiccore.machine.biomeld_vivarium.tooltip.0"),
                     Component.translatable("cosmiccore.machine.biomeld_vivarium.tooltip.1"),
@@ -199,7 +199,7 @@ public final class BloomwyrmSystem {
 
     public static final MachineEntry<MultiblockMachineDefinition> SCULK_BIOCHAMBER = REGISTRATE
             .multiblock("sculk_biochamber", SculkBiochamberMachine::new)
-            .langValue("Sculk Biochamber")
+            .lang("Sculk Biochamber")
             .tooltips(
                     Component.translatable("cosmiccore.machine.sculk_biochamber.tooltip.0"),
                     Component.translatable("cosmiccore.machine.sculk_biochamber.tooltip.1"),
@@ -233,7 +233,7 @@ public final class BloomwyrmSystem {
 
     public static final MachineEntry<MultiblockMachineDefinition> BIOMANA_DIGESTOR = REGISTRATE
             .multiblock("biomana_digestor", BiomanaDigestorMachine::new)
-            .langValue("Biomana Digestor")
+            .lang("Biomana Digestor")
             .tooltips(
                     Component.translatable("cosmiccore.machine.biomana_digestor.tooltip.0"),
                     Component.translatable("cosmiccore.machine.biomana_digestor.tooltip.1"),
@@ -280,7 +280,7 @@ public final class BloomwyrmSystem {
 
     public static final MachineEntry<MultiblockMachineDefinition> MANAWOMB_LEECHING_POND = REGISTRATE
             .multiblock("manawomb_leeching_pond", ManawombLeachingPondMachine::new)
-            .langValue("Manawomb Leaching Pond")
+            .lang("Manawomb Leaching Pond")
             .tooltips(
                     Component.translatable("cosmiccore.machine.manawomb_leeching_pond.tooltip.0"),
                     Component.translatable("cosmiccore.machine.manawomb_leeching_pond.tooltip.1"))

@@ -54,7 +54,7 @@ public class OreExtractionDrill {
         int chunkDiameter = OreExtractionDrillMachine.getChunkDiameterForTier(tier);
         return REGISTRATE
                 .multiblock(id, holder -> new OreExtractionDrillMachine(holder, tier))
-                .langValue(GTValues.VNF[tier] + " Ore Extraction Drill")
+                .lang(GTValues.VNF[tier] + " Ore Extraction Drill")
                 .rotationState(RotationState.NON_Y_AXIS)
                 .recipeType(GTRecipeTypes.DUMMY_RECIPES)
                 .noRecipeModifier()

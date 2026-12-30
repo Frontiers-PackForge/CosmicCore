@@ -63,7 +63,7 @@ public class ShredderMultiblock {
     // registerTieredMultis("shredder_module",
     // WorkableElectricMultiblockMachine::new, (tier, builder) -> builder
     // .rotationState(RotationState.ALL)
-    // .langValue("Shredder Module MK %s".formatted(toRomanNumeral(tier - 5)))
+    // .lang("Shredder Module MK %s".formatted(toRomanNumeral(tier - 5)))
     // .recipeType(GTRecipeTypes.MACERATOR_RECIPES)
     // .recipeModifiers(GTRecipeModifiers.DEFAULT_ENVIRONMENT_REQUIREMENT,
     // FusionReactorMachine::recipeModifier)

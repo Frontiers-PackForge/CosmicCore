@@ -46,7 +46,7 @@ public final class MEComputationArray {
 
     public static final MachineEntry<MultiblockMachineDefinition> LOW_POWER_COMPUTATION_ARRAY = REGISTRATE
             .multiblock("me_computation_array", MEComputationArrayMachine::new)
-            .langValue("Low-Power Computation Array")
+            .lang("Low-Power Computation Array")
             .rotationState(RotationState.NON_Y_AXIS)
             .appearanceBlock(LIGHTWEIGHT_DARK_STEEL_CASING)
             .recipeType(GTRecipeTypes.DUMMY_RECIPES)
@@ -87,7 +87,7 @@ public final class MEComputationArray {
 
     public static final MachineEntry<MultiblockMachineDefinition> LARGE_COMPUTATION_ARRAY = REGISTRATE
             .multiblock("large_computation_array", info -> new MEComputationArrayMachine(info, true))
-            .langValue("Large Computation Array")
+            .lang("Large Computation Array")
             .rotationState(RotationState.NON_Y_AXIS)
             .appearanceBlock(CASING_PALLADIUM_SUBSTATION)
             .recipeType(GTRecipeTypes.DUMMY_RECIPES)

@@ -25,7 +25,7 @@ public class KryosynCrackingChamber {
     public final static MachineEntry<MultiblockMachineDefinition> KRYOSYN_CRACKING_CHAMBER = REGISTRATE
             .multiblock("kryosyn_cracking_chamber",
                     WorkableElectricMultiblockMachine::new)
-            .langValue("§bKryosyn Cracking Chamber")
+            .lang("§bKryosyn Cracking Chamber")
             .rotationState(RotationState.NON_Y_AXIS)
             .recipeType(CosmicRecipeTypes.LARGE_ROASTER)
             .appearanceBlock(CASING_HSSE_STURDY)

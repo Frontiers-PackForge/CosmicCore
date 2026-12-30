@@ -26,7 +26,7 @@ public class CryogenicsChamber {
     public final static MachineEntry<MultiblockMachineDefinition> CRYOGENICS_CHAMBER = REGISTRATE
             .multiblock("cryogenics_chamber",
                     WorkableElectricMultiblockMachine::new)
-            .langValue("§bCryogenics Chamber")
+            .lang("§bCryogenics Chamber")
             .rotationState(RotationState.NON_Y_AXIS)
             .recipeType(CosmicRecipeTypes.CRYOGENICS_CHAMBER)
             .hasBER(true)

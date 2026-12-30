@@ -28,7 +28,7 @@ public class PCBFoundry {
     public final static MachineEntry<MultiblockMachineDefinition> PCB_FOUNDRY = REGISTRATE
             .multiblock("pcb_foundry",
                     PCBFoundryMachine::new)
-            .langValue("§ePCB Foundry")
+            .lang("§ePCB Foundry")
             .rotationState(RotationState.NON_Y_AXIS)
             .recipeType(CosmicRecipeTypes.PCB_FABRICATOR)
             .appearanceBlock(BICHROMAL_NEVRAMITE_CASING)

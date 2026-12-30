@@ -31,7 +31,7 @@ public class PrismaticOreFoundry {
     public final static MachineEntry<MultiblockMachineDefinition> PRISMATIC_ORE_FOUNDRY = REGISTRATE
             .multiblock("prismatic_ore_foundry",
                     WorkableElectricMultiblockMachine::new)
-            .langValue("Prismatic Ore Foundry")
+            .lang("Prismatic Ore Foundry")
             .rotationState(RotationState.NON_Y_AXIS)
             .recipeType(CosmicRecipeTypes.PRISMA_FOUNDRY)
             .appearanceBlock(SELF_HEALING_PTHANTERUM)

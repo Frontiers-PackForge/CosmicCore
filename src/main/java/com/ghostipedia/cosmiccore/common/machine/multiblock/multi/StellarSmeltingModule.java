@@ -22,7 +22,7 @@ public class StellarSmeltingModule {
 
     public static final MachineEntry<MultiblockMachineDefinition> STELLAR_SMELTING_MODULE = REGISTRATE
             .multiblock("stellar_smelting_module", StellarBaseModule::new)
-            .langValue("Ignition Complex : GRAND FORGE")
+            .lang("Ignition Complex : GRAND FORGE")
             .rotationState(RotationState.NON_Y_AXIS)
             .recipeType(CosmicRecipeTypes.STELLAR_SMELTING)
             .appearanceBlock(CASING_HIGH_TEMPERATURE_SMELTING)

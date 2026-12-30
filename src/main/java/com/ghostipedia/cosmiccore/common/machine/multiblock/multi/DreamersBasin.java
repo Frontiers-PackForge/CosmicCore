@@ -37,7 +37,7 @@ public class DreamersBasin {
 
     public static final MachineEntry<MultiblockMachineDefinition> DREAMERS_BASIN = REGISTRATE
             .multiblock("dreamers_basin", DreamersBasinMachine::new)
-            .langValue("Dreamer's Basin")
+            .lang("Dreamer's Basin")
             .rotationState(RotationState.NON_Y_AXIS)
             .recipeType(CosmicRecipeTypes.MULTITHREADED_PROCESSOR)
             // CRITICAL: Disable default overclock modifier - we handle overclocking per-thread, under no circumstance

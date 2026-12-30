@@ -26,7 +26,7 @@ public class MiniatureRitualCircle {
 
     public static final MachineEntry<MultiblockMachineDefinition> MINIATURE_RITUAL_CIRCLE = REGISTRATE
             .multiblock("miniature_ritual_circle", WorkableElectricMultiblockMachine::new)
-            .langValue("Miniature Ritual Circle")
+            .lang("Miniature Ritual Circle")
             .rotationState(RotationState.NON_Y_AXIS)
             .appearanceBlock(FULGORINTH_PRIME_CASING)
             .partAppearance((controller, part, side) -> FULGORINTH_PRIME_CASING.getDefaultState())

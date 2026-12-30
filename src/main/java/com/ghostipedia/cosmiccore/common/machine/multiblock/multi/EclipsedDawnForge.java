@@ -29,7 +29,7 @@ public class EclipsedDawnForge {
 
     public final static MachineEntry<MultiblockMachineDefinition> ECLIPSED_DAWNFORGE = REGISTRATE
             .multiblock("dawnforge_eclipsed", WorkableElectricMultiblockMachine::new)
-            .langValue("Dawnforge [Eclipsed]")
+            .lang("Dawnforge [Eclipsed]")
             .rotationState(RotationState.NON_Y_AXIS)
             .recipeType(CosmicRecipeTypes.DAWNFORGE_ECLIPSED)
             .appearanceBlock(ETHERSTEEL_PLATED_ASH_TILES)

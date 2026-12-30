@@ -25,7 +25,7 @@ public class CHITIN {
     public final static MachineEntry<MultiblockMachineDefinition> CHITIN = REGISTRATE
             .multiblock("contained_habitat_for_insectoid_tectonic_integration_and_neutralization",
                     WorkableElectricMultiblockMachine::new)
-            .langValue("§bKryosyn Cracking Chamber")
+            .lang("§bKryosyn Cracking Chamber")
             .rotationState(RotationState.NON_Y_AXIS)
             .recipeType(CosmicRecipeTypes.LARGE_ROASTER)
             .appearanceBlock(CASING_HSSE_STURDY)

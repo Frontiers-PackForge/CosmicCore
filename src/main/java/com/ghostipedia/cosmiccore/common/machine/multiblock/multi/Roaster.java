@@ -26,7 +26,7 @@ public class Roaster {
     public final static MachineEntry<MultiblockMachineDefinition> LARGE_ROASTER = REGISTRATE
             .multiblock("large_roaster",
                     WorkableElectricMultiblockMachine::new)
-            .langValue("§cLarge Roaster")
+            .lang("§cLarge Roaster")
             .rotationState(RotationState.NON_Y_AXIS)
             .recipeType(CosmicRecipeTypes.LARGE_ROASTER)
             .appearanceBlock(CASING_INVAR_HEATPROOF)

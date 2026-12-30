@@ -29,7 +29,7 @@ public class SufferingChamber {
 
     public static final MachineEntry<MultiblockMachineDefinition> SUFFERING_CHAMBER = REGISTRATE
             .multiblock("suffering_chamber", WorkableElectricMultiblockMachine::new)
-            .langValue("§cSuffering Chamber")
+            .lang("§cSuffering Chamber")
             .recipeType(CosmicRecipeTypes.SUFFERING_CHAMBER)
             .rotationState(RotationState.NON_Y_AXIS)
             .partAppearance((controller, part, side) -> CASING_STRESS_PROOF.getDefaultState())

@@ -31,7 +31,7 @@ public class Polymerizer {
 
     public static final MachineEntry<MultiblockMachineDefinition> POLYMERIZER = REGISTRATE
             .multiblock("polymerizer", WorkableElectricMultiblockMachine::new)
-            .langValue("§aPolymerizer")
+            .lang("§aPolymerizer")
             .recipeType(CosmicRecipeTypes.POLYMERIZER)
             .rotationState(RotationState.NON_Y_AXIS)
             .partAppearance((controller, part, side) -> CYCLOZINE_CHEMICALLY_REPELLING_CASING.getDefaultState())

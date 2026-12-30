@@ -43,7 +43,7 @@ public class StarLadderResearchHub {
 
     public final static MachineEntry<MultiblockMachineDefinition> STAR_LADDER_RESEARCH_HUB = REGISTRATE
             .multiblock("star_ladder_research_hub", StarLadderResearchHubMachine::new)
-            .langValue("Star Ladder Research Hub")
+            .lang("Star Ladder Research Hub")
             .tooltips(
                     Component.literal("Remote research station for the Star Ladder"),
                     Component.literal("Link to a Star Ladder using a datastick"),

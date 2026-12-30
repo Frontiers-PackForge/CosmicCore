@@ -30,7 +30,7 @@ public class LunarHammer {
     public final static MachineEntry<MultiblockMachineDefinition> LUNAR_HAMMER = REGISTRATE
             .multiblock("lunar_sheer_hammer",
                     TitanFusionReactorMachine::new)
-            .langValue("§9Lunar Hammer")
+            .lang("§9Lunar Hammer")
             .rotationState(RotationState.NON_Y_AXIS)
             .recipeType(CosmicRecipeTypes.LUNAR_HAMMER)
             .appearanceBlock(CASING_HIGH_TEMPERATURE_SMELTING)

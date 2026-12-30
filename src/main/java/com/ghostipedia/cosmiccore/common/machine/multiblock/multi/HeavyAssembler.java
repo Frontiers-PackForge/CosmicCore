@@ -29,7 +29,7 @@ public class HeavyAssembler {
     public final static MachineEntry<MultiblockMachineDefinition> HEAVY_ASSEMBLER = REGISTRATE
             .multiblock("heavy_assembler",
                     WorkableElectricMultiblockMachine::new)
-            .langValue("§9Heavy Assembler")
+            .lang("§9Heavy Assembler")
             .rotationState(RotationState.NON_Y_AXIS)
             .recipeTypes(CosmicRecipeTypes.HEAVY_ASSEMBLER, GTRecipeTypes.ASSEMBLER_RECIPES)
             .appearanceBlock(MULTIPURPOSE_INTERSTELLAR_GRADE_CASING)

@@ -23,7 +23,7 @@ public final class ImbumentPylon {
 
     public static final MachineEntry<MultiblockMachineDefinition> IMBUMENT_PYLON = REGISTRATE
             .multiblock("imbument_pylon", ImbumentPylonMachine::new)
-            .langValue("Imbument Pylon")
+            .lang("Imbument Pylon")
             .rotationState(RotationState.NON_Y_AXIS)
             .appearanceBlock(SOUL_MUTED_CASING)
             .recipeType(CosmicRecipeTypes.IMBUMENT_PYLON)

@@ -26,7 +26,7 @@ public class LinkTestStation {
 
     public final static MachineEntry<MultiblockMachineDefinition> LINK_TEST_STATION = REGISTRATE
             .multiblock("link_test_station", LinkTestStationMachine::new)
-            .langValue("Link Test Station")
+            .lang("Link Test Station")
             .tooltips(
                     Component.literal("Test multiblock for cross-dimensional linking"),
                     Component.literal("Use datastick: Shift+click to copy, click to link"),

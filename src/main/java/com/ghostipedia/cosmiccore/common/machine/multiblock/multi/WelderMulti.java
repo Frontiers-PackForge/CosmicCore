@@ -30,7 +30,7 @@ public class WelderMulti {
     public final static MachineEntry<MultiblockMachineDefinition> SUBMERGED_WELDER = REGISTRATE
             .multiblock("submerged_welder",
                     WorkableElectricMultiblockMachine::new)
-            .langValue("§3Submerged Welder")
+            .lang("§3Submerged Welder")
             .rotationState(RotationState.NON_Y_AXIS)
             .recipeType(CosmicRecipeTypes.HEMOPHAGIC_TRANSFUSER)
             .hasBER(true)

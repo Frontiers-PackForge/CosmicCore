@@ -27,7 +27,7 @@ public class VoidSaltReactor {
     public final static MachineEntry<MultiblockMachineDefinition> VILE_FISSION_REACTOR = REGISTRATE
             .multiblock("void_salt_fissiom",
                     WorkableElectricMultiblockMachine::new)
-            .langValue("§5Voidtouched Salt Fission Reactor")
+            .lang("§5Voidtouched Salt Fission Reactor")
             .rotationState(RotationState.NON_Y_AXIS)
             .recipeType(CosmicRecipeTypes.VOID_SALT_FISSION)
             .appearanceBlock(HIGH_TEMP_FISSION_CASING)

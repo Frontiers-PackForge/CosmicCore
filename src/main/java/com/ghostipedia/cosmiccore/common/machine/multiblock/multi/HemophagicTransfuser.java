@@ -32,7 +32,7 @@ public final class HemophagicTransfuser {
 
     public static final MachineEntry<MultiblockMachineDefinition> HEMOPHAGIC_TRANSFUSER = REGISTRATE
             .multiblock("hemophagic_transfuser", HemophagicTransfuserMachine::new)
-            .langValue("§aHemophagic Transfuser")
+            .lang("§aHemophagic Transfuser")
             .rotationState(RotationState.NON_Y_AXIS)
             .appearanceBlock(SOUL_MUTED_CASING)
             .recipeType(GTRecipeTypes.DUMMY_RECIPES)

@@ -31,7 +31,7 @@ public class HellFireFoundry {
 
     public static final MachineEntry<MultiblockMachineDefinition> HELLFIRE_FOUNDRY = REGISTRATE
             .multiblock("hellfire_foundry", WorkableElectricMultiblockMachine::new)
-            .langValue("§cHellfire Foundry")
+            .lang("§cHellfire Foundry")
             .recipeType(CosmicRecipeTypes.HELLFIRE_FOUNDRY)
             .rotationState(RotationState.NON_Y_AXIS)
             .partAppearance((controller, part, side) -> HIGHLY_CONDUCTIVE_FISSION_CASING.getDefaultState())

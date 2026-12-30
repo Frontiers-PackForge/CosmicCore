@@ -26,7 +26,7 @@ public class ComponentAssemblyLine {
     public final static MachineEntry<MultiblockMachineDefinition> COMPONENT_ASSEMBLY_LINE = REGISTRATE
             .multiblock("component_assembly_line",
                     WorkableElectricMultiblockMachine::new)
-            .langValue("§aComponent Assembly Line")
+            .lang("§aComponent Assembly Line")
             .rotationState(RotationState.NON_Y_AXIS)
             .recipeType(CosmicRecipeTypes.COMPONENT_ASSEMBLY_LINE)
             .appearanceBlock(BICHROMAL_NEVRAMITE_CASING)

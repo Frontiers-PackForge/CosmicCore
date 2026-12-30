@@ -28,7 +28,7 @@ public class Laminator {
     public final static MachineEntry<MultiblockMachineDefinition> LARGE_LAMINATOR = REGISTRATE
             .multiblock("large_laminator",
                     WorkableElectricMultiblockMachine::new)
-            .langValue("§1Large Laminator")
+            .lang("§1Large Laminator")
             .rotationState(RotationState.NON_Y_AXIS)
             .recipeTypes(CosmicRecipeTypes.MANA_DIGITIZER, CosmicRecipeTypes.MANA_FLUIDIZER)
             .appearanceBlock(CYCLOZINE_CHEMICALLY_REPELLING_CASING)

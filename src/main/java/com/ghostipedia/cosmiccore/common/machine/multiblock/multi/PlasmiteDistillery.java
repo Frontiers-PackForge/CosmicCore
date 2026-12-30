@@ -30,7 +30,7 @@ public class PlasmiteDistillery {
     public final static MachineEntry<MultiblockMachineDefinition> PLASMITE_DISTILLERY = REGISTRATE
             .multiblock("plasmite_distillery",
                     WorkableElectricMultiblockMachine::new)
-            .langValue("§9Plasmite Distillery")
+            .lang("§9Plasmite Distillery")
             .rotationState(RotationState.NON_Y_AXIS)
             .recipeType(CosmicRecipeTypes.PLASMITE_FORGE)
             .appearanceBlock(HIGHLY_FLEXIBLE_REINFORCED_TRINAVINE_CASING)

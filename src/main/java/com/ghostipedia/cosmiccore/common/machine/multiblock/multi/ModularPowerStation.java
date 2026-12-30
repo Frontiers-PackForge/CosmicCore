@@ -19,7 +19,7 @@ public final class ModularPowerStation {
 
     public static final MachineEntry<MultiblockMachineDefinition> MODULAR_POWER_STATION = REGISTRATE
             .multiblock("modular_power_station", ModularPowerStationMachine::new)
-            .langValue("Modular Power Station")
+            .lang("Modular Power Station")
             .rotationState(RotationState.NON_Y_AXIS)
             .recipeTypes(
                     CosmicRecipeTypes.TURBINE_POWER_STATION,

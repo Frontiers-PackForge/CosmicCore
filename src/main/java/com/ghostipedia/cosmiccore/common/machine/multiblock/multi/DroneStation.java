@@ -26,7 +26,7 @@ public class DroneStation {
     public final static MachineEntry<MultiblockMachineDefinition> DRONE_STATION = REGISTRATE
             .multiblock("drone_station",
                     DroneStationMachine::new)
-            .langValue("Drone Station")
+            .lang("Drone Station")
             .rotationState(RotationState.NON_Y_AXIS)
             .recipeType(GTRecipeTypes.DUMMY_RECIPES)
             .appearanceBlock(CASING_STAINLESS_CLEAN)

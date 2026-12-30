@@ -28,7 +28,7 @@ public class AtomicReconstructor {
     public final static MachineEntry<MultiblockMachineDefinition> ATOMIC_RECONSTRUCTOR = REGISTRATE
             .multiblock("atomic_reconstructor",
                     WorkableElectricMultiblockMachine::new)
-            .langValue("§6Radbolt Atomic Reconstructor")
+            .lang("§6Radbolt Atomic Reconstructor")
             .rotationState(RotationState.NON_Y_AXIS)
             .recipeType(CosmicRecipeTypes.RADBOLT_RECONSTRUCTOR)
             .appearanceBlock(ETHERSTEEL_PLATED_ASH_TILES)

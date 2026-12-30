@@ -28,7 +28,7 @@ public class ArcaneDistillery {
 
     public static final MachineEntry<MultiblockMachineDefinition> ARCANE_DISTILLERY = REGISTRATE
             .multiblock("arcane_distillery", WorkableElectricMultiblockMachine::new)
-            .langValue("§6Arcane Distillery")
+            .lang("§6Arcane Distillery")
             .recipeTypes(CosmicRecipeTypes.ARCANE_DISTILLERY, CosmicRecipeTypes.ARCANE_FOLDING)
             .rotationState(RotationState.NON_Y_AXIS)
             .partAppearance((controller, part, side) -> OSCILLATING_GILDED_PTHANTERUM_CASING.getDefaultState())

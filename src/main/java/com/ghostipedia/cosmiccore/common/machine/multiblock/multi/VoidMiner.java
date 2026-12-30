@@ -30,7 +30,7 @@ public class VoidMiner {
     public final static MachineEntry<MultiblockMachineDefinition> VOID_MINER = REGISTRATE
             .multiblock("void_miner",
                     WorkableElectricMultiblockMachine::new)
-            .langValue("§cVoid Miner")
+            .lang("§cVoid Miner")
             .rotationState(RotationState.NON_Y_AXIS)
             .recipeType(CosmicRecipeTypes.VOID_MINER)
             .appearanceBlock(HIGH_TOLERANCE_RHENIUM_CASING)

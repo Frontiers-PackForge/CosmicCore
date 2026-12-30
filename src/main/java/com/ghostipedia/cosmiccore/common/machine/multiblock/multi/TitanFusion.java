@@ -28,7 +28,7 @@ public class TitanFusion {
     public final static MachineEntry<MultiblockMachineDefinition> TITAN_FUSION_REACTOR = REGISTRATE
             .multiblock("titan_fusion_reactor",
                     TitanFusionReactorMachine::new)
-            .langValue("§9Titan Fusion Reactor")
+            .lang("§9Titan Fusion Reactor")
             .rotationState(RotationState.NON_Y_AXIS)
             .recipeType(CosmicRecipeTypes.TITAN_FUSION_RECIPES)
             .appearanceBlock(OSCILLATING_GILDED_PTHANTERUM_CASING)

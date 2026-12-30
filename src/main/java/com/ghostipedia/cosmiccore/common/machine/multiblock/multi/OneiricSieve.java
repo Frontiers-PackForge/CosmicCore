@@ -28,7 +28,7 @@ public class OneiricSieve {
 
     public static final MachineEntry<MultiblockMachineDefinition> ONEIRIC_SIEVE = REGISTRATE
             .multiblock("oneiric_sieve", WorkableElectricMultiblockMachine::new)
-            .langValue("Oneiric Sieve")
+            .lang("Oneiric Sieve")
             .recipeType(CosmicRecipeTypes.ONEIRIC_SIEVE)
             .rotationState(RotationState.NON_Y_AXIS)
             .recipeModifiers(GTRecipeModifiers.BATCH_MODE,
