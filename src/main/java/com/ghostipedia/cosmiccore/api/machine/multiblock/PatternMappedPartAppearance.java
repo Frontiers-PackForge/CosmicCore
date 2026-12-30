@@ -2,6 +2,7 @@ package com.ghostipedia.cosmiccore.api.machine.multiblock;
 
 import com.gregtechceu.gtceu.api.block.MetaMachineBlock;
 import com.gregtechceu.gtceu.api.machine.multiblock.MultiblockControllerMachine;
+import com.gregtechceu.gtceu.api.machine.multiblock.PartAppearanceProvider;
 import com.gregtechceu.gtceu.api.machine.multiblock.part.MultiblockPartMachine;
 import com.gregtechceu.gtceu.api.multiblock.pattern.BlockPattern;
 import com.gregtechceu.gtceu.api.multiblock.util.BlockInfo;
@@ -11,13 +12,10 @@ import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 
-import org.apache.commons.lang3.function.TriFunction;
-
 import java.util.function.Supplier;
 
 public final class PatternMappedPartAppearance
-                                               implements
-                                               TriFunction<MultiblockControllerMachine, MultiblockPartMachine, Direction, BlockState> {
+                                               implements PartAppearanceProvider {
 
     private final Supplier<BlockState> fallback;
 
@@ -30,7 +28,8 @@ public final class PatternMappedPartAppearance
     }
 
     @Override
-    public BlockState apply(MultiblockControllerMachine controller, MultiblockPartMachine part, Direction side) {
+    public BlockState getPartAppearance(MultiblockControllerMachine controller, MultiblockPartMachine part,
+                                        Direction side) {
         if (!(controller.getDefaultStructurePattern() instanceof BlockPattern pattern)) return fallback.get();
         for (var slice : pattern.getSlices()) {
             if (slice.getMinRepeats() != slice.getMaxRepeats()) return fallback.get();

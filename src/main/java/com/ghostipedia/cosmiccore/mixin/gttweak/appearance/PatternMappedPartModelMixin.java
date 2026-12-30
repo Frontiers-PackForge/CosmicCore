@@ -38,10 +38,11 @@ public class PatternMappedPartModelMixin {
                                                                                     RandomSource rand,
                                                                                     ModelData modelData,
                                                                                     @Nullable RenderType renderType) {
-        if (!(controller.getDefinition().getPartAppearance() instanceof PatternMappedPartAppearance appearance)) {
+        if (!(controller.getDefinition()
+                .getPartAppearanceProvider() instanceof PatternMappedPartAppearance appearance)) {
             return overrides;
         }
-        var state = appearance.apply(controller, part, side == null ? frontFacing : side);
+        var state = appearance.getPartAppearance(controller, part, side == null ? frontFacing : side);
         var sprite = RenderUtil.getModelForState(state).getParticleIcon(modelData);
         Map<String, TextureAtlasSprite> mapped = new HashMap<>(overrides);
         mapped.replaceAll((key, value) -> sprite);

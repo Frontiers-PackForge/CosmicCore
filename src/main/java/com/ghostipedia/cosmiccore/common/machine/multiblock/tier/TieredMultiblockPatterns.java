@@ -2,7 +2,7 @@ package com.ghostipedia.cosmiccore.common.machine.multiblock.tier;
 
 import com.gregtechceu.gtceu.api.machine.MachineDefinition;
 import com.gregtechceu.gtceu.api.machine.MultiblockMachineDefinition;
-import com.gregtechceu.gtceu.api.multiblock.pattern.IBlockPattern;
+import com.gregtechceu.gtceu.api.multiblock.pattern.StructurePattern;
 import com.gregtechceu.gtceu.api.registry.GTRegistries;
 import com.gregtechceu.gtceu.api.registry.registrate.GTRegistrate;
 import com.gregtechceu.gtceu.api.registry.registrate.entry.MachineEntry;
@@ -17,14 +17,14 @@ import java.util.function.Supplier;
 
 public final class TieredMultiblockPatterns {
 
-    private static final Map<MultiblockMachineDefinition, List<Supplier<IBlockPattern>>> PATTERNS = new IdentityHashMap<>();
+    private static final Map<MultiblockMachineDefinition, List<Supplier<StructurePattern>>> PATTERNS = new IdentityHashMap<>();
     private static final Map<MultiblockMachineDefinition, List<PatternLabel>> LABELS = new IdentityHashMap<>();
 
     private TieredMultiblockPatterns() {}
 
     @SafeVarargs
     public static void register(MachineEntry<MultiblockMachineDefinition> entry,
-                                Supplier<IBlockPattern>... extraTiers) {
+                                Supplier<StructurePattern>... extraTiers) {
         GTRegistrate.create(entry.getId().getNamespace())
                 .<MachineDefinition, MultiblockMachineDefinition>addRegisterCallback(
                         entry.getId().getPath(), GTRegistries.Keys.MACHINE,
@@ -34,7 +34,7 @@ public final class TieredMultiblockPatterns {
     @SafeVarargs
     public static void registerConfigurations(MachineEntry<MultiblockMachineDefinition> entry,
                                               List<PatternLabel> labels,
-                                              Supplier<IBlockPattern>... extraConfigurations) {
+                                              Supplier<StructurePattern>... extraConfigurations) {
         GTRegistrate.create(entry.getId().getNamespace())
                 .<MachineDefinition, MultiblockMachineDefinition>addRegisterCallback(
                         entry.getId().getPath(), GTRegistries.Keys.MACHINE,
@@ -42,14 +42,14 @@ public final class TieredMultiblockPatterns {
     }
 
     @SafeVarargs
-    public static void register(MultiblockMachineDefinition definition, Supplier<IBlockPattern>... extraTiers) {
-        Supplier<IBlockPattern> defaultPattern = definition.getStructurePatterns().get("main");
+    public static void register(MultiblockMachineDefinition definition, Supplier<StructurePattern>... extraTiers) {
+        Supplier<StructurePattern> defaultPattern = definition.getStructurePatterns().get("main");
         if (defaultPattern == null) {
             throw new IllegalArgumentException("Tiered multiblock requires a main pattern: " + definition.getId());
         }
-        List<Supplier<IBlockPattern>> tiers = new ArrayList<>(extraTiers.length + 1);
+        List<Supplier<StructurePattern>> tiers = new ArrayList<>(extraTiers.length + 1);
         tiers.add(Suppliers.memoize(defaultPattern::get));
-        for (Supplier<IBlockPattern> extraTier : extraTiers) {
+        for (Supplier<StructurePattern> extraTier : extraTiers) {
             tiers.add(Suppliers.memoize(extraTier::get));
         }
         PATTERNS.put(definition, List.copyOf(tiers));
@@ -57,7 +57,7 @@ public final class TieredMultiblockPatterns {
 
     @SafeVarargs
     public static void registerConfigurations(MultiblockMachineDefinition definition, List<PatternLabel> labels,
-                                              Supplier<IBlockPattern>... extraConfigurations) {
+                                              Supplier<StructurePattern>... extraConfigurations) {
         register(definition, extraConfigurations);
         if (labels.size() != tierCount(definition)) {
             throw new IllegalArgumentException("Configuration labels do not match patterns: " + definition.getId());
@@ -70,7 +70,7 @@ public final class TieredMultiblockPatterns {
     }
 
     public static int tierCount(MultiblockMachineDefinition definition) {
-        List<Supplier<IBlockPattern>> tiers = PATTERNS.get(definition);
+        List<Supplier<StructurePattern>> tiers = PATTERNS.get(definition);
         return tiers == null ? 1 : tiers.size();
     }
 
@@ -78,8 +78,8 @@ public final class TieredMultiblockPatterns {
         return Math.clamp(tier, 0, tierCount(definition) - 1);
     }
 
-    public static IBlockPattern pattern(MultiblockMachineDefinition definition, int tier) {
-        List<Supplier<IBlockPattern>> tiers = PATTERNS.get(definition);
+    public static StructurePattern pattern(MultiblockMachineDefinition definition, int tier) {
+        List<Supplier<StructurePattern>> tiers = PATTERNS.get(definition);
         if (tiers == null) {
             return definition.getStructurePatterns().get("main").get();
         }

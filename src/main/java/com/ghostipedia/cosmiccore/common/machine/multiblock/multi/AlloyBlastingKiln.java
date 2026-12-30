@@ -33,7 +33,7 @@ public final class AlloyBlastingKiln {
 
     public static final MachineEntry<MultiblockMachineDefinition> MACHINE = REGISTRATE
             .multiblock("alloy_blasting_kiln", AlloyBlastingKilnMachine::new)
-            .langValue("Alloy Blasting Kiln")
+            .lang("Alloy Blasting Kiln")
             .rotationState(RotationState.NON_Y_AXIS)
             .allowFlip(false)
             .recipeType(ALLOY_BLASTING_KILN)
@@ -55,8 +55,8 @@ public final class AlloyBlastingKiln {
 
     public static void init() {}
 
-    private static com.gregtechceu.gtceu.api.multiblock.pattern.IBlockPattern pattern(
-                                                                                      MultiblockMachineDefinition definition) {
+    private static com.gregtechceu.gtceu.api.multiblock.pattern.StructurePattern pattern(
+                                                                                         MultiblockMachineDefinition definition) {
         MultiblockPatternBuilder builder = MultiblockPatternBuilder.start(
                 RelativeDirection.BACK, RelativeDirection.UP, RelativeDirection.LEFT);
         for (String[] slice : FoundryPatternAirspace.classify(AlloyBlastingKilnStructure.SLICES)) builder.slice(slice);

@@ -2,7 +2,7 @@ package com.ghostipedia.cosmiccore.common.compat.gtceu;
 
 import com.gregtechceu.gtceu.api.machine.MachineDefinition;
 import com.gregtechceu.gtceu.api.machine.MultiblockMachineDefinition;
-import com.gregtechceu.gtceu.api.multiblock.pattern.IBlockPattern;
+import com.gregtechceu.gtceu.api.multiblock.pattern.StructurePattern;
 import com.gregtechceu.gtceu.api.registry.registrate.entry.MachineEntry;
 
 import net.minecraft.resources.ResourceLocation;
@@ -30,7 +30,7 @@ public final class MachineDefinitionOverrides {
     }
 
     public static void setPattern(MachineEntry<MultiblockMachineDefinition> entry, String name,
-                                  Supplier<IBlockPattern> pattern) {
+                                  Supplier<StructurePattern> pattern) {
         editMultiblock(entry, properties -> properties.patterns().put(name, ignored -> pattern.get()));
     }
 

@@ -7,8 +7,8 @@ import com.gregtechceu.gtceu.GTCEu;
 import com.gregtechceu.gtceu.api.machine.MultiblockMachineDefinition;
 import com.gregtechceu.gtceu.api.machine.multiblock.PartAbility;
 import com.gregtechceu.gtceu.api.multiblock.MultiPredicate;
-import com.gregtechceu.gtceu.api.multiblock.pattern.IBlockPattern;
 import com.gregtechceu.gtceu.api.multiblock.pattern.MultiblockPatternBuilder;
+import com.gregtechceu.gtceu.api.multiblock.pattern.StructurePattern;
 import com.gregtechceu.gtceu.common.data.GTBlocks;
 import com.gregtechceu.gtceu.common.data.GTRecipeTypes;
 import com.gregtechceu.gtceu.common.data.machines.GTAEMachines;
@@ -48,7 +48,7 @@ public final class VacuumDistillationTower {
                 () -> vacuumPattern(definition.get()));
     }
 
-    private static IBlockPattern vacuumPattern(MultiblockMachineDefinition definition) {
+    private static StructurePattern vacuumPattern(MultiblockMachineDefinition definition) {
         MultiPredicate exportPredicate = abilities(PartAbility.EXPORT_FLUIDS_1X);
         if (GTCEu.Mods.isAE2Loaded()) {
             exportPredicate = exportPredicate.or(blocks(GTAEMachines.FLUID_EXPORT_HATCH_ME.getBlock()));

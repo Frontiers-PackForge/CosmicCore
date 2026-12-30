@@ -11,8 +11,8 @@ import com.gregtechceu.gtceu.api.data.RotationState;
 import com.gregtechceu.gtceu.api.machine.MultiblockMachineDefinition;
 import com.gregtechceu.gtceu.api.machine.multiblock.PartAbility;
 import com.gregtechceu.gtceu.api.multiblock.MultiPredicate;
-import com.gregtechceu.gtceu.api.multiblock.pattern.IBlockPattern;
 import com.gregtechceu.gtceu.api.multiblock.pattern.MultiblockPatternBuilder;
+import com.gregtechceu.gtceu.api.multiblock.pattern.StructurePattern;
 import com.gregtechceu.gtceu.api.multiblock.util.RelativeDirection;
 import com.gregtechceu.gtceu.api.registry.registrate.entry.MachineEntry;
 
@@ -40,7 +40,7 @@ public final class HephaestusCauldron {
 
     public static final MachineEntry<MultiblockMachineDefinition> MACHINE = REGISTRATE
             .multiblock("hephaestus_cauldron", HephaestusCauldronMachine::new)
-            .langValue("Hephaestus' Cauldron")
+            .lang("Hephaestus' Cauldron")
             .rotationState(RotationState.NON_Y_AXIS)
             .allowFlip(false)
             .recipeType(DUMMY_RECIPES)
@@ -63,9 +63,9 @@ public final class HephaestusCauldron {
                 () -> pattern(MACHINE.get(), HephaestusCauldronStructure.TIER_3));
     }
 
-    public static @NotNull IBlockPattern pattern(
-                                                 MultiblockMachineDefinition definition,
-                                                 HephaestusCauldronStructure.@NotNull TierPattern tier) {
+    public static @NotNull StructurePattern pattern(
+                                                    MultiblockMachineDefinition definition,
+                                                    HephaestusCauldronStructure.@NotNull TierPattern tier) {
         MultiblockPatternBuilder builder = MultiblockPatternBuilder.start(
                 RelativeDirection.BACK, RelativeDirection.UP, RelativeDirection.LEFT);
         for (String[] slice : FoundryPatternAirspace.classify(tier.slices())) builder.slice(slice);

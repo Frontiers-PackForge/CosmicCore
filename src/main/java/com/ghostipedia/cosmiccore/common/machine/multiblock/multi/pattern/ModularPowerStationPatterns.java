@@ -6,8 +6,8 @@ import com.gregtechceu.gtceu.api.GTValues;
 import com.gregtechceu.gtceu.api.machine.MultiblockMachineDefinition;
 import com.gregtechceu.gtceu.api.machine.multiblock.PartAbility;
 import com.gregtechceu.gtceu.api.multiblock.pattern.BasicSliceStrategy;
-import com.gregtechceu.gtceu.api.multiblock.pattern.IBlockPattern;
 import com.gregtechceu.gtceu.api.multiblock.pattern.MultiblockPatternBuilder;
+import com.gregtechceu.gtceu.api.multiblock.pattern.StructurePattern;
 import com.gregtechceu.gtceu.common.data.GTBlocks;
 
 import net.minecraft.world.level.block.Block;
@@ -54,7 +54,7 @@ public final class ModularPowerStationPatterns {
 
     private ModularPowerStationPatterns() {}
 
-    public static IBlockPattern create(MultiblockMachineDefinition definition) {
+    public static StructurePattern create(MultiblockMachineDefinition definition) {
         MultiblockPatternBuilder builder = MultiblockPatternBuilder.start(LEFT, UP, BACK);
         appendReversedTransposed(builder, CORE_SOURCE, "ABCDE", "KSPLG");
         appendReversedTransposed(builder, INITIAL_BOUNDARY_SOURCE, "ABC", "HWG");
