@@ -12,11 +12,11 @@ public abstract class FluidBuilderTextureCacheFixMixin {
     @ModifyArg(
                method = "determineTextures",
                at = @At(value = "INVOKE",
-                        target = "Lcom/gregtechceu/gtceu/api/data/chemical/material/info/MaterialIconType;getBlockTexturePath(Lcom/gregtechceu/gtceu/api/data/chemical/material/info/MaterialIconSet;Z)Lnet/minecraft/resources/ResourceLocation;"),
-               index = 1,
-               require = 1,
-               expect = 1,
-               allow = 1)
+                        target = "Lcom/gregtechceu/gtceu/api/data/chemical/material/info/MaterialIconType;getBlockTexturePath(Lcom/gregtechceu/gtceu/api/data/chemical/material/info/MaterialIconSet;Ljava/lang/String;Z)Lnet/minecraft/resources/ResourceLocation;"),
+               index = 2,
+               require = 3,
+               expect = 3,
+               allow = 3)
     private boolean cosmiccore$refreshMaterialFluidTexture(boolean doReadCache) {
         return false;
     }

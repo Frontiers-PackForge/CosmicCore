@@ -1,11 +1,10 @@
 package com.ghostipedia.cosmiccore.mixin.gtfix;
 
-import com.gregtechceu.gtceu.api.GTValues;
 import com.gregtechceu.gtceu.integration.jade.provider.DiodeModeProvider;
+import com.gregtechceu.gtceu.integration.jade.provider.TransformerBlockProvider;
 
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.block.entity.BlockEntity;
 
@@ -32,9 +31,8 @@ public abstract class DiodeModeProviderAmperageFixMixin {
                                                    IPluginConfig config, CallbackInfo ci) {
         boolean outputFace = block.getHitResult().getDirection() ==
                 Direction.from3DDataValue(data.getInt("side"));
-        String rating = GTValues.VNF[data.getInt("voltage")] + " §r(" + data.getInt("amps") + "A)";
-        tooltip.add(Component.translatable(
-                outputFace ? "gtceu.top.transform_output" : "gtceu.top.transform_input", rating));
+        tooltip.add(
+                TransformerBlockProvider.createIOComponent(!outputFace, data.getInt("voltage"), data.getInt("amps")));
         ci.cancel();
     }
 }
