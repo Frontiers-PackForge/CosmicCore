@@ -4,7 +4,7 @@ import com.ghostipedia.cosmiccore.common.machine.multiblock.multi.logic.bloomwyr
 
 import com.gregtechceu.gtceu.api.recipe.gui.GTRecipeViewerWidget;
 import com.gregtechceu.gtceu.api.recipe.gui.RecipeUIModifier;
-import com.gregtechceu.gtceu.utils.FormattingUtil;
+import com.gregtechceu.gtceu.utils.lang.FormattingUtil;
 
 import brachy.modularui.api.drawable.Text;
 import brachy.modularui.widgets.TextWidget;

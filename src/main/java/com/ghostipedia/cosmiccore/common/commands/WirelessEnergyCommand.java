@@ -2,7 +2,7 @@ package com.ghostipedia.cosmiccore.common.commands;
 
 import com.ghostipedia.cosmiccore.api.data.wireless.WirelessEnergySavedData;
 
-import com.gregtechceu.gtceu.utils.FormattingUtil;
+import com.gregtechceu.gtceu.utils.lang.FormattingUtil;
 
 import net.minecraft.commands.CommandBuildContext;
 import net.minecraft.commands.CommandSourceStack;

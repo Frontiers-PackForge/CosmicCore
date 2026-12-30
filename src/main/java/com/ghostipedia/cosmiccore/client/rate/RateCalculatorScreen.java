@@ -8,7 +8,7 @@ import com.ghostipedia.nebulaeae2.client.locating.ProviderHighlightClient;
 import com.ghostipedia.nebulaeae2.locating.ProviderLocations;
 
 import com.gregtechceu.gtceu.api.GTValues;
-import com.gregtechceu.gtceu.utils.FormattingUtil;
+import com.gregtechceu.gtceu.utils.lang.FormattingUtil;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.Util;

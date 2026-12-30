@@ -5,7 +5,7 @@ import com.ghostipedia.cosmiccore.common.network.packet.ProductionStatisticsPack
 import com.ghostipedia.cosmiccore.common.production.ProductionStatisticsData;
 import com.ghostipedia.cosmiccore.common.production.ProductionStatisticsRates;
 
-import com.gregtechceu.gtceu.utils.FormattingUtil;
+import com.gregtechceu.gtceu.utils.lang.FormattingUtil;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;

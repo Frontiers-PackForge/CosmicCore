@@ -13,7 +13,7 @@ import com.ghostipedia.cosmiccore.common.transmission.upgrade.PowerTowerUpgradeS
 import com.gregtechceu.gtceu.api.GTValues;
 import com.gregtechceu.gtceu.common.mui.GTGuiTextures;
 import com.gregtechceu.gtceu.common.mui.GTMuiWidgets;
-import com.gregtechceu.gtceu.utils.FormattingUtil;
+import com.gregtechceu.gtceu.utils.lang.FormattingUtil;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
