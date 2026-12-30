@@ -10,6 +10,7 @@ import com.gregtechceu.gtceu.api.capability.recipe.IO;
 import com.gregtechceu.gtceu.api.capability.recipe.IRecipeCapabilityHolder;
 import com.gregtechceu.gtceu.api.capability.recipe.IRecipeHandler;
 import com.gregtechceu.gtceu.api.capability.recipe.RecipeCapability;
+import com.gregtechceu.gtceu.api.capability.recipe.RecipeCapabilityVersions;
 import com.gregtechceu.gtceu.api.machine.trait.recipe.RecipeHandlerList;
 import com.gregtechceu.gtceu.api.machine.trait.recipe.RecipeLogic;
 import com.gregtechceu.gtceu.api.recipe.ActionResult;
@@ -62,6 +63,9 @@ public class MultithreadedRecipeLogic extends RecipeLogic implements IRecipeCapa
      * Set by the parent MultithreadedMachine based on energy hatch amperage / thread count.
      */
     private long maxEUtPerThread = 0;
+
+    @Getter
+    private final RecipeCapabilityVersions recipeVersions = new RecipeCapabilityVersions();
 
     /**
      * This thread's capability proxy - filtered to only include its handlers.
@@ -118,6 +122,9 @@ public class MultithreadedRecipeLogic extends RecipeLogic implements IRecipeCapa
 
     public void setThreadCapabilitiesProxy(Map<IO, List<RecipeHandlerList>> threadCapabilitiesProxy) {
         this.threadCapabilitiesProxy = threadCapabilitiesProxy;
+        recipeVersions.topologyVersion++;
+        recipeVersions.inputVersion++;
+        recipeVersions.outputVersion++;
     }
 
     public void setThreadCapabilitiesFlat(

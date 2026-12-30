@@ -27,8 +27,8 @@ import com.gregtechceu.gtceu.api.machine.property.GTMachineModelProperties;
 import com.gregtechceu.gtceu.api.mui.GTGuiScreen;
 import com.gregtechceu.gtceu.api.mui.factory.MachineUIFactory;
 import com.gregtechceu.gtceu.api.multiblock.OriginOffset;
-import com.gregtechceu.gtceu.api.multiblock.pattern.IBlockPattern;
 import com.gregtechceu.gtceu.api.multiblock.pattern.MultiblockPatternBuilder;
+import com.gregtechceu.gtceu.api.multiblock.pattern.StructurePattern;
 import com.gregtechceu.gtceu.api.multiblock.util.RelativeDirection;
 import com.gregtechceu.gtceu.api.registry.registrate.entry.MachineEntry;
 import com.gregtechceu.gtceu.api.sound.AutoReleasedSound;
@@ -39,10 +39,10 @@ import com.gregtechceu.gtceu.common.data.GTItems;
 import com.gregtechceu.gtceu.common.data.GTSoundEntries;
 import com.gregtechceu.gtceu.common.mui.GTGuiTextures;
 import com.gregtechceu.gtceu.config.ConfigHolder;
-import com.gregtechceu.gtceu.utils.FormattingUtil;
 import com.gregtechceu.gtceu.utils.GTTransferUtils;
 import com.gregtechceu.gtceu.utils.GTUtil;
 import com.gregtechceu.gtceu.utils.ISubscription;
+import com.gregtechceu.gtceu.utils.lang.FormattingUtil;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
@@ -127,8 +127,8 @@ public final class AeroponicsTower extends MultiblockControllerMachine implement
 
     public static final MachineEntry<MultiblockMachineDefinition> AEROPONICS_TOWER = REGISTRATE
             .multiblock("aeroponics_tower", AeroponicsTower::new)
-            .langValue("Aeroponics Tower")
-            .tooltipBuilder((stack, tooltip) -> {
+            .lang("Aeroponics Tower")
+            .tooltip(t -> t.customTooltipProvider((stack, context, tooltip) -> {
                 tooltip.add(
                         Component.translatable("cosmiccore.aeroponics.tooltip.title").withStyle(ChatFormatting.GRAY));
                 if (!GTUtil.isShiftDown()) {
@@ -140,7 +140,7 @@ public final class AeroponicsTower extends MultiblockControllerMachine implement
                     tooltip.add(Component.translatable("cosmiccore.aeroponics.tooltip." + line)
                             .withStyle(ChatFormatting.GRAY));
                 }
-            })
+            }))
             .rotationState(RotationState.NON_Y_AXIS)
             .allowExtendedFacing(false)
             .allowFlip(false)
@@ -152,7 +152,7 @@ public final class AeroponicsTower extends MultiblockControllerMachine implement
             .register();
 
     private Direction patternFacing;
-    private IBlockPattern facingPattern;
+    private StructurePattern facingPattern;
     @SaveField
     private final Farm farm = new Farm();
     private static final int[] PILLAR_SIDE = { -1, 1, 2, 2, 1, -1, -2, -2 };
@@ -182,7 +182,7 @@ public final class AeroponicsTower extends MultiblockControllerMachine implement
         super(info);
     }
 
-    private static IBlockPattern pattern(MultiblockMachineDefinition definition, Direction front) {
+    private static StructurePattern pattern(MultiblockMachineDefinition definition, Direction front) {
         var holder = AEROPONICS_CROP_HOLDER.getDefaultState();
         var facing = HorizontalDirectionalBlock.FACING;
         return MultiblockPatternBuilder.start(RelativeDirection.BACK, RelativeDirection.UP, RelativeDirection.LEFT)
@@ -209,7 +209,7 @@ public final class AeroponicsTower extends MultiblockControllerMachine implement
     }
 
     @Override
-    public IBlockPattern getDefaultStructurePattern() {
+    public StructurePattern getDefaultStructurePattern() {
         Direction front = getFrontFacing();
         if (facingPattern == null || patternFacing != front) {
             facingPattern = pattern(getDefinition(), front);
@@ -219,12 +219,12 @@ public final class AeroponicsTower extends MultiblockControllerMachine implement
     }
 
     @Override
-    public IBlockPattern getSubstructurePattern(String name) {
+    public StructurePattern getSubstructurePattern(String name) {
         return DEFAULT_STRUCTURE.equals(name) ? getDefaultStructurePattern() : super.getSubstructurePattern(name);
     }
 
     @Override
-    public Map<String, IBlockPattern> getStructurePatterns() {
+    public Map<String, StructurePattern> getStructurePatterns() {
         return Map.of(DEFAULT_STRUCTURE, getDefaultStructurePattern());
     }
 

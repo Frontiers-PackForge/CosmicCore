@@ -26,7 +26,7 @@ import com.gregtechceu.gtceu.common.data.GTRecipeTypes;
 import com.gregtechceu.gtceu.common.machine.multiblock.part.FluidHatchPartMachine;
 import com.gregtechceu.gtceu.common.machine.multiblock.part.RotorHolderPartMachine;
 import com.gregtechceu.gtceu.common.mui.GTSingleblockMachinePanels;
-import com.gregtechceu.gtceu.utils.FormattingUtil;
+import com.gregtechceu.gtceu.utils.lang.FormattingUtil;
 
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
@@ -51,7 +51,7 @@ import static com.gregtechceu.gtceu.api.multiblock.Predicates.blocks;
 import static com.gregtechceu.gtceu.common.data.machines.GTMachineUtils.workableTiered;
 import static com.gregtechceu.gtceu.common.data.models.GTMachineModels.OVERLAY_FLUID_HATCH_HALF_PX_TEX;
 import static com.gregtechceu.gtceu.common.data.models.GTMachineModels.OVERLAY_FLUID_HATCH_TEX;
-import static com.gregtechceu.gtceu.utils.FormattingUtil.toEnglishName;
+import static com.gregtechceu.gtceu.utils.lang.FormattingUtil.toEnglishName;
 
 public class CosmicMachinesUtils {
 
@@ -84,11 +84,13 @@ public class CosmicMachinesUtils {
                                 ability(PartAbility.OUTPUT_ENERGY,
                                         Stream.of(ULV, LV, MV, HV, EV, IV, LuV, ZPM, UV, UHV).filter(t -> t >= tier)
                                                 .mapToInt(Integer::intValue).toArray())
-                                        .addTooltips(Component.translatable("gtceu.multiblock.pattern.error.limited.1",
-                                                GTValues.VN[tier])))
+                                        .addTooltips(
+                                                Component.translatable("multiblock.gtceu.predicate.tier_must_match",
+                                                        GTValues.VN[tier])))
                         .where('A',
                                 blocks(intake.get())
-                                        .addTooltips(Component.translatable("gtceu.multiblock.pattern.clear_amount_1")))
+                                        .addTooltips(Component.translatable("multiblock.gtceu.pattern.clear_amount", 1,
+                                                1, 1)))
                         .where('Y', controller(blocks(definition.getBlock())))
                         .build())
                 .recoveryItems(
@@ -96,7 +98,7 @@ public class CosmicMachinesUtils {
                                 GTMaterialItems.MATERIAL_ITEMS.get(TagPrefix.dustTiny, GTMaterials.Ash).get() })
                 .workableCasingModel(casingTexture, overlayModel)
                 .tooltips(
-                        Component.translatable("gtceu.universal.tooltip.base_production_eut", V[tier]),
+                        Component.translatable("cosmiccore.universal.tooltip.base_production_eut", V[tier]),
                         Component.translatable("cosmiccore.universal.tooltip.lube_info.0"),
                         Component.translatable("cosmiccore.universal.tooltip.lube_info.1"),
                         Component.translatable("cosmiccore.universal.tooltip.lube_info.2"),
@@ -141,9 +143,11 @@ public class CosmicMachinesUtils {
                                         .candidates(PartAbility.ROTOR_HOLDER.getAllBlocks().stream()
                                                 .map(BlockInfo::fromBlock))
                                         .toMultiPredicate()
-                                        .addTooltips(Component.translatable("gtceu.multiblock.pattern.clear_amount_3"))
-                                        .addTooltips(Component.translatable("gtceu.multiblock.pattern.error.limited.1",
-                                                VN[tier]))
+                                        .addTooltips(Component.translatable("multiblock.gtceu.pattern.clear_amount", 3,
+                                                3, 1))
+                                        .addTooltips(
+                                                Component.translatable("multiblock.gtceu.predicate.tier_must_match",
+                                                        VN[tier]))
                                         .setExactLimit(1)
                                         .or(abilities(PartAbility.OUTPUT_ENERGY)).setExactLimit(1))
                         .where('H', blocks(casing.get())
@@ -155,8 +159,8 @@ public class CosmicMachinesUtils {
                                 GTMaterialItems.MATERIAL_ITEMS.get(TagPrefix.dustTiny, GTMaterials.Ash).get() })
                 .workableCasingModel(casingTexture, overlayModel)
                 .tooltips(
-                        Component.translatable("gtceu.universal.tooltip.base_production_eut", 3072),
-                        Component.translatable("gtceu.multiblock.turbine.efficiency_tooltip", VNF[tier]))
+                        Component.translatable("cosmiccore.universal.tooltip.base_production_eut", 3072),
+                        Component.translatable("gui.gtceu.machine.large_turbine.efficiency_tooltip", VNF[tier]))
                 .register();
     }
 
@@ -169,7 +173,7 @@ public class CosmicMachinesUtils {
                 (holder, tier) -> new SimpleGeneratorMachine(holder, tier, hazardStrengthPerOperation * tier,
                         tankScalingFunction),
                 (tier, builder) -> builder
-                        .langValue("%s %s Generator %s".formatted(VLVH[tier], toEnglishName(name), VLVT[tier]))
+                        .lang("%s %s Generator %s".formatted(VLVH[tier], toEnglishName(name), VLVT[tier]))
                         // TODO(8.0.0): SimpleGeneratorMachine.EDITABLE_UI_CREATOR + MachineBuilder.editableUI were
                         // removed in the GTCEu UI rewrite (stock GTMachines comments out the same call). Recipe
                         // type/tier wiring below is unaffected; restore the editable XEI UI once MUI2 ports it.
@@ -181,8 +185,8 @@ public class CosmicMachinesUtils {
                         .addOutputLimit(ItemRecipeCapability.CAP, 0)
                         .addOutputLimit(FluidRecipeCapability.CAP, 0)
                         .simpleGeneratorModel(GTCEu.id("block/generators/" + name))
-                        .tooltips(workableTiered(tier, GTValues.V[tier], GTValues.V[tier] * 64, recipeType,
-                                tankScalingFunction.applyAsInt(tier), false))
+                        .tooltip(t -> java.util.Arrays.stream(workableTiered(tier, GTValues.V[tier] * 64, recipeType,
+                                tankScalingFunction.applyAsInt(tier), false)).forEach(t::tooltip))
                         .register(),
                 tiers);
     }
@@ -214,11 +218,11 @@ public class CosmicMachinesUtils {
                                                                                                                BiFunction<Boolean, MachineBuilder<MachineDefinition, MetaMachine, ?>, MachineEntry<MachineDefinition>> builder) {
         MachineEntry<MachineDefinition> lowTier = builder.apply(false,
                 REGISTRATE.machine("lp_%s".formatted(name), info -> factory.apply(info, false))
-                        .langValue("I DO NOT EXIST")
+                        .lang("I DO NOT EXIST")
                         .tier(0));
         MachineEntry<MachineDefinition> highTier = builder.apply(true,
                 REGISTRATE.machine("hp_%s".formatted(name), info -> factory.apply(info, true))
-                        .langValue("High Pressure " + FormattingUtil.toEnglishName(name))
+                        .lang("High Pressure " + FormattingUtil.toEnglishName(name))
                         .tier(1));
         return Pair.of(lowTier, highTier);
     }
@@ -243,20 +247,20 @@ public class CosmicMachinesUtils {
                 name,
                 (holder, tier) -> new FluidHatchPartMachine(holder, tier, io, initialCapacity, slots),
                 (tier, builder) -> builder
-                        .langValue(VNF[tier] + ' ' + displayName)
+                        .lang(VNF[tier] + ' ' + displayName)
                         .rotationState(RotationState.ALL)
                         .colorOverlayTieredHullModel(ioOverlay, pipeOverlay, emissiveOverlay)
                         .abilities(abilities)
                         .modelProperty(GTMachineModelProperties.IS_FORMED, false)
-                        .tooltips(Component.translatable("gtceu.machine." + tooltip + ".tooltip"))
+                        .tooltips(Component.translatable("machine.gtceu." + tooltip + ".tooltip"))
                         .allowCoverOnFront(true)
                         .tooltips(
                                 slots == 1 ? Component.translatable(
-                                        "gtceu.universal.tooltip.fluid_storage_capacity",
+                                        "cosmiccore.universal.tooltip.fluid_storage_capacity",
                                         FormattingUtil.formatNumbers(
                                                 FluidHatchPartMachine.getTankCapacity(initialCapacity, tier))) :
                                         Component.translatable(
-                                                "gtceu.universal.tooltip.fluid_storage_capacity_mult",
+                                                "cosmiccore.universal.tooltip.fluid_storage_capacity_mult",
                                                 slots,
                                                 FormattingUtil.formatNumbers(
                                                         FluidHatchPartMachine.getTankCapacity(initialCapacity, tier))))

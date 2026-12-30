@@ -22,7 +22,7 @@ import java.util.function.BiFunction;
 import static com.ghostipedia.cosmiccore.api.registries.CosmicRegistration.REGISTRATE;
 import static com.gregtechceu.gtceu.api.GTValues.*;
 import static com.gregtechceu.gtceu.api.multiblock.Predicates.*;
-import static com.gregtechceu.gtceu.utils.FormattingUtil.toRomanNumeral;
+import static com.gregtechceu.gtceu.utils.lang.FormattingUtil.toRomanNumeral;
 
 public class CosmicModularMachines {
 
@@ -31,7 +31,7 @@ public class CosmicModularMachines {
             (holder, tier) -> new StarLadderDummy(holder, tier, 1, 1),
             (tier, builder) -> builder
                     .rotationState(RotationState.ALL)
-                    .langValue("Assembly Module MK %s".formatted(toRomanNumeral(tier - 5)))
+                    .lang("Assembly Module MK %s".formatted(toRomanNumeral(tier - 5)))
                     .recipeType(GTRecipeTypes.ASSEMBLER_RECIPES)
                     .appearanceBlock(() -> FusionReactorMachine.getCasingState(tier))
                     .pattern((definition) -> {

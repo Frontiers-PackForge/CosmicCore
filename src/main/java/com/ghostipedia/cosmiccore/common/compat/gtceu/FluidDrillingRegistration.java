@@ -20,14 +20,14 @@ public final class FluidDrillingRegistration {
             if (definition == null) continue;
             MachineDefinitionOverrides.editMultiblock(definition, properties -> {
                 int tier = properties.tier();
-                var previous = properties.tooltipBuilder();
-                properties.tooltipBuilder((stack, lines) -> {
-                    if (previous != null) previous.accept(stack, lines);
-                    lines.removeIf(line -> line.getContents() instanceof TranslatableContents text &&
-                            text.getKey().equals("gtceu.machine.fluid_drilling_rig.depletion"));
-                    lines.add(Component.translatable("cosmiccore.fluid_drill.area.tooltip", 2 * (tier - 1) + 1));
-                    lines.add(Component.translatable("cosmiccore.fluid_drill.hatches"));
-                });
+                var tooltip = properties.tooltip();
+                tooltip.getTooltipEntries().values()
+                        .forEach(entries -> entries.removeIf(entry -> entry.component().left()
+                                .filter(line -> line.getContents() instanceof TranslatableContents text &&
+                                        text.getKey().equals("machine.gtceu.fluid_drilling_rig.depletion"))
+                                .isPresent()));
+                tooltip.tooltip(Component.translatable("cosmiccore.fluid_drill.area.tooltip", 2 * (tier - 1) + 1));
+                tooltip.tooltip(Component.translatable("cosmiccore.fluid_drill.hatches"));
                 properties.patterns().put("main", machine -> MultiblockPatternBuilder.start(FRONT, UP, RIGHT)
                         .slice("XXX", "#F#", "#F#", "#F#", "###", "###", "###")
                         .slice("XXX", "FCF", "FCF", "FCF", "#F#", "#F#", "#F#")

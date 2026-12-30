@@ -71,9 +71,9 @@ import com.gregtechceu.gtceu.common.machine.multiblock.part.FluidHatchPartMachin
 import com.gregtechceu.gtceu.common.machine.multiblock.part.RotorHolderPartMachine;
 import com.gregtechceu.gtceu.common.mui.GTGuiTheme;
 import com.gregtechceu.gtceu.common.mui.GTSingleblockMachinePanels;
-import com.gregtechceu.gtceu.data.lang.LangHandler;
-import com.gregtechceu.gtceu.utils.FormattingUtil;
 import com.gregtechceu.gtceu.utils.TagUtil;
+import com.gregtechceu.gtceu.utils.lang.FormattingUtil;
+import com.gregtechceu.gtceu.utils.lang.LangUtil;
 import com.gregtechceu.gtceu.utils.memoization.GTMemoizer;
 
 import net.minecraft.network.chat.Component;
@@ -120,7 +120,7 @@ public class CosmicMachines {
 
     public static final MachineEntry<MachineDefinition> LEYLINE_ME_HATCH = REGISTRATE
             .machine("leyline_me_hatch", LeylineMEHatch::new)
-            .langValue("ME Leyline Pattern Hatch").tier(MV).rotationState(RotationState.ALL)
+            .lang("ME Leyline Pattern Hatch").tier(MV).rotationState(RotationState.ALL)
             .modelProperty(GTMachineModelProperties.IS_FORMED, false)
             .overlayTieredHullModel(GTCEu.id("block/machine/part/computation_data_hatch"))
             .register();
@@ -128,7 +128,7 @@ public class CosmicMachines {
     public static final MachineEntry<MultiblockMachineDefinition> LEYLINE_COMPRESSOR = REGISTRATE
             .multiblock("leyline_compressor",
                     LeylineCompressorMachine::new)
-            .langValue("Leyline Compressor").rotationState(RotationState.NON_Y_AXIS)
+            .lang("Leyline Compressor").rotationState(RotationState.NON_Y_AXIS)
             .recipeType(CosmicRecipeTypes.LEYLINE_FABRICATION)
             .appearanceBlock(LIGHTWEIGHT_DARK_STEEL_CASING)
             .pattern(definition -> MultiblockPatternBuilder.start(BACK, DOWN, LEFT)
@@ -172,7 +172,7 @@ public class CosmicMachines {
 
     public static final MachineEntry<MachineDefinition> POWER_TOWER_ME_INPUT = REGISTRATE
             .machine("power_tower_me_input", info -> new PowerTowerMEHatch(info, true))
-            .langValue("Power Tower ME Input").tier(HV).rotationState(RotationState.ALL)
+            .lang("Power Tower ME Input").tier(HV).rotationState(RotationState.ALL)
             .modelProperty(GTMachineModelProperties.IS_FORMED, false)
             .tooltips(Component.translatable("cosmiccore.tower_me.input_tooltip"),
                     Component.translatable("cosmiccore.tower_me.copy_hint"))
@@ -181,7 +181,7 @@ public class CosmicMachines {
 
     public static final MachineEntry<MachineDefinition> POWER_TOWER_ME_OUTPUT = REGISTRATE
             .machine("power_tower_me_output", info -> new PowerTowerMEHatch(info, false))
-            .langValue("Power Tower ME Output").tier(HV).rotationState(RotationState.ALL)
+            .lang("Power Tower ME Output").tier(HV).rotationState(RotationState.ALL)
             .modelProperty(GTMachineModelProperties.IS_FORMED, false)
             .tooltips(Component.translatable("cosmiccore.tower_me.output_tooltip"),
                     Component.translatable("cosmiccore.tower_me.bind_hint"))
@@ -190,7 +190,7 @@ public class CosmicMachines {
 
     public static final MachineEntry<MultiblockMachineDefinition> POWER_TOWER = REGISTRATE
             .multiblock("power_tower", PowerTowerMachine::new)
-            .langValue("Power Tower")
+            .lang("Power Tower")
             .rotationState(RotationState.NON_Y_AXIS)
             .recipeType(GTRecipeTypes.DUMMY_RECIPES)
             .appearanceBlock(REFRACTORY_STRUCTURAL_CASING)
@@ -273,7 +273,7 @@ public class CosmicMachines {
             IO.OUT, VITAE_TIERS, EXPORT_VITAE_NETWORK);
     public static final MachineEntry<MachineDefinition> SPAWNER_HOLDER = REGISTRATE
             .machine("spawner_holder", info -> new SpawnerHatchPartMachine(info, MV))
-            .langValue("Spawner Holder")
+            .lang("Spawner Holder")
             .tier(MV)
             .abilities(VITAE_SPAWNER)
             .rotationState(RotationState.ALL)
@@ -350,7 +350,7 @@ public class CosmicMachines {
             "cosmic_parallel_hatch",
             CosmicParallelHatchPartMachine::new,
             (tier, builder) -> builder
-                    .langValue(switch (tier) {
+                    .lang(switch (tier) {
                         case 9 -> "Extreme";
                         case 10 -> "WarpTech";
                         case 15 -> "Paradox";
@@ -366,7 +366,7 @@ public class CosmicMachines {
     public static final MachineEntry<MachineDefinition>[] COSMIC_MODULE_HATCH = registerTieredMachines("module_hatch",
             ModuleHatchPartMachine::new,
             (tier, builder) -> builder
-                    .langValue(switch (tier) {
+                    .lang(switch (tier) {
                         case 8 -> "Basic";
                         case 9 -> "Advanced";
                         case 10 -> "Elite";
@@ -385,12 +385,12 @@ public class CosmicMachines {
             (tier, builder) -> builder
                     .recipeType(CosmicRecipeTypes.CALX_REACTOR)
                     .ui(GTSingleblockMachinePanels.GENERAL_MACHINE)
-                    .tooltipBuilder((stack, list) -> {
+                    .tooltip(t -> t.customTooltipProvider((stack, context, list) -> {
                         list.add(Component.translatable("cosmiccore.calx_reactor.desc"));
-                    })
-                    .tooltips(workableTiered(tier, GTValues.V[tier], GTValues.V[tier] * 64,
+                    }))
+                    .tooltip(t -> java.util.Arrays.stream(workableTiered(tier, GTValues.V[tier] * 64,
                             CosmicRecipeTypes.CALX_REACTOR,
-                            defaultTankSizeFunction.applyAsInt(tier), true))
+                            defaultTankSizeFunction.applyAsInt(tier), true)).forEach(t::tooltip))
                     .workableTieredHullModel(CosmicCore.id("block/overlay/machine/calx_reactor"))
                     .register(),
             ELECTRIC_TIERS);
@@ -400,12 +400,12 @@ public class CosmicMachines {
             (holder, tier) -> new SimpleTieredMachine(holder, tier, defaultTankSizeFunction),
             (tier, builder) -> builder.recipeType(CosmicRecipeTypes.MANA_LEACHING_TUB)
                     .ui(GTSingleblockMachinePanels.GENERAL_MACHINE)
-                    .tooltipBuilder((stack, list) -> {
+                    .tooltip(t -> t.customTooltipProvider((stack, context, list) -> {
                         list.add(Component.translatable("cosmiccore.mana_leaching_tub.desc"));
-                    })
-                    .tooltips(workableTiered(tier, GTValues.V[tier], GTValues.V[tier] * 64,
+                    }))
+                    .tooltip(t -> java.util.Arrays.stream(workableTiered(tier, GTValues.V[tier] * 64,
                             CosmicRecipeTypes.MANA_LEACHING_TUB,
-                            defaultTankSizeFunction.applyAsInt(tier), true))
+                            defaultTankSizeFunction.applyAsInt(tier), true)).forEach(t::tooltip))
                     .workableTieredHullModel(CosmicCore.id("block/overlay/machine/mana_leaching_tub"))
                     .register(),
             ELECTRIC_TIERS);
@@ -414,11 +414,13 @@ public class CosmicMachines {
             (holder, tier) -> new SimpleTieredMachine(holder, tier, defaultTankSizeFunction),
             (tier, builder) -> builder.recipeType(CosmicRecipeTypes.ROASTER)
                     .ui(GTSingleblockMachinePanels.GENERAL_MACHINE)
-                    .tooltipBuilder((stack, list) -> {
+                    .tooltip(t -> t.customTooltipProvider((stack, context, list) -> {
                         list.add(Component.translatable("cosmiccore.roaster.desc"));
-                    })
-                    .tooltips(workableTiered(tier, GTValues.V[tier], GTValues.V[tier] * 64, CosmicRecipeTypes.ROASTER,
-                            defaultTankSizeFunction.applyAsInt(tier), true))
+                    }))
+                    .tooltip(t -> java.util.Arrays
+                            .stream(workableTiered(tier, GTValues.V[tier] * 64, CosmicRecipeTypes.ROASTER,
+                                    defaultTankSizeFunction.applyAsInt(tier), true))
+                            .forEach(t::tooltip))
                     .workableTieredHullModel(CosmicCore.id("block/overlay/machine/roaster"))
                     .register(),
             ELECTRIC_TIERS);
@@ -427,11 +429,13 @@ public class CosmicMachines {
             (holder, tier) -> new SimpleTieredMachine(holder, tier, defaultTankSizeFunction),
             (tier, builder) -> builder.recipeType(CosmicRecipeTypes.THERMOMAG)
                     .ui(GTSingleblockMachinePanels.GENERAL_MACHINE)
-                    .tooltipBuilder((stack, list) -> {
+                    .tooltip(t -> t.customTooltipProvider((stack, context, list) -> {
                         list.add(Component.translatable("cosmiccore.thermomagnitizer.desc"));
-                    })
-                    .tooltips(workableTiered(tier, GTValues.V[tier], GTValues.V[tier] * 64, CosmicRecipeTypes.THERMOMAG,
-                            defaultTankSizeFunction.applyAsInt(tier), true))
+                    }))
+                    .tooltip(t -> java.util.Arrays
+                            .stream(workableTiered(tier, GTValues.V[tier] * 64, CosmicRecipeTypes.THERMOMAG,
+                                    defaultTankSizeFunction.applyAsInt(tier), true))
+                            .forEach(t::tooltip))
                     .workableTieredHullModel(CosmicCore.id("block/overlay/machine/thermomagnitizer"))
                     .register(),
             ELECTRIC_TIERS);
@@ -439,11 +443,12 @@ public class CosmicMachines {
     public static final MachineEntry<MachineDefinition>[] LAMINATOR = registerTieredMachines("laminator",
             (holder, tier) -> new SimpleTieredMachine(holder, tier, defaultTankSizeFunction),
             (tier, builder) -> builder
-                    .langValue("%s Laminator %s".formatted(VLVH[tier], VLVT[tier]))
+                    .lang("%s Laminator %s".formatted(VLVH[tier], VLVT[tier]))
                     .recipeType(CosmicRecipeTypes.LAMINATOR)
                     .ui(GTSingleblockMachinePanels.GENERAL_MACHINE)
-                    .tooltips(workableTiered(tier, GTValues.V[tier], GTValues.V[tier] * 64,
+                    .tooltip(t -> java.util.Arrays.stream(workableTiered(tier, GTValues.V[tier] * 64,
                             CosmicRecipeTypes.LAMINATOR, defaultTankSizeFunction.applyAsInt(tier), true))
+                            .forEach(t::tooltip))
                     .workableTieredHullModel(GTCEu.id("block/machines/forming_press"))
                     .register(),
             tiersBetween(LV, UIV));
@@ -452,12 +457,12 @@ public class CosmicMachines {
             "aio_lithography_processor",
             (holder, tier) -> new SimpleTieredMachine(holder, tier, defaultTankSizeFunction),
             (tier, builder) -> builder
-                    .langValue("%s AIO Lithography Processor %s".formatted(VLVH[tier], VLVT[tier]))
+                    .lang("%s AIO Lithography Processor %s".formatted(VLVH[tier], VLVT[tier]))
                     .recipeType(CosmicRecipeTypes.AIO_LITHOGRAPHY_PROCESSOR)
                     .ui(GTSingleblockMachinePanels.GENERAL_MACHINE)
-                    .tooltips(workableTiered(tier, GTValues.V[tier], GTValues.V[tier] * 64,
+                    .tooltip(t -> java.util.Arrays.stream(workableTiered(tier, GTValues.V[tier] * 64,
                             CosmicRecipeTypes.AIO_LITHOGRAPHY_PROCESSOR,
-                            defaultTankSizeFunction.applyAsInt(tier), true))
+                            defaultTankSizeFunction.applyAsInt(tier), true)).forEach(t::tooltip))
                     .workableTieredHullModel(CosmicCore.id("block/overlay/machine/aio_lithography_processor"))
                     .register(),
             tiersBetween(LV, UIV));
@@ -466,14 +471,14 @@ public class CosmicMachines {
             "chemical_dehydrator",
             (holder, tier) -> new SimpleTieredMachine(holder, tier, defaultTankSizeFunction),
             (tier, builder) -> builder
-                    .langValue("%s Chemical Dehydrator %s".formatted(VLVH[tier], VLVT[tier]))
+                    .lang("%s Chemical Dehydrator %s".formatted(VLVH[tier], VLVT[tier]))
                     .recipeType(CosmicRecipeTypes.CHEMICAL_DEHYDRATOR)
                     .ui(GTSingleblockMachinePanels.GENERAL_MACHINE)
-                    .tooltipBuilder((stack, list) -> list.add(
-                            Component.translatable("cosmiccore.machine.chemical_dehydrator.tooltip")))
-                    .tooltips(workableTiered(tier, GTValues.V[tier], GTValues.V[tier] * 64,
+                    .tooltip(t -> t.customTooltipProvider((stack, context, list) -> list.add(
+                            Component.translatable("cosmiccore.machine.chemical_dehydrator.tooltip"))))
+                    .tooltip(t -> java.util.Arrays.stream(workableTiered(tier, GTValues.V[tier] * 64,
                             CosmicRecipeTypes.CHEMICAL_DEHYDRATOR,
-                            defaultTankSizeFunction.applyAsInt(tier), true))
+                            defaultTankSizeFunction.applyAsInt(tier), true)).forEach(t::tooltip))
                     .workableTieredHullModel(GTCEu.id("block/machines/thermal_centrifuge"))
                     .register(),
             tiersBetween(LV, UIV));
@@ -481,13 +486,13 @@ public class CosmicMachines {
     public static final MachineEntry<MachineDefinition>[] CRYSTALLIZER = registerTieredMachines("crystallizer",
             (holder, tier) -> new SimpleTieredMachine(holder, tier, defaultTankSizeFunction),
             (tier, builder) -> builder
-                    .langValue("%s Crystallizer %s".formatted(VLVH[tier], VLVT[tier]))
+                    .lang("%s Crystallizer %s".formatted(VLVH[tier], VLVT[tier]))
                     .recipeType(CosmicRecipeTypes.CRYSTALLIZER)
                     .recipeModifier(OC_NON_PERFECT)
                     .ui(GTSingleblockMachinePanels.GENERAL_MACHINE)
-                    .tooltips(workableTiered(tier, GTValues.V[tier], GTValues.V[tier] * 64,
+                    .tooltip(t -> java.util.Arrays.stream(workableTiered(tier, GTValues.V[tier] * 64,
                             CosmicRecipeTypes.CRYSTALLIZER,
-                            defaultTankSizeFunction.applyAsInt(tier), true))
+                            defaultTankSizeFunction.applyAsInt(tier), true)).forEach(t::tooltip))
                     .workableTieredHullModel(GTCEu.id("block/machines/autoclave"))
                     .register(),
             tiersBetween(MV, UIV));
@@ -495,13 +500,13 @@ public class CosmicMachines {
     public static final MachineEntry<MachineDefinition>[] DESALTER = registerTieredMachines("desalter",
             (holder, tier) -> new SimpleTieredMachine(holder, tier, defaultTankSizeFunction),
             (tier, builder) -> builder
-                    .langValue("%s Desalter %s".formatted(VLVH[tier], VLVT[tier]))
+                    .lang("%s Desalter %s".formatted(VLVH[tier], VLVT[tier]))
                     .recipeType(CosmicRecipeTypes.SIMPLE_DESALTER)
                     .recipeModifier(OC_NON_PERFECT)
                     .ui(GTSingleblockMachinePanels.GENERAL_MACHINE)
-                    .tooltips(workableTiered(tier, GTValues.V[tier], GTValues.V[tier] * 64,
+                    .tooltip(t -> java.util.Arrays.stream(workableTiered(tier, GTValues.V[tier] * 64,
                             CosmicRecipeTypes.SIMPLE_DESALTER,
-                            defaultTankSizeFunction.applyAsInt(tier), true))
+                            defaultTankSizeFunction.applyAsInt(tier), true)).forEach(t::tooltip))
                     .workableTieredHullModel(GTCEu.id("block/machines/chemical_bath"))
                     .register(),
             tiersBetween(LV, MV));
@@ -511,12 +516,13 @@ public class CosmicMachines {
             (tier, builder) -> builder
                     .recipeType(CosmicRecipeTypes.VAC_BUBBLER)
                     .ui(GTSingleblockMachinePanels.GENERAL_MACHINE)
-                    .tooltipBuilder((stack, list) -> {
+                    .tooltip(t -> t.customTooltipProvider((stack, context, list) -> {
                         list.add(Component.translatable("cosmiccore.vacuum_bubbler.desc"));
-                    })
-                    .tooltips(
-                            workableTiered(tier, GTValues.V[tier], GTValues.V[tier] * 64, CosmicRecipeTypes.VAC_BUBBLER,
+                    }))
+                    .tooltip(t -> java.util.Arrays
+                            .stream(workableTiered(tier, GTValues.V[tier] * 64, CosmicRecipeTypes.VAC_BUBBLER,
                                     defaultTankSizeFunction.applyAsInt(tier), true))
+                            .forEach(t::tooltip))
                     .workableTieredHullModel(CosmicCore.id("block/overlay/machine/vacuum_bubbler"))
                     .register(),
             ELECTRIC_TIERS);
@@ -524,13 +530,13 @@ public class CosmicMachines {
     public static final MachineEntry<MachineDefinition>[] WIRELESS_CHARGER = registerTieredMachines("wireless_charger",
             WirelessChargerMachine::new,
             (tier, builder) -> builder
-                    .langValue("%s Wireless Charger".formatted(VN[tier]))
-                    .tooltipBuilder((stack, list) -> {
+                    .lang("%s Wireless Charger".formatted(VN[tier]))
+                    .tooltip(t -> t.customTooltipProvider((stack, context, list) -> {
                         list.add(Component.translatable("cosmiccore.wireless_charger.range.single",
                                 FormattingUtil.formatNumbers(2048L * (tier - GTValues.MV))));
                         list.add(Component.translatable("cosmiccore.wireless_charger.range.mixed",
                                 FormattingUtil.formatNumbers(1024L * (tier - GTValues.MV))));
-                    })
+                    }))
                     .workableTieredHullModel(CosmicCore.id("block/overlay/machine/wireless_charger"))
                     .register(),
             GTValues.tiersBetween(HV, UIV));
@@ -538,10 +544,10 @@ public class CosmicMachines {
     public static final MachineEntry<MachineDefinition>[] FLIGHT_DIFFUSER = registerTieredMachines("flight_diffuser",
             FlightDiffuserMachine::new,
             (tier, builder) -> builder
-                    .langValue("%s Flight Diffuser".formatted(VN[tier]))
+                    .lang("%s Flight Diffuser".formatted(VN[tier]))
                     .modelProperty(GTMachineModelProperties.IS_ACTIVE, false)
                     .modelProperty(GTMachineModelProperties.IS_WORKING_ENABLED, true)
-                    .tooltipBuilder((stack, list) -> {
+                    .tooltip(t -> t.customTooltipProvider((stack, context, list) -> {
                         int range = FlightDiffuserMachine.RANGE +
                                 FlightDiffuserMachine.RANGEBOOST * (tier - GTValues.LV);
                         list.add(Component.translatable("cosmiccore.flight_diffuser.range",
@@ -550,7 +556,7 @@ public class CosmicMachines {
                                 FormattingUtil.formatNumbers(GTValues.V[tier] * FlightDiffuserMachine.AMPERAGE),
                                 VN[tier]));
                         list.add(Component.translatable("cosmiccore.flight_diffuser.landing"));
-                    })
+                    }))
                     .workableTieredHullModel(CosmicCore.id("block/overlay/machine/wireless_charger"))
                     .register(),
             GTValues.tiersBetween(LV, UIV));
@@ -560,20 +566,20 @@ public class CosmicMachines {
 
     public static final MachineEntry<MachineDefinition>[] BIO_LAB_SINGLE = registerTieredMachines("biolab",
             (holder, tier) -> new SimpleTieredMachine(holder, tier, defaultTankSizeFunction), (tier, builder) -> builder
-                    .langValue("%s Bio Lab %s".formatted(VLVH[tier], VLVT[tier]))
+                    .lang("%s Bio Lab %s".formatted(VLVH[tier], VLVT[tier]))
                     .rotationState(RotationState.NON_Y_AXIS)
                     .recipeType(BIO_LAB)
                     .recipeModifier(OC_NON_PERFECT)
                     .ui(GTSingleblockMachinePanels.GENERAL_MACHINE)
                     .workableTieredHullModel(GTCEu.id("block/machines/brewery"))
-                    .tooltips(workableTiered(tier, GTValues.V[tier], GTValues.V[tier] * 64,
-                            BIO_LAB, defaultTankSizeFunction.applyAsInt(tier), true))
+                    .tooltip(t -> java.util.Arrays.stream(workableTiered(tier, GTValues.V[tier] * 64,
+                            BIO_LAB, defaultTankSizeFunction.applyAsInt(tier), true)).forEach(t::tooltip))
                     .register(),
             LV, MV, HV, EV, IV, LuV, ZPM, UV);
 
     public final static MachineEntry<MachineDefinition> COSMIC_STOCKING_ME_PART_BUS = REGISTRATE
             .machine("cosmic_me_assemblyline_bus", CosmicStockingBusPartMachine::new)
-            .langValue("ME Assembly Line Bus")
+            .lang("ME Assembly Line Bus")
             .tier(UV)
             .rotationState(RotationState.ALL)
             .abilities(ME_ASSEMBLY_PARTS)
@@ -587,7 +593,7 @@ public class CosmicMachines {
                     Component.translatable("cosmiccore.machine.me.stocking_item.tooltip.4"),
                     Component.translatable("cosmiccore.machine.me.stocking_item.tooltip.5"),
                     Component.translatable("cosmiccore.machine.me.stocking_item.tooltip.6"),
-                    Component.translatable("gtceu.part_sharing.enabled"))
+                    Component.translatable("gui.gtceu.multiblock.part_sharing.enabled"))
             .register();
 
     public static final MachineEntry<MachineDefinition>[] ME_COMPUTATION_CORES = registerMEComputationComponents(
@@ -600,7 +606,7 @@ public class CosmicMachines {
 
     public static final MachineEntry<MachineDefinition> ME_COMPUTATION_UPLINK = REGISTRATE
             .machine("me_computation_uplink", MEComputationUplinkPartMachine::new)
-            .langValue("ME Computation Uplink")
+            .lang("ME Computation Uplink")
             .tier(HV)
             .rotationState(RotationState.ALL)
             .abilities(CosmicPartAbility.ME_COMPUTATION_UPLINK)
@@ -615,12 +621,12 @@ public class CosmicMachines {
                             "cosmiccore.machine.me_computation_uplink.tooltip.4",
                             ComputeTuning.PHYSICAL_LINK_GROUP_RESERVATION,
                             ComputeTuning.PHYSICAL_LINKS_PER_GROUP),
-                    Component.translatable("gtceu.part_sharing.disabled"))
+                    Component.translatable("gui.gtceu.multiblock.part_sharing.disabled"))
             .register();
 
     public final static MachineEntry<MachineDefinition> COSMIC_STOCKING_ME_PART_HATCH = REGISTRATE
             .machine("cosmic_me_assemblyline_hatch", CosmicStockingHatchPartMachine::new)
-            .langValue("ME Assembly Line Hatch")
+            .lang("ME Assembly Line Hatch")
             .tier(UV)
             .rotationState(RotationState.ALL)
             .abilities(ME_ASSEMBLY_PARTS_FLUID)
@@ -634,7 +640,7 @@ public class CosmicMachines {
                     Component.translatable("cosmiccore.machine.me.stocking_item.tooltip.4"),
                     Component.translatable("cosmiccore.machine.me.stocking_item.tooltip.5"),
                     Component.translatable("cosmiccore.machine.me.stocking_item.tooltip.6"),
-                    Component.translatable("gtceu.part_sharing.enabled"))
+                    Component.translatable("gui.gtceu.multiblock.part_sharing.enabled"))
             .register();
 
     static {
@@ -666,7 +672,7 @@ public class CosmicMachines {
             "rotor_holder",
             RotorHolderPartMachine::new,
             (tier, builder) -> builder
-                    .langValue("%s Rotor Holder".formatted(VNF[tier]))
+                    .lang("%s Rotor Holder".formatted(VNF[tier]))
                     .rotationState(RotationState.ALL)
                     .abilities(PartAbility.ROTOR_HOLDER)
                     .modelProperty(IS_FORMED, false)
@@ -674,9 +680,9 @@ public class CosmicMachines {
                     .modelProperty(IS_ROTOR_SPINNING, false)
                     .modelProperty(IS_EMISSIVE_ROTOR, false)
                     .model(createRotorHolderModel())
-                    .tooltips(LangHandler
-                            .getMultiLang("gtceu.machine.rotor_holder.tooltip"))
-                    .tooltips(Component.translatable("gtceu.part_sharing.disabled"))
+                    .tooltips(LangUtil.getFromMultiLang("machine.gtceu.rotor_holder.tooltip", 0),
+                            LangUtil.getFromMultiLang("machine.gtceu.rotor_holder.tooltip", 1))
+                    .tooltips(Component.translatable("gui.gtceu.multiblock.part_sharing.disabled"))
                     .register(),
             LV, MV);
 
@@ -746,16 +752,16 @@ public class CosmicMachines {
         return registerTieredMachines(name,
                 (holder, tier) -> new SoulHatchPartMachine(holder, tier, io),
                 (tier, builder) -> builder
-                        .langValue(GTValues.VNF[tier] + ' ' + displayName)
+                        .lang(GTValues.VNF[tier] + ' ' + displayName)
                         .abilities(abilities)
                         .rotationState(RotationState.ALL)
                         .modelProperty(GTMachineModelProperties.IS_FORMED, false)
                         .overlayTieredHullModel("soul_hatch")
-                        .tooltipBuilder((item, tooltip) -> {
+                        .tooltip(t -> t.customTooltipProvider((item, context, tooltip) -> {
                             if (io == IO.IN)
                                 tooltip.add(Component.translatable("tooltip.cosmiccore.soul_hatch.input",
                                         SoulHatchPartMachine.getMaxConsumption(tier)));
-                        }).register(),
+                        })).register(),
                 tiers);
     }
 
@@ -764,14 +770,16 @@ public class CosmicMachines {
         return registerTieredMachines(name,
                 (holder, tier) -> new QuintessentiaHatchPartMachine(holder, tier, io),
                 (tier, builder) -> builder
-                        .langValue(GTValues.VNF[tier] + ' ' + displayName)
+                        .lang(GTValues.VNF[tier] + ' ' + displayName)
                         .abilities(abilities)
                         .rotationState(RotationState.ALL)
                         .modelProperty(GTMachineModelProperties.IS_FORMED, false)
                         .overlayTieredHullModel("soul_hatch")
-                        .tooltipBuilder((item, tooltip) -> tooltip.add(Component.translatable(
-                                "tooltip.cosmiccore.quintessentia_hatch.limit",
-                                QuintessentiaHatchPartMachine.getMaxCapacity(tier, SoulType.Anima))))
+                        .tooltip(t -> t.customTooltipProvider((item, context,
+                                                               tooltip) -> tooltip.add(Component.translatable(
+                                                                       "tooltip.cosmiccore.quintessentia_hatch.limit",
+                                                                       QuintessentiaHatchPartMachine
+                                                                               .getMaxCapacity(tier, SoulType.Anima)))))
                         .register(),
                 tiers);
     }
@@ -781,7 +789,7 @@ public class CosmicMachines {
         return registerTieredMachines(name,
                 (holder, tier) -> new EmberHatchPartMachine(holder, tier, io),
                 (tier, builder) -> {
-                    builder.langValue((tier == GTValues.ULV ? "Steam" : GTValues.VNF[tier]) + ' ' + displayName)
+                    builder.lang((tier == GTValues.ULV ? "Steam" : GTValues.VNF[tier]) + ' ' + displayName)
                             .abilities(abilities)
                             .rotationState(RotationState.ALL)
                             .modelProperty(GTMachineModelProperties.IS_FORMED, false);
@@ -790,7 +798,7 @@ public class CosmicMachines {
                     } else {
                         builder.overlayTieredHullModel("ember_hatch");
                     }
-                    return builder.tooltipBuilder((item, tooltip) -> {
+                    return builder.tooltip(t -> t.customTooltipProvider((item, context, tooltip) -> {
                         if (io == IO.IN) {
                             tooltip.add(Component.translatable("tooltip.cosmiccore.ember_hatch.capacity",
                                     EmberHatchPartMachine.getMaxCapacity(tier)));
@@ -800,7 +808,7 @@ public class CosmicMachines {
                             tooltip.add(Component.translatable("tooltip.cosmiccore.ember_hatch.capacity",
                                     EmberHatchPartMachine.getMaxCapacity(tier)));
                         }
-                    }).register();
+                    })).register();
                 },
                 tiers);
     }
@@ -815,22 +823,22 @@ public class CosmicMachines {
         String hatchName = (substation ? "Substation " : "") +
                 (io == IO.IN ? "Energy Hatch" : "Dynamo Hatch");
         String tooltipKey = substation ?
-                "gtceu.machine.substation_hatch." + direction + ".tooltip" :
-                "gtceu.machine.energy_hatch." + direction + "_hi_amp.tooltip";
+                "machine.gtceu.substation_hatch." + direction + ".tooltip" :
+                "machine.gtceu.energy_hatch." + direction + "_hi_amp.tooltip";
         long capacityMultiplier = io == IO.IN ? 16L : 64L;
         return registerTieredMachines(name,
                 (holder, tier) -> new EnergyHatchPartMachine(holder, tier, io, amperage),
                 (tier, builder) -> builder
-                        .langValue(VNF[tier] + " " + amperage + "A " + hatchName)
+                        .lang(VNF[tier] + " " + amperage + "A " + hatchName)
                         .rotationState(RotationState.ALL)
                         .abilities(ability)
                         .modelProperty(IS_FORMED, false)
                         .tooltips(
-                                Component.translatable("gtceu.universal.tooltip.voltage_" + tooltipDirection,
+                                Component.translatable("cosmiccore.universal.tooltip.voltage_" + tooltipDirection,
                                         FormattingUtil.formatNumbers(V[tier]), VNF[tier]),
-                                Component.translatable("gtceu.universal.tooltip.amperage_" + tooltipDirection,
+                                Component.translatable("cosmiccore.universal.tooltip.amperage_" + tooltipDirection,
                                         amperage),
-                                Component.translatable("gtceu.universal.tooltip.energy_storage_capacity",
+                                Component.translatable("common.gtceu.tooltip.energy_storage_capacity",
                                         FormattingUtil.formatNumbers(V[tier] * capacityMultiplier * amperage)),
                                 Component.translatable(tooltipKey))
                         .overlayTieredHullModel(GTCEu.id(
@@ -847,7 +855,7 @@ public class CosmicMachines {
         return registerTieredMachines(name,
                 (holder, tier) -> new WirelessEnergyHatchPartMachine(holder, tier, io, amperage),
                 (tier, builder) -> builder
-                        .langValue(VNF[tier] + ' ' + displayName)
+                        .lang(VNF[tier] + ' ' + displayName)
                         .abilities(abilities)
                         .modelProperty(GTMachineModelProperties.IS_FORMED, false)
                         .rotationState(RotationState.ALL)
@@ -867,20 +875,20 @@ public class CosmicMachines {
                         .rotationState(RotationState.ALL)
                         .overlayTieredHullModel(model)
                         .modelProperty(GTMachineModelProperties.IS_FORMED, false)
-                        .tooltipBuilder((item, tooltip) -> {
+                        .tooltip(t -> t.customTooltipProvider((item, context, tooltip) -> {
                             if (io == IO.IN)
                                 tooltip.add(Component.translatable("tooltip.cosmiccore.thermia_hatch_limit",
                                         ThermiaHatchPartMachine.getThermiaLimits(tier)));
                             else
                                 tooltip.add(Component.translatable("tooltip.cosmiccore.thermia_hatch_limit",
                                         ThermiaHatchPartMachine.getThermiaLimits(tier)));
-                        }).register(),
+                        })).register(),
                 tiers);
     }
 
     public static final MachineEntry<MachineDefinition> CROP_HOLDER = REGISTRATE
             .machine("crop_holder", CropHolderPartMachines::new)
-            .langValue("Crop Holder")
+            .lang("Crop Holder")
             .tier(HV)
             .rotationState(RotationState.ALL)
             .modelProperty(GTMachineModelProperties.IS_FORMED, false)
@@ -896,7 +904,7 @@ public class CosmicMachines {
 
     public static final MachineEntry<MachineDefinition> SENSOR_HATCH = REGISTRATE
             .machine("sensor_hatch", WirelessDataSensor::new)
-            .langValue("Sensor Hatch")
+            .lang("Sensor Hatch")
             .rotationState(RotationState.ALL)
             .abilities(PSS_SENSORS)
             .modelProperty(GTMachineModelProperties.IS_FORMED, false)
@@ -912,7 +920,7 @@ public class CosmicMachines {
             .rotationState(RotationState.NONE)
             .model(createSingleOverlayTieredHullMachineModel(GTModels.BLANK_TEXTURE,
                     GTCEu.id("block/overlay/machine/overlay_energy_emitter")))
-            .tooltipBuilder(CREATIVE_TOOLTIPS)
+            .tooltip(t -> t.customTooltipProvider((stack, context, lines) -> CREATIVE_TOOLTIPS.accept(stack, lines)))
             .tier(GTValues.MAX)
             .register();
 
@@ -941,7 +949,7 @@ public class CosmicMachines {
                     " ME Computation Core" : " ME Power Relay");
             var builder = REGISTRATE
                     .machine(id, info -> new MEComputationComponentPartMachine(info, role, componentTier))
-                    .langValue(displayName)
+                    .lang(displayName)
                     .tier(tier)
                     .rotationState(RotationState.ALL)
                     .abilities(role == MEComputationComponentPartMachine.Role.COMPUTATION_CORE ?
@@ -958,13 +966,13 @@ public class CosmicMachines {
                             Component.translatable(
                                     "cosmiccore.machine.me_computation_core.tooltip.1",
                                     componentTier.coreStandbyEuPerTick()),
-                            Component.translatable("gtceu.part_sharing.disabled"))
+                            Component.translatable("gui.gtceu.multiblock.part_sharing.disabled"))
                             .register() :
                     builder.tooltips(
                             Component.translatable(
                                     "cosmiccore.machine.me_power_relay.tooltip.0",
                                     componentTier.relayEuPerTick()),
-                            Component.translatable("gtceu.part_sharing.disabled"))
+                            Component.translatable("gui.gtceu.multiblock.part_sharing.disabled"))
                             .register();
         }
         return definitions;
@@ -972,16 +980,16 @@ public class CosmicMachines {
 
     public static final MachineEntry<MultiblockMachineDefinition> DIMENSIONAL_ENERGY_CAPACITOR = REGISTRATE
             .multiblock("dimensional_energy_capacitor", DimensionalEnergyCapacitor::new)
-            .langValue("Power Substation")
+            .lang("Power Substation")
             .rotationState(RotationState.ALL)
             .recipeType(GTRecipeTypes.DUMMY_RECIPES)
             .appearanceBlock(CASING_PALLADIUM_SUBSTATION)
-            .tooltips(Component.translatable("gtceu.machine.power_substation.tooltip.0"),
-                    Component.translatable("gtceu.machine.power_substation.tooltip.1"),
-                    Component.translatable("gtceu.machine.power_substation.tooltip.2",
+            .tooltips(Component.translatable("machine.gtceu.power_substation.tooltip.0"),
+                    Component.translatable("machine.gtceu.power_substation.tooltip.1"),
+                    Component.translatable("machine.gtceu.power_substation.tooltip.2",
                             PowerSubstationMachine.MAX_BATTERY_LAYERS),
-                    Component.translatable("gtceu.machine.power_substation.tooltip.3"),
-                    Component.translatable("gtceu.machine.power_substation.tooltip.4",
+                    Component.translatable("machine.gtceu.power_substation.tooltip.3"),
+                    Component.translatable("machine.gtceu.power_substation.tooltip.4",
                             PowerSubstationMachine.PASSIVE_DRAIN_MAX_PER_STORAGE / 1000),
                     Component.translatable("gtceu.machine.dec.tooltip.0"),
                     Component.translatable("gtceu.machine.dec.tooltip.1"),
@@ -1016,17 +1024,17 @@ public class CosmicMachines {
 
     public static final MachineEntry<MultiblockMachineDefinition> DIMENSIONAL_ENERGY_INTERFACE = REGISTRATE
             .multiblock("dimensional_energy_interface", DimensionalEnergyInterface::new)
-            .langValue("Power Substation Dimensional Interface")
+            .lang("Power Substation Dimensional Interface")
             .rotationState(RotationState.ALL)
             .recipeType(GTRecipeTypes.DUMMY_RECIPES)
             .appearanceBlock(TRITANIUM_LINED_HEAVY_NEUTRONIUM_CASING)
-            .tooltips(Component.translatable("gtceu.machine.active_transformer.tooltip.0"),
-                    Component.translatable("gtceu.machine.active_transformer.tooltip.1"))
-            .tooltipBuilder(
-                    (stack,
-                     components) -> components.add(Component.translatable("gtceu.machine.active_transformer.tooltip.2")
-                             .append(Component.translatable("gtceu.machine.active_transformer.tooltip.3")
-                                     .withStyle(TooltipHelper.RAINBOW_HSL_SLOW))))
+            .tooltips(Component.translatable("machine.gtceu.active_transformer.tooltip.0"),
+                    Component.translatable("machine.gtceu.active_transformer.tooltip.1"))
+            .tooltip(t -> t.customTooltipProvider(
+                    (stack, context,
+                     components) -> components.add(Component.translatable("machine.gtceu.active_transformer.tooltip.2")
+                             .append(Component.translatable("machine.gtceu.active_transformer.tooltip.3")
+                                     .withStyle(TooltipHelper.RAINBOW_HSL_SLOW)))))
             .tooltips(Component.translatable("gtceu.machine.dec.tooltip.4"))
             .pattern((definition) -> MultiblockPatternBuilder
                     .start(RelativeDirection.FRONT, RelativeDirection.UP, RelativeDirection.LEFT)
@@ -1054,7 +1062,7 @@ public class CosmicMachines {
                     ResourceLocation.fromNamespaceAndPath(GTCEu.MOD_ID, "block/overlay/machine/overlay_fluid_hatch"))
             .tooltips(Component.translatable("gtceu.machine.steam_fluid_hatch_notice"))
             .modelProperty(GTMachineModelProperties.IS_FORMED, false)
-            .langValue("Fluid Input Hatch (Steam)")
+            .lang("Fluid Input Hatch (Steam)")
             .register();
     public static final MachineEntry<MachineDefinition> STEAM_EXPORT_HATCH = REGISTRATE
             .machine("steam_fluid_output_hatch", holder -> new SteamFluidHatchPartMachine(holder, IO.OUT, 4000, 1))
@@ -1065,12 +1073,12 @@ public class CosmicMachines {
                     ResourceLocation.fromNamespaceAndPath(GTCEu.MOD_ID, "block/overlay/machine/overlay_fluid_hatch"),
                     ResourceLocation.fromNamespaceAndPath(GTCEu.MOD_ID, "block/overlay/machine/overlay_fluid_hatch"))
             .modelProperty(GTMachineModelProperties.IS_FORMED, false)
-            .langValue("Fluid Output Hatch (Steam)")
+            .lang("Fluid Output Hatch (Steam)")
             .register();
 
     public static final MachineEntry<MultiblockMachineDefinition> WIRELESS_DATA_TRANSMITTER = REGISTRATE
             .multiblock("wireless_data_transmitter", WirelessDataBankMachine::new)
-            .langValue("Wireless Data Transmitter")
+            .lang("Wireless Data Transmitter")
             .rotationState(RotationState.NON_Y_AXIS)
             .appearanceBlock(HIGH_POWER_CASING)
             .recipeType(GTRecipeTypes.DUMMY_RECIPES)
@@ -1171,7 +1179,7 @@ public class CosmicMachines {
             .register();
     public static final MachineEntry<MultiblockMachineDefinition> LOCAL_POWER_CAPACITOR = REGISTRATE
             .multiblock("capacitor_array", PowerCapacitorMachine::new)
-            .langValue("Power Capacitor")
+            .lang("Power Capacitor")
             .rotationState(RotationState.NON_Y_AXIS)
             .appearanceBlock(SOMARUST_CASING)
             .recipeType(GTRecipeTypes.DUMMY_RECIPES)
@@ -1204,7 +1212,7 @@ public class CosmicMachines {
 
     public static final MachineEntry<MachineDefinition> WIRELESS_DATA_HATCH = REGISTRATE
             .machine("wireless_data_hatch", WirelessDataHatchPartMachine::new)
-            .langValue("Wireless Data Hatch")
+            .lang("Wireless Data Hatch")
             .rotationState(RotationState.ALL)
             .abilities(PartAbility.DATA_ACCESS)
             .modelProperty(GTMachineModelProperties.IS_FORMED, false)
@@ -1217,16 +1225,16 @@ public class CosmicMachines {
                     (blockEntity) -> new DroneMaintenanceInterfacePartMachine(blockEntity))
             .rotationState(RotationState.ALL)
             .abilities(PartAbility.MAINTENANCE)
-            .tooltips(Component.translatable("gtceu.part_sharing.disabled"))
+            .tooltips(Component.translatable("gui.gtceu.multiblock.part_sharing.disabled"))
             .tier(DroneStationServiceLogic.INTERFACE_TIER)
             .modelProperty(GTMachineModelProperties.IS_FORMED, false)
             .overlayTieredHullModel("drone_hatch_maint")
-            .langValue("Drone Maintenance Interface")
+            .lang("Drone Maintenance Interface")
             .register();
 
     public static final MachineEntry<MachineDefinition> STERILIZATION_HATCH = REGISTRATE
             .machine("sterilization_hatch", (holder) -> new SterilizationHatchPartMachine(holder, ZPM, IO.IN, 16000))
-            .langValue("Sterilzation Hatch")
+            .lang("Sterilzation Hatch")
             .rotationState(RotationState.ALL)
             .tier(ZPM)
             .modelProperty(GTMachineModelProperties.IS_FORMED, false)
@@ -1237,7 +1245,7 @@ public class CosmicMachines {
     public static final MachineEntry<MachineDefinition> HUGE_STERILIZATION_HATCH = REGISTRATE
             .machine("huge_sterilization_hatch",
                     (holder) -> new SterilizationHatchPartMachine(holder, ZPM, IO.IN, 16000))
-            .langValue("Sterilzation Hatch")
+            .lang("Sterilzation Hatch")
             .rotationState(RotationState.ALL)
             .tier(ZPM)
             .modelProperty(GTMachineModelProperties.IS_FORMED, false)
@@ -1494,7 +1502,7 @@ public class CosmicMachines {
                                         .setMaxGlobalLimited(4)))
                         .where('O',
                                 Predicates.abilities(PartAbility.EXPORT_ITEMS)
-                                        .addTooltips(Component.translatable("gtceu.multiblock.pattern.location_end")))
+                                        .addTooltips(Component.translatable("multiblock.gtceu.pattern.location_end")))
                         .where('Y',
                                 blocks(CASING_STEEL_SOLID.get()).or(Predicates.abilities(PartAbility.INPUT_ENERGY)
                                         .setMinGlobalLimited(1).setMaxGlobalLimited(2)))

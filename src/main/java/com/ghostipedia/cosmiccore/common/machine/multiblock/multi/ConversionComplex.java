@@ -10,8 +10,8 @@ import com.gregtechceu.gtceu.api.data.RotationState;
 import com.gregtechceu.gtceu.api.machine.MultiblockMachineDefinition;
 import com.gregtechceu.gtceu.api.machine.multiblock.PartAbility;
 import com.gregtechceu.gtceu.api.multiblock.Predicates;
-import com.gregtechceu.gtceu.api.multiblock.pattern.IBlockPattern;
 import com.gregtechceu.gtceu.api.multiblock.pattern.MultiblockPatternBuilder;
+import com.gregtechceu.gtceu.api.multiblock.pattern.StructurePattern;
 import com.gregtechceu.gtceu.api.recipe.OverclockingLogic;
 import com.gregtechceu.gtceu.api.registry.registrate.entry.MachineEntry;
 import com.gregtechceu.gtceu.common.data.GTMaterials;
@@ -43,7 +43,7 @@ public final class ConversionComplex {
 
     public static final MachineEntry<MultiblockMachineDefinition> CONVERSION_COMPLEX = REGISTRATE
             .multiblock("conversion_complex", ConversionComplexMachine::new)
-            .langValue("Conversion Complex")
+            .lang("Conversion Complex")
             .rotationState(RotationState.ALL)
             .appearanceBlock(LIGHTWEIGHT_STAINLESS_STEEL_CASING)
             .partAppearance(of(LIGHTWEIGHT_STAINLESS_STEEL_CASING::getDefaultState))
@@ -59,9 +59,9 @@ public final class ConversionComplex {
             .tooltips(
                     Component.translatable("cosmiccore.multiblock.conversion_complex.tooltip.0"),
                     Component.translatable("cosmiccore.multiblock.conversion_complex.tooltip.1"))
-            .tooltipBuilder((stack, tooltip) -> {
+            .tooltip(t -> t.customTooltipProvider((stack, context, tooltip) -> {
                 if (!GTUtil.isShiftDown()) {
-                    tooltip.add(Component.translatable("gtceu.tooltip.hold_shift"));
+                    tooltip.add(Component.translatable("common.gtceu.tooltip.hold_shift"));
                     return;
                 }
                 tooltip.add(Component.translatable("cosmiccore.multiblock.conversion_complex.tooltip.shift_header"));
@@ -71,7 +71,7 @@ public final class ConversionComplex {
                 tooltip.add(Component.translatable("cosmiccore.multiblock.conversion_complex.tooltip.hydrocracking"));
                 tooltip.add(Component.translatable("cosmiccore.multiblock.conversion_complex.tooltip.reforming"));
                 tooltip.add(Component.translatable("cosmiccore.multiblock.conversion_complex.tooltip.coking"));
-            })
+            }))
             .modelProperty(ConversionComplexMachine.CONFIGURATION_PROPERTY, 0)
             .pattern(ConversionComplex::corePattern)
             .model(createConfiguredWorkableCasingMachineModel(
@@ -108,7 +108,7 @@ public final class ConversionComplex {
                 () -> cokerPattern(CONVERSION_COMPLEX.get()));
     }
 
-    private static IBlockPattern corePattern(MultiblockMachineDefinition definition) {
+    private static StructurePattern corePattern(MultiblockMachineDefinition definition) {
         return finishFull(MultiblockPatternBuilder.start(BACK, UP, LEFT)
                 .slice("HHHHHHHHH", "H  HSH  H", "H  HHH  H")
                 .slice("HHHHHHHHH", "H  H H  H", "H  HHH  H")
@@ -117,7 +117,7 @@ public final class ConversionComplex {
                 .slice("HHHHHHHHH", "HHHHHHHHH", "HHHHHHHHH"), definition);
     }
 
-    private static IBlockPattern fccPattern(MultiblockMachineDefinition definition) {
+    private static StructurePattern fccPattern(MultiblockMachineDefinition definition) {
         return finishFull(MultiblockPatternBuilder.start(BACK, UP, LEFT)
                 .slice("      AAA", "      AAA", "      AAA", "         ", "         ", "         ", "         ")
                 .slice("      AAA", "      ACA", "      ACA", "       C ", "       C ", "         ", "         ")
@@ -129,7 +129,7 @@ public final class ConversionComplex {
                 definition);
     }
 
-    private static IBlockPattern hydrotreaterPattern(MultiblockMachineDefinition definition) {
+    private static StructurePattern hydrotreaterPattern(MultiblockMachineDefinition definition) {
         return finishFull(MultiblockPatternBuilder.start(BACK, UP, LEFT)
                 .slice("  HHHHHHHHH  ", "  H  HSH  H  ", "  HAAHHHAAH  ", "             ", "             ",
                         "             ")
@@ -144,7 +144,7 @@ public final class ConversionComplex {
                 definition);
     }
 
-    private static IBlockPattern hydrocrackerPattern(MultiblockMachineDefinition definition) {
+    private static StructurePattern hydrocrackerPattern(MultiblockMachineDefinition definition) {
         return finishFull(MultiblockPatternBuilder.start(BACK, UP, LEFT)
                 .slice("  HHHHHHHHH  ", "  H  HSH  H  ", "  HAAHHHAAH  ", "             ", "             ",
                         "             ")
@@ -163,7 +163,7 @@ public final class ConversionComplex {
                 definition);
     }
 
-    private static IBlockPattern reformerPattern(MultiblockMachineDefinition definition) {
+    private static StructurePattern reformerPattern(MultiblockMachineDefinition definition) {
         return finishFull(MultiblockPatternBuilder.start(BACK, UP, LEFT)
                 .slice("AAAHHHHHHHHH", "AAAHAAHSH  H", "AAAHAAHHHAAH", "            ", "            ", "            ")
                 .slice("AAAHHHHHHHHH", "ACCHCCH HFFH", "ACCHCCHHHAAH", " CC CC      ", " CC CC      ", " CC CC      ")
@@ -173,7 +173,7 @@ public final class ConversionComplex {
                 definition);
     }
 
-    private static IBlockPattern cokerPattern(MultiblockMachineDefinition definition) {
+    private static StructurePattern cokerPattern(MultiblockMachineDefinition definition) {
         return finishFull(MultiblockPatternBuilder.start(BACK, UP, LEFT)
                 .slice(" HHHHHHHHH ", " H  HSH  H ", " HAAHHHAAH ", " T  T T  T ", " T  T T  T ", " T  T T  T ",
                         " T  T T  T ", " T  T T  T ", " T  T T  T ")
@@ -188,7 +188,7 @@ public final class ConversionComplex {
                 definition);
     }
 
-    private static IBlockPattern fccModulePattern(MultiblockMachineDefinition definition) {
+    private static StructurePattern fccModulePattern(MultiblockMachineDefinition definition) {
         return finishModule(MultiblockPatternBuilder.start(BACK, UP, LEFT)
                 .slice("      AAA", "      AAA", "      AAA", "         ", "         ", "         ", "         ")
                 .slice("      AAA", "      ACA", "      ACA", "       C ", "       C ", "         ", "         ")
@@ -200,7 +200,7 @@ public final class ConversionComplex {
                 definition);
     }
 
-    private static IBlockPattern hydroprocessingModulePattern(MultiblockMachineDefinition definition) {
+    private static StructurePattern hydroprocessingModulePattern(MultiblockMachineDefinition definition) {
         return finishModule(MultiblockPatternBuilder.start(BACK, UP, LEFT)
                 .slice("             ", "      S      ", "   AA   AA   ", "             ", "             ",
                         "             ")
@@ -215,7 +215,7 @@ public final class ConversionComplex {
                 definition);
     }
 
-    private static IBlockPattern highPressureBoosterPattern(MultiblockMachineDefinition definition) {
+    private static StructurePattern highPressureBoosterPattern(MultiblockMachineDefinition definition) {
         return finishModule(MultiblockPatternBuilder.start(BACK, UP, LEFT)
                 .slice("             ", "      S      ", "             ", "             ", "             ",
                         "             ")
@@ -234,7 +234,7 @@ public final class ConversionComplex {
                 definition);
     }
 
-    private static IBlockPattern reformerModulePattern(MultiblockMachineDefinition definition) {
+    private static StructurePattern reformerModulePattern(MultiblockMachineDefinition definition) {
         return finishModule(MultiblockPatternBuilder.start(BACK, UP, LEFT)
                 .slice("AAA         ", "AAA AA S    ", "AAA AA   AA ", "            ", "            ", "            ")
                 .slice("AAA         ", "ACC CC   FF ", "ACC CC   AA ", " CC CC      ", " CC CC      ", " CC CC      ")
@@ -244,7 +244,7 @@ public final class ConversionComplex {
                 definition);
     }
 
-    private static IBlockPattern cokerModulePattern(MultiblockMachineDefinition definition) {
+    private static StructurePattern cokerModulePattern(MultiblockMachineDefinition definition) {
         return finishModule(MultiblockPatternBuilder.start(BACK, UP, LEFT)
                 .slice("           ", "     S     ", "  AA   AA  ", " T  T T  T ", " T  T T  T ", " T  T T  T ",
                         " T  T T  T ", " T  T T  T ", " T  T T  T ")
@@ -259,8 +259,8 @@ public final class ConversionComplex {
                 definition);
     }
 
-    private static IBlockPattern finishFull(MultiblockPatternBuilder builder,
-                                            MultiblockMachineDefinition definition) {
+    private static StructurePattern finishFull(MultiblockPatternBuilder builder,
+                                               MultiblockMachineDefinition definition) {
         return finishModule(builder
                 .where('H', blocks(LIGHTWEIGHT_STAINLESS_STEEL_CASING.get()).setMinGlobalLimited(70)
                         .or(abilities(PartAbility.INPUT_ENERGY).setMinGlobalLimited(1).setMaxGlobalLimited(2))
@@ -274,8 +274,8 @@ public final class ConversionComplex {
                 definition);
     }
 
-    private static IBlockPattern finishModule(MultiblockPatternBuilder builder,
-                                              MultiblockMachineDefinition definition) {
+    private static StructurePattern finishModule(MultiblockPatternBuilder builder,
+                                                 MultiblockMachineDefinition definition) {
         return builder
                 .where('S', Predicates.controller(blocks(definition.getBlock())))
                 .where('A', blocks(LIGHTWEIGHT_STAINLESS_STEEL_CASING.get()))

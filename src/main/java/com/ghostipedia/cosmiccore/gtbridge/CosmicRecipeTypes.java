@@ -47,7 +47,8 @@ public class CosmicRecipeTypes {
             .register();
     public static final GTRecipeTypeEntry AUTOMATED_RITUALS = recipeType("automated_rituals", MULTIBLOCK)
             .setMaxIOSize(12, 1, 0, 0)
-            .UI(builder -> builder.customRecipeTypeUI(AutomatedRitualRecipeUI::create))
+            .UI(builder -> builder
+                    .customRecipeTypeUI((widget, layout, recipe) -> AutomatedRitualRecipeUI.create(recipe)))
             .setEUIO(IO.IN)
             .register();
 
@@ -793,73 +794,71 @@ public class CosmicRecipeTypes {
         // 8.0.0: GTRecipeType.addDataInfo(...) was removed; register XEI data-info lines on the dataInfos list.
         ORBITAL_FORGE_EBF.get().getDataInfos().add(data -> {
             int temp = data.getInt("ebf_temp");
-            return Component.translatable("gtceu.recipe.temperature", temp).getString();
+            return Component.translatable("gui.gtceu.recipe.temperature", temp);
         });
         ORBITAL_FORGE_EBF.get().getDataInfos().add(data -> {
             int temp = data.getInt("ebf_temp");
             ICoilType requiredCoil = ICoilType.getMinRequiredType(temp);
             if (requiredCoil != null && requiredCoil.getMaterial() != null) {
-                return Component.translatable("gtceu.recipe.coil.tier",
-                        Component.translatable(requiredCoil.getMaterial().value().getUnlocalizedName()).getString())
-                        .getString();
+                return Component.translatable("gui.gtceu.recipe.coil.tier",
+                        Component.translatable(requiredCoil.getMaterial().value().getUnlocalizedName()));
             }
-            return "";
+            return Component.empty();
         });
         ORBITAL_FORGE_ABS.get().getDataInfos().add(data -> {
             int temp = data.getInt("ebf_temp");
-            return Component.translatable("gtceu.recipe.temperature", temp).getString();
+            return Component.translatable("gui.gtceu.recipe.temperature", temp);
         });
         ORBITAL_FORGE_ABS.get().getDataInfos().add(data -> {
             int temp = data.getInt("ebf_temp");
             ICoilType requiredCoil = ICoilType.getMinRequiredType(temp);
             if (requiredCoil != null && requiredCoil.getMaterial() != null) {
-                return Component.translatable("gtceu.recipe.coil.tier",
-                        Component.translatable(requiredCoil.getMaterial().value().getUnlocalizedName()).getString())
-                        .getString();
+                return Component.translatable("gui.gtceu.recipe.coil.tier",
+                        Component.translatable(requiredCoil.getMaterial().value().getUnlocalizedName()));
             }
-            return "";
+            return Component.empty();
         });
         NAQUAHINE_REACTOR.get().getDataInfos().add(data -> {
             int minStrength = data.getInt("min_field");
-            return Component.translatable("cosmiccore.recipe.minField", minStrength).getString();
+            return Component.translatable("cosmiccore.recipe.minField", minStrength);
         });
         NAQUAHINE_REACTOR.get().getDataInfos().add(data -> {
             int decayRate = data.getInt("decay_rate");
             if (!data.getBoolean("per_tick")) {
-                return Component.translatable("cosmiccore.recipe.fieldSlam", decayRate).getString();
+                return Component.translatable("cosmiccore.recipe.fieldSlam", decayRate);
             }
-            return Component.translatable("cosmiccore.recipe.fieldDecay", decayRate).getString();
+            return Component.translatable("cosmiccore.recipe.fieldDecay", decayRate);
         });
         WASP_RECIPES.get().getDataInfos()
-                .add(data -> Component.translatable("cosmiccore.recipe.asteroid_weight_greater_1").getString());
+                .add(data -> Component.translatable("cosmiccore.recipe.asteroid_weight_greater_1"));
         for (GTRecipeTypeEntry type : new GTRecipeTypeEntry[] {
                 ABYSSAL_CULTURE_VAT, BIOMELD_VIVARIUM, SCULK_BIOCHAMBER, BIOMANA_DIGESTOR,
                 MANAWOMB_LEECHING_POND }) {
             type.get().getDataInfos().add(data -> data.contains(BloomwyrmRecipeKeys.BIOPOWER_INPUT) ?
                     Component.translatable(
                             "cosmiccore.bloomwyrm.recipe.biopower_input",
-                            data.getInt(BloomwyrmRecipeKeys.BIOPOWER_INPUT)).getString() :
-                    "");
+                            data.getInt(BloomwyrmRecipeKeys.BIOPOWER_INPUT)) :
+                    Component.empty());
             type.get().getDataInfos().add(data -> data.contains(BloomwyrmRecipeKeys.BIOPOWER_OUTPUT) ?
                     Component.translatable(
                             "cosmiccore.bloomwyrm.recipe.biopower_output",
-                            data.getInt(BloomwyrmRecipeKeys.BIOPOWER_OUTPUT)).getString() :
-                    "");
+                            data.getInt(BloomwyrmRecipeKeys.BIOPOWER_OUTPUT)) :
+                    Component.empty());
             type.get().getDataInfos().add(data -> data.contains(BloomwyrmRecipeKeys.CHARGE_INPUT) ?
                     Component.translatable(
                             "cosmiccore.bloomwyrm.recipe.charge_input",
-                            data.getLong(BloomwyrmRecipeKeys.CHARGE_INPUT)).getString() :
-                    "");
+                            data.getLong(BloomwyrmRecipeKeys.CHARGE_INPUT)) :
+                    Component.empty());
             type.get().getDataInfos().add(data -> data.contains(BloomwyrmRecipeKeys.CHARGE_OUTPUT) ?
                     Component.translatable(
                             "cosmiccore.bloomwyrm.recipe.charge_output",
-                            data.getLong(BloomwyrmRecipeKeys.CHARGE_OUTPUT)).getString() :
-                    "");
+                            data.getLong(BloomwyrmRecipeKeys.CHARGE_OUTPUT)) :
+                    Component.empty());
             type.get().getDataInfos().add(data -> data.contains(BloomwyrmRecipeKeys.MAX_PARALLEL) ?
                     Component.translatable(
                             "cosmiccore.bloomwyrm.recipe.max_parallel",
-                            data.getInt(BloomwyrmRecipeKeys.MAX_PARALLEL)).getString() :
-                    "");
+                            data.getInt(BloomwyrmRecipeKeys.MAX_PARALLEL)) :
+                    Component.empty());
         }
 
         setMaxIOSize(LASER_ENGRAVER_RECIPES.get(), 2, 2, 1, 1);

@@ -29,7 +29,7 @@ public class AtmoPump {
 
     public final static MachineEntry<MultiblockMachineDefinition> ATMO_PUMP = REGISTRATE
             .multiblock("atmo_pump", AtmoPumpBehavior::new)
-            .langValue("§6Atmospheric Siphon")
+            .lang("§6Atmospheric Siphon")
             .rotationState(RotationState.NON_Y_AXIS)
             .recipeType(CosmicRecipeTypes.ATMOSPHERE_SIPHON)
             .appearanceBlock(TRITANIUM_LINED_HEAVY_NEUTRONIUM_CASING)
@@ -84,7 +84,7 @@ public class AtmoPump {
                                     .candidates(PartAbility.ROTOR_HOLDER.getAllBlocks().stream()
                                             .map(BlockInfo::fromBlock))
                                     .toMultiPredicate()
-                                    .addTooltips(Component.translatable("gtceu.multiblock.pattern.clear_amount_3"))
+                                    .addTooltips(Component.translatable("multiblock.gtceu.pattern.clear_amount", 3, 3, 1))
                                     .setExactLimit(4))
                     .build())
             // spotless:on

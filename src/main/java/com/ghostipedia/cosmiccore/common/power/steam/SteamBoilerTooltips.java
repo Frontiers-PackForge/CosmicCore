@@ -12,8 +12,6 @@ import net.minecraft.network.chat.Component;
 
 import it.unimi.dsi.fastutil.Pair;
 
-import java.util.function.BiConsumer;
-
 public final class SteamBoilerTooltips {
 
     private SteamBoilerTooltips() {}
@@ -37,16 +35,16 @@ public final class SteamBoilerTooltips {
     private static void replaceSmallBoilerTooltips(Pair<MachineEntry<MachineDefinition>, MachineEntry<MachineDefinition>> definitions,
                                                    SteamBoilerRates.BoilerType type) {
         MachineDefinitionOverrides.edit(definitions.first(), properties -> {
-            properties.tooltips().clear();
-            properties.tooltipBuilder((stack, tooltip) -> {
+            properties.tooltip(new com.gregtechceu.gtceu.utils.lang.GTCustomTooltip<>());
+            properties.tooltip().customTooltipProvider((stack, context, tooltip) -> {
                 tooltip.add(Component.translatable("cosmiccore.tooltip.steam_boiler.maximum_steam_output",
                         SteamBoilerRates.maximumOutputPerTick(type, false)));
                 tooltip.add(Component.translatable("cosmiccore.tooltip.steam_boiler.temperature_scaling"));
             });
         });
         MachineDefinitionOverrides.edit(definitions.second(), properties -> {
-            properties.tooltips().clear();
-            properties.tooltipBuilder((stack, tooltip) -> {
+            properties.tooltip(new com.gregtechceu.gtceu.utils.lang.GTCustomTooltip<>());
+            properties.tooltip().customTooltipProvider((stack, context, tooltip) -> {
                 tooltip.add(Component.translatable("cosmiccore.tooltip.steam_boiler.maximum_pressurized_output",
                         SteamBoilerRates.maximumOutputPerTick(type, true)));
                 tooltip.add(Component.translatable("cosmiccore.tooltip.steam_boiler.steam_equivalent",
@@ -60,16 +58,13 @@ public final class SteamBoilerTooltips {
                                                   int steamPerWater) {
         int output = SteamBoilerRates.maximumLargeBoilerOutputPerTick(maximumTemperature, steamPerWater);
         MachineDefinitionOverrides.edit(definition, properties -> {
-            BiConsumer<net.minecraft.world.item.ItemStack, java.util.List<Component>> existing = properties
-                    .tooltipBuilder();
-            properties.tooltipBuilder((stack, tooltip) -> {
-                if (existing != null) existing.accept(stack, tooltip);
-                tooltip.add(
-                        Component.translatable("cosmiccore.tooltip.steam_boiler.maximum_pressurized_output", output));
-                tooltip.add(Component.translatable("cosmiccore.tooltip.steam_boiler.steam_equivalent",
-                        output * HPBoilerRates.COMPACT_RATE));
-                tooltip.add(Component.translatable("cosmiccore.tooltip.large_boiler.output_scaling"));
-            });
+            var tooltip = properties.tooltip();
+            tooltip.tooltip(
+                    Component.translatable("cosmiccore.tooltip.steam_boiler.maximum_pressurized_output", output));
+            tooltip.tooltip(Component.translatable("cosmiccore.tooltip.steam_boiler.steam_equivalent",
+                    output * HPBoilerRates.COMPACT_RATE));
+            tooltip.tooltip(Component.translatable("cosmiccore.tooltip.large_boiler.output_scaling"));
+
         });
     }
 }

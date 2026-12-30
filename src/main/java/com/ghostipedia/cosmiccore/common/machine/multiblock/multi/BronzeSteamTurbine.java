@@ -27,7 +27,7 @@ public final class BronzeSteamTurbine {
 
     public static final MachineEntry<MultiblockMachineDefinition> DEFINITION = REGISTRATE
             .multiblock("bronze_steam_turbine", BronzeSteamTurbineMachine::new)
-            .langValue("Bronze Steam Turbine")
+            .lang("Bronze Steam Turbine")
             .rotationState(RotationState.ALL)
             .recipeType(GTRecipeTypes.STEAM_TURBINE_FUELS)
             .regressWhenWaiting(false)
@@ -57,7 +57,7 @@ public final class BronzeSteamTurbine {
                                     rotorHolder.isFrontFaceFree())
                             .candidates(PartAbility.ROTOR_HOLDER.getAllBlocks().stream().map(BlockInfo::fromBlock))
                             .toMultiPredicate()
-                            .addTooltips(Component.translatable("gtceu.multiblock.pattern.clear_amount_3"))
+                            .addTooltips(Component.translatable("multiblock.gtceu.pattern.clear_amount", 3, 3, 1))
                             .setExactLimit(1))
                     .where('F', controller(blocks(definition.getBlock())))
                     .build())
@@ -65,7 +65,7 @@ public final class BronzeSteamTurbine {
                     CosmicCore.id("block/casings/solid/steel_plated_bronze_casing"),
                     GTCEu.id("block/multiblock/generator/large_steam_turbine"))
             .tooltips(
-                    Component.translatable("gtceu.universal.tooltip.base_production_eut", 128),
+                    Component.translatable("cosmiccore.universal.tooltip.base_production_eut", 128),
                     Component.translatable("cosmiccore.machine.bronze_steam_turbine.tooltip.0"),
                     Component.translatable("cosmiccore.machine.bronze_steam_turbine.tooltip.1"))
             .register();

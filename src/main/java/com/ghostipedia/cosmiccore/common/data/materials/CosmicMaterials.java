@@ -12,7 +12,7 @@ import com.gregtechceu.gtceu.api.data.chemical.material.properties.FluidProperty
 import com.gregtechceu.gtceu.api.data.chemical.material.properties.PropertyKey;
 import com.gregtechceu.gtceu.api.data.chemical.material.properties.ToolProperty;
 import com.gregtechceu.gtceu.api.fluids.FluidBuilder;
-import com.gregtechceu.gtceu.api.fluids.FluidState;
+import com.gregtechceu.gtceu.api.fluids.MaterialFluidState;
 import com.gregtechceu.gtceu.api.fluids.store.FluidStorageKey;
 import com.gregtechceu.gtceu.api.fluids.store.FluidStorageKeys;
 import com.gregtechceu.gtceu.api.registry.registrate.entry.MaterialRegistryEntry;
@@ -180,12 +180,12 @@ public class CosmicMaterials {
 
     public static void register() {
         HighPressureSteam = REGISTRATE.material("high_pressure_steam", builder -> builder
-                .gas(new FluidBuilder().state(FluidState.GAS).temperature(473))
+                .gas(new FluidBuilder().state(MaterialFluidState.GAS).temperature(473))
                 .color(0xC6E7FF)
                 .flags(DISABLE_DECOMPOSITION)
                 .components(Hydrogen, 2, Oxygen, 1));
         BiomanaSlurry = REGISTRATE.material("biomana_slurry", builder -> builder
-                .liquid(new FluidBuilder().state(FluidState.LIQUID).temperature(295))
+                .liquid(new FluidBuilder().state(MaterialFluidState.LIQUID).temperature(295))
                 .color(0x176F6A));
         BloomingSludge = REGISTRATE.material("blooming_sludge", builder -> builder
                 .liquid()
@@ -215,37 +215,37 @@ public class CosmicMaterials {
         // Nutrient Fluids (Production)
 
         basicNutrientProductionFluid = REGISTRATE.material("basic_production_nutrient", builder -> builder
-                .liquid(new FluidBuilder().state(FluidState.LIQUID).customStill())
+                .liquid(new FluidBuilder().state(MaterialFluidState.LIQUID).customStill())
                 .formula("\uD80C\uDDA6"));
         advancedNutrientProductionFluid = REGISTRATE.material("advanced_production_nutrient", builder -> builder
-                .liquid(new FluidBuilder().state(FluidState.LIQUID).customStill())
+                .liquid(new FluidBuilder().state(MaterialFluidState.LIQUID).customStill())
                 .formula("\uD80C\uDDA6"));
         superNutrientProductionFluid = REGISTRATE.material("super_production_nutrient", builder -> builder
-                .liquid(new FluidBuilder().state(FluidState.LIQUID).customStill())
+                .liquid(new FluidBuilder().state(MaterialFluidState.LIQUID).customStill())
                 .formula("\uD80C\uDDA6"));
         perfectedNutrientProductionFluid = REGISTRATE.material("perfect_production_nutrient", builder -> builder
-                .liquid(new FluidBuilder().state(FluidState.LIQUID).customStill())
+                .liquid(new FluidBuilder().state(MaterialFluidState.LIQUID).customStill())
                 .formula("\uD80C\uDDA6"));
 
         basicNutrientOverclockFluid = REGISTRATE.material("basic_overclock_nutrient", builder -> builder
-                .liquid(new FluidBuilder().state(FluidState.LIQUID).customStill())
+                .liquid(new FluidBuilder().state(MaterialFluidState.LIQUID).customStill())
                 .formula("\uD80C\uDDA6"));
         advancedNutrientOverclockFluid = REGISTRATE.material("advanced_overclock_nutrient", builder -> builder
-                .liquid(new FluidBuilder().state(FluidState.LIQUID).customStill())
+                .liquid(new FluidBuilder().state(MaterialFluidState.LIQUID).customStill())
                 .formula("\uD80C\uDDA6"));
         superNutrientOverclockFluid = REGISTRATE.material("super_overclock_nutrient", builder -> builder
-                .liquid(new FluidBuilder().state(FluidState.LIQUID).customStill())
+                .liquid(new FluidBuilder().state(MaterialFluidState.LIQUID).customStill())
                 .formula("\uD80C\uDDA6"));
         perfectedNutrientOverclockFluid = REGISTRATE.material("perfect_overclock_nutrient", builder -> builder
-                .liquid(new FluidBuilder().state(FluidState.LIQUID).customStill())
+                .liquid(new FluidBuilder().state(MaterialFluidState.LIQUID).customStill())
                 .formula("\uD80C\uDDA6"));
 
         Prisma = REGISTRATE.material("prisma", builder -> builder
-                .liquid(new FluidBuilder().state(FluidState.LIQUID).customStill())
+                .liquid(new FluidBuilder().state(MaterialFluidState.LIQUID).customStill())
                 .formula("֍")
                 .element(CosmicElements.Pi));
         Vitrius = REGISTRATE.material("vitrius", builder -> builder
-                .liquid(new FluidBuilder().state(FluidState.LIQUID).customStill())
+                .liquid(new FluidBuilder().state(MaterialFluidState.LIQUID).customStill())
                 .formula("֍⋄")
                 .element(CosmicElements.Pi));
         DilutedPrisma = REGISTRATE.material("diluted_prisma", builder -> builder
@@ -892,11 +892,11 @@ public class CosmicMaterials {
         // Oh it's also like, self-aware but not fully sentient. Only works on impulse kinda - I'm not lore dumping more
         // here lmfao
         StygianPlague = REGISTRATE.material("stygian_plague", builder -> builder
-                .liquid(new FluidBuilder().state(FluidState.LIQUID).customStill().temperature(240))
+                .liquid(new FluidBuilder().state(MaterialFluidState.LIQUID).customStill().temperature(240))
                 .color(0x4f035e).iconSet(MaterialIconSet.SHINY));
         // TODO - Now it's mad. Now it's airborne vs waterborne, and it knows how to mentally abuse you.
         EnragedStygianPlague = REGISTRATE.material("enraged_stygian_plague", builder -> builder
-                .liquid(new FluidBuilder().state(FluidState.LIQUID).customStill().temperature(350))
+                .liquid(new FluidBuilder().state(MaterialFluidState.LIQUID).customStill().temperature(350))
                 .color(0x5e031d).iconSet(MaterialIconSet.SHINY));
         // TODO - OMG! ! ! ! GTNH ! ! ! !?!?!?! SPACE!?!?!TIMEE?E!?!?!?!?! WOEAEAOWE SO FUNNY, Fuck off - Make this part
         // of the fuel for the Temporal Tear.
@@ -915,10 +915,10 @@ public class CosmicMaterials {
                 .color(0xE8F3FF).secondaryColor(0x1F2A36).iconSet(MaterialIconSet.METALLIC));
         PaleOil = REGISTRATE.material("pale_oil", builder -> builder
                 .formula("✧⚙")
-                .liquid(new FluidBuilder().state(FluidState.LIQUID).customStill())
+                .liquid(new FluidBuilder().state(MaterialFluidState.LIQUID).customStill())
                 .color(0xE8F3FF).secondaryColor(0x1F2A36).iconSet(MaterialIconSet.METALLIC));
         PrimordialSoup = REGISTRATE.material("primordial_soup", builder -> builder
-                .liquid(new FluidBuilder().state(FluidState.LIQUID).temperature(320))
+                .liquid(new FluidBuilder().state(MaterialFluidState.LIQUID).temperature(320))
                 .color(0x6F568F).secondaryColor(0xB9A8CF).iconSet(MaterialIconSet.DULL));
 
         MendosteenJuice = REGISTRATE.material("mendosteen_juice", builder -> builder
@@ -991,10 +991,10 @@ public class CosmicMaterials {
     private static void addPeriodicTableFluids() {
         for (MaterialRegistryEntry material : new MaterialRegistryEntry[] { Gold, Europium, Copper, Aluminium,
                 Tritanium }) {
-            enqueueFluid(material, FluidStorageKeys.PLASMA, new FluidBuilder().state(FluidState.PLASMA));
+            enqueueFluid(material, FluidStorageKeys.PLASMA, new FluidBuilder().state(MaterialFluidState.PLASMA));
         }
         for (MaterialRegistryEntry material : new MaterialRegistryEntry[] { Naquadah, NaquadahEnriched, Naquadria }) {
-            enqueueFluid(material, FluidStorageKeys.MOLTEN, new FluidBuilder().state(FluidState.LIQUID));
+            enqueueFluid(material, FluidStorageKeys.MOLTEN, new FluidBuilder().state(MaterialFluidState.LIQUID));
         }
         for (MaterialRegistryEntry material : new MaterialRegistryEntry[] { Agar, Scandium, Strontium, Caesium,
                 Francium, Radium, Actinium,
