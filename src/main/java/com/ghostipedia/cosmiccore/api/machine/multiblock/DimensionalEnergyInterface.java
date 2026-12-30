@@ -114,12 +114,12 @@ public class DimensionalEnergyInterface extends MuiWorkableMultiblockMachine {
                     .setEnabledIf(w -> !line.getValue().getString().isEmpty());
             if (index == 6 || index == 7) {
                 widget.tooltipBuilder(tooltip -> tooltip.addLine(Text.lang(lineIndex == 6 ?
-                        "gtceu.multiblock.power_substation.average_in_hover" :
-                        "gtceu.multiblock.power_substation.average_out_hover")));
+                        "gui.gtceu.machine.power_substation.average_in_hover" :
+                        "gui.gtceu.machine.power_substation.average_out_hover")));
             }
             widgets.add(widget);
         }
-        widgets.addAll(getDefinition().getAdditionalDisplay().apply(this, syncManager));
+        widgets.addAll(getDefinition().getAdditionalDisplay().getAdditionalWidgets(this, syncManager));
         return widgets;
     }
 
@@ -135,12 +135,12 @@ public class DimensionalEnergyInterface extends MuiWorkableMultiblockMachine {
                     .withStyle(ChatFormatting.RED) : Component.empty();
         }
         if (!isFormed()) {
-            return line == 0 ? Component.translatable("gtceu.multiblock.invalid_structure")
+            return line == 0 ? Component.translatable("gui.gtceu.machine.invalid_structure")
                     .withStyle(ChatFormatting.RED) : Component.empty();
         }
-        if (line == 0) return Component.translatable(!isWorkingEnabled() ? "gtceu.multiblock.work_paused" :
-                isActive() ? "gtceu.multiblock.running" : "gtceu.multiblock.idling");
-        if (line == 1) return recipeLogic.isWaiting() ? Component.translatable("gtceu.multiblock.waiting")
+        if (line == 0) return Component.translatable(!isWorkingEnabled() ? "gui.gtceu.machine.work_paused" :
+                isActive() ? "gui.gtceu.machine.running" : "gui.gtceu.machine.idling");
+        if (line == 1) return recipeLogic.isWaiting() ? Component.translatable("gui.gtceu.machine.waiting")
                 .withStyle(ChatFormatting.RED) : Component.empty();
         var data = WirelessEnergySavedData.getOrCreate(serverLevel);
         BigInteger stored = data.getEnergyStored(owner).add(BigInteger.valueOf(energyBuffer.getEnergyStored()));
@@ -150,11 +150,11 @@ public class DimensionalEnergyInterface extends MuiWorkableMultiblockMachine {
         int limit = 12;
         switch (line) {
             case 2 -> {
-                key = "gtceu.multiblock.power_substation.stored";
+                key = "gui.gtceu.machine.power_substation.stored";
                 value = stored;
             }
             case 3 -> {
-                key = "gtceu.multiblock.power_substation.capacity";
+                key = "gui.gtceu.machine.power_substation.capacity";
                 value = data.getEnergyCapacity(owner);
             }
             case 4 -> {
@@ -163,19 +163,19 @@ public class DimensionalEnergyInterface extends MuiWorkableMultiblockMachine {
                 if (!localDisplay) value = value.add(data.getEnergyBufferedExceptLocal(owner, getBlockPos()));
             }
             case 5 -> {
-                key = "gtceu.multiblock.power_substation.passive_drain";
+                key = "gui.gtceu.machine.power_substation.passive_drain";
                 value = BigInteger.valueOf(localDisplay ? getPassiveDrain() : data.getPassiveDrain(owner));
                 color = ChatFormatting.DARK_RED;
                 limit = 9;
             }
             case 6 -> {
-                key = "gtceu.multiblock.power_substation.average_in";
+                key = "gui.gtceu.machine.power_substation.average_in";
                 value = BigInteger.valueOf(localDisplay ? averageInLastSec : data.getEnergyInput(owner));
                 color = ChatFormatting.GREEN;
                 limit = 10;
             }
             case 7 -> {
-                key = "gtceu.multiblock.power_substation.average_out";
+                key = "gui.gtceu.machine.power_substation.average_out";
                 value = BigInteger.valueOf(localDisplay ? averageOutLastSec : data.getEnergyOutput(owner)).abs();
                 color = ChatFormatting.RED;
                 limit = 10;
@@ -189,8 +189,8 @@ public class DimensionalEnergyInterface extends MuiWorkableMultiblockMachine {
                 BigInteger remaining = filling ? data.getEnergyCapacity(owner).subtract(data.getEnergyStored(owner)) :
                         stored;
                 return CosmicFormattingUtil.formatWithConstantWidth(filling ?
-                        "gtceu.multiblock.power_substation.time_to_fill" :
-                        "gtceu.multiblock.power_substation.time_to_drain",
+                        "gui.gtceu.machine.power_substation.time_to_fill" :
+                        "gui.gtceu.machine.power_substation.time_to_drain",
                         CosmicFormattingUtil.formatEnergyStorageDuration(remaining.divide(net.abs()))
                                 .withStyle(filling ? ChatFormatting.GREEN : ChatFormatting.RED),
                         DISPLAY_WIDTH);

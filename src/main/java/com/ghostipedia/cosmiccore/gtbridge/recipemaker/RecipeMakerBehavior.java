@@ -421,7 +421,7 @@ public class RecipeMakerBehavior implements IItemUIHolder {
         }
 
         if (type == CosmicRecipeTypes.IMBUMENT_PYLON.get()) {
-            content.child(new TextWidget<>(Text.lang("block.cosmiccore.imbument_pylon")).height(9));
+            content.child(new TextWidget<>(Text.lang("machine.cosmiccore.imbument_pylon")).height(9));
             content.child(fieldRow(Text.lang("cosmiccore.recipemaker.pylon.altar"), 86,
                     new TextFieldWidget().setNumbers(4, 6)
                             .value(intSync(sm, "pylon_altar", () -> state.pylonAltarTier[0],

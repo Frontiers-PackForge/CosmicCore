@@ -1,7 +1,7 @@
 package com.ghostipedia.cosmiccore.common.block;
 
 import com.gregtechceu.gtceu.common.block.BatteryBlock;
-import com.gregtechceu.gtceu.utils.FormattingUtil;
+import com.gregtechceu.gtceu.utils.lang.FormattingUtil;
 
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.Item;
@@ -22,7 +22,7 @@ public class PowerCapacitorBatteryBlock extends BatteryBlock {
         if (getData().getTier() == -1) {
             tooltip.add(Component.translatable("cosmiccore.block.power_capacitor.tooltip_empty"));
         } else {
-            tooltip.add(Component.translatable("block.gtceu.substation_capacitor.tooltip_filled",
+            tooltip.add(Component.translatable("cosmiccore.substation_capacitor.tooltip_filled",
                     FormattingUtil.formatNumbers(getData().getCapacity())));
         }
     }

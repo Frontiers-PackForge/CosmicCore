@@ -116,8 +116,8 @@ public class CosmicInputBusPartMachine extends MEBusPartMachine implements IData
             tag.put("MEInputBus", writeConfigToTag(player.registryAccess()));
             dataStick.set(GTDataComponents.DATA_COPY_TAG, CustomData.of(tag));
             dataStick.set(DataComponents.CUSTOM_NAME,
-                    Component.translatable("gtceu.machine.me.item_import.data_stick.name"));
-            player.sendSystemMessage(Component.translatable("gtceu.machine.me.import_copy_settings"));
+                    Component.translatable("machine.gtceu.me.item_import.data_stick.name"));
+            player.sendSystemMessage(Component.translatable("machine.gtceu.me.import_copy_settings"));
         }
         return InteractionResult.SUCCESS;
     }
@@ -132,7 +132,7 @@ public class CosmicInputBusPartMachine extends MEBusPartMachine implements IData
         if (!isRemote()) {
             readConfigFromTag(player.registryAccess(), tag.copyTag().getCompound("MEInputBus"));
             this.updateInventorySubscription();
-            player.sendSystemMessage(Component.translatable("gtceu.machine.me.import_paste_settings"));
+            player.sendSystemMessage(Component.translatable("machine.gtceu.me.import_paste_settings"));
         }
         return InteractionResult.sidedSuccess(isRemote());
     }

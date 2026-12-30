@@ -192,7 +192,7 @@ public final class AlloyBlastingKilnMachine extends CoilWorkableElectricMultiblo
         syncManager.syncValue("foundry_kiln_temperature", temperature);
         syncManager.syncValue("foundry_kiln_stall", stall);
         widgets.add(Text.dynamic(() -> Component.translatable(
-                "gtceu.multiblock.blast_furnace.max_temperature",
+                "gui.gtceu.machine.electric_blast_furnace.max_temp",
                 Component.literal(temperature.getIntValue() + "K").withStyle(ChatFormatting.RED))).asWidget());
         widgets.add(Text.dynamic(() -> Component.translatable(
                 linked.getBoolValue() ? "cosmiccore.machine.alloy_blasting_kiln.status.linked" :

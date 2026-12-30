@@ -98,9 +98,9 @@ public class WirelessDataHatchPartMachine extends MultiblockPartMachine implemen
 
     public void addDisplayText(List<Component> textList) {
         if (!isFormed()) {
-            Component hover = Component.translatable("gtceu.multiblock.invalid_structure.tooltip")
+            Component hover = Component.translatable("gui.gtceu.machine.invalid_structure.tooltip")
                     .withStyle(ChatFormatting.GRAY);
-            textList.add(Component.translatable("gtceu.multiblock.invalid_structure")
+            textList.add(Component.translatable("gui.gtceu.machine.invalid_structure")
                     .withStyle(ChatFormatting.RED)
                     .withStyle(style -> style.withHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT, hover))));
         }

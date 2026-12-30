@@ -5,7 +5,7 @@ import com.ghostipedia.cosmiccore.api.machine.multiblock.IRecipeTierBoostMachine
 import com.gregtechceu.gtceu.api.GTValues;
 import com.gregtechceu.gtceu.api.machine.multiblock.WorkableElectricMultiblockMachine;
 import com.gregtechceu.gtceu.common.mui.GTGuiTextures;
-import com.gregtechceu.gtceu.utils.FormattingUtil;
+import com.gregtechceu.gtceu.utils.lang.FormattingUtil;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
@@ -64,11 +64,11 @@ public abstract class MultiblockRecipeTierBoostUiMixin {
                 () -> new LongSyncValue(() -> tierBoostMachine.getRecipeTierBoostState()
                         .highestInputAmperage()));
 
-        var tierText = Text.dynamic(() -> Component.translatable("gtceu.multiblock.max_recipe_tier",
+        var tierText = Text.dynamic(() -> Component.translatable("gui.gtceu.machine.max_recipe_tier",
                 Component.literal(GTValues.VNF[tier.getIntValue()]))
                 .withStyle(ChatFormatting.GRAY)).asWidget();
         RichTooltip tooltip = new RichTooltip().autoUpdate(true).tooltipBuilder(builder -> {
-            builder.addLine(Component.translatable("gtceu.multiblock.max_recipe_tier_hover")
+            builder.addLine(Component.translatable("gui.gtceu.machine.max_recipe_tier_hover")
                     .withStyle(ChatFormatting.GRAY));
             if (!applied.getBoolValue()) return;
             Component inputTierName = Component.literal(GTValues.VNF[inputTier.getIntValue()]);

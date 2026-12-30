@@ -44,7 +44,7 @@ public class MagnetBlock extends ActiveBlock {
             tooltip.add(Component.translatable("cosmiccore.wire_coil.eu_multiplier", magnetBlock.energyConsumption()));
 
         } else {
-            tooltip.add(Component.translatable("block.gtceu.wire_coil.tooltip_extended_info"));
+            tooltip.add(Component.translatable("cosmiccore.wire_coil.tooltip_extended_info"));
         }
     }
 

@@ -10,8 +10,8 @@ import com.gregtechceu.gtceu.api.machine.multiblock.part.TieredIOPartMachine;
 import com.gregtechceu.gtceu.api.machine.trait.notifiable.NotifiableEnergyContainer;
 import com.gregtechceu.gtceu.api.sync_system.annotations.SaveField;
 import com.gregtechceu.gtceu.common.machine.owner.FTBOwner;
-import com.gregtechceu.gtceu.utils.FormattingUtil;
 import com.gregtechceu.gtceu.utils.ISubscription;
+import com.gregtechceu.gtceu.utils.lang.FormattingUtil;
 
 import net.minecraft.MethodsReturnNonnullByDefault;
 import net.minecraft.network.chat.Component;
@@ -164,24 +164,24 @@ public class WirelessEnergyHatchPartMachine extends TieredIOPartMachine {
         var tooltip = new ArrayList<Component>();
 
         if (io == IO.IN) {
-            tooltip.add(Component.translatable("gtceu.universal.tooltip.voltage_in",
+            tooltip.add(Component.translatable("cosmiccore.universal.tooltip.voltage_in",
                     FormattingUtil.formatNumbers(GTValues.V[tier]), GTValues.VNF[tier]));
-            tooltip.add(Component.translatable("gtceu.universal.tooltip.amperage_in", amperage));
+            tooltip.add(Component.translatable("cosmiccore.universal.tooltip.amperage_in", amperage));
         } else if (io == IO.OUT) {
-            tooltip.add(Component.translatable("gtceu.universal.tooltip.voltage_out",
+            tooltip.add(Component.translatable("cosmiccore.universal.tooltip.voltage_out",
                     FormattingUtil.formatNumbers(GTValues.V[tier]), GTValues.VNF[tier]));
-            tooltip.add(Component.translatable("gtceu.universal.tooltip.amperage_out", amperage));
+            tooltip.add(Component.translatable("cosmiccore.universal.tooltip.amperage_out", amperage));
         }
 
-        tooltip.add(Component.translatable("gtceu.universal.tooltip.energy_storage_capacity",
+        tooltip.add(Component.translatable("common.gtceu.tooltip.energy_storage_capacity",
                 FormattingUtil.formatNumbers(getEnergyCapacity(tier, amperage))));
 
         if (io == IO.IN) {
-            tooltip.add(Component.translatable(amperage > 1 ? "gtceu.machine.energy_hatch.input_hi_amp.tooltip" :
-                    "gtceu.machine.energy_hatch.input.tooltip"));
+            tooltip.add(Component.translatable(amperage > 1 ? "machine.gtceu.energy_hatch.input_hi_amp.tooltip" :
+                    "machine.gtceu.energy_hatch.input.tooltip"));
         } else if (io == IO.OUT) {
-            tooltip.add(Component.translatable(amperage > 1 ? "gtceu.machine.energy_hatch.output_hi_amp.tooltip" :
-                    "gtceu.machine.energy_hatch.output.tooltip"));
+            tooltip.add(Component.translatable(amperage > 1 ? "machine.gtceu.energy_hatch.output_hi_amp.tooltip" :
+                    "machine.gtceu.energy_hatch.output.tooltip"));
         }
 
         return tooltip.toArray(new Component[0]);

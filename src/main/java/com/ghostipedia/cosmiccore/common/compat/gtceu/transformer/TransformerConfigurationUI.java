@@ -3,8 +3,8 @@ package com.ghostipedia.cosmiccore.common.compat.gtceu.transformer;
 import com.gregtechceu.gtceu.api.GTValues;
 import com.gregtechceu.gtceu.common.machine.electric.TransformerMachine;
 import com.gregtechceu.gtceu.common.mui.GTGuiTextures;
-import com.gregtechceu.gtceu.utils.FormattingUtil;
 import com.gregtechceu.gtceu.utils.GTUtil;
+import com.gregtechceu.gtceu.utils.lang.FormattingUtil;
 
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.Mth;
@@ -99,7 +99,7 @@ public final class TransformerConfigurationUI {
                 .child(Text.lang("cosmiccore.machine.transformer.output_tier")
                         .asWidget().color(0xFFFFFF).pos(8, 55).size(124, 10))
                 .child(tierButton)
-                .child(Text.lang("gtceu.creative.energy.amperage")
+                .child(Text.lang("cosmiccore.creative.energy.amperage")
                         .asWidget().color(0xFFFFFF).pos(8, 79).size(124, 10))
                 .child(Text.dynamic(() -> Component.translatable(
                         "cosmiccore.machine.transformer.output_amperage",

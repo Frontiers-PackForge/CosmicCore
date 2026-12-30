@@ -69,7 +69,7 @@ public class CosmicPredicates {
                         .map(e -> new BlockInfo(e.getValue().get().defaultBlockState()))
                         .toList())
                 .toMultiPredicate()
-                .addTooltips(Component.translatable("gtceu.multiblock.pattern.error.coils"));
+                .addTooltips(Component.translatable("multiblock.gtceu.pattern.coils_must_match"));
     }
 
     public static MultiPredicate powerCapacitorBatteries() {
@@ -98,7 +98,7 @@ public class CosmicPredicates {
                 .errorFunction(ctx -> new BlockMatchingError(ctx.pos(), blocks))
                 .candidates(blocks.stream().map(BlockInfo::fromBlock))
                 .toMultiPredicate()
-                .addTooltips(Component.translatable("gtceu.multiblock.pattern.error.filters"));
+                .addTooltips(Component.translatable("multiblock.gtceu.pattern.filters_must_match"));
     }
 
     public static MultiPredicate stellarModuleSlot() {

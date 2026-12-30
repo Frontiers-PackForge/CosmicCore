@@ -12,7 +12,7 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 @Mixin(value = IMEStockingPart.class, remap = false)
 public interface MEStockingSettingsUIFixMixin {
 
-    @Redirect(method = "lambda$getPanelBuilder$2",
+    @Redirect(method = "lambda$getPanelBuilder$4",
               at = @At(value = "NEW",
                        target = "brachy/modularui/widgets/textfield/TextFieldWidget"),
               require = 2)

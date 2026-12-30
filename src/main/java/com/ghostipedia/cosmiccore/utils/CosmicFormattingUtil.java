@@ -1,6 +1,6 @@
 package com.ghostipedia.cosmiccore.utils;
 
-import com.gregtechceu.gtceu.utils.FormattingUtil;
+import com.gregtechceu.gtceu.utils.lang.FormattingUtil;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
@@ -18,24 +18,24 @@ public class CosmicFormattingUtil {
         String unit;
         long value;
         if (duration.getSeconds() <= 180) {
-            unit = "seconds";
+            unit = "common.gtceu.seconds";
             value = duration.getSeconds();
         } else if (duration.toMinutes() <= 180) {
-            unit = "minutes";
+            unit = "gui.minutes";
             value = duration.toMinutes();
         } else if (duration.toHours() <= 72) {
-            unit = "hours";
+            unit = "gui.hours";
             value = duration.toHours();
         } else if (duration.toDays() <= 730) {
-            unit = "days";
+            unit = "gui.days";
             value = duration.toDays();
         } else if (duration.toDays() / 365 < 1_000_000) {
-            unit = "years";
+            unit = "common.gtceu.years";
             value = duration.toDays() / 365;
         } else {
-            return Component.translatable("gtceu.multiblock.power_substation.time_forever");
+            return Component.translatable("gui.gtceu.machine.power_substation.time_forever");
         }
-        return Component.translatable("gtceu.multiblock.power_substation.time_" + unit,
+        return Component.translatable(unit,
                 FormattingUtil.formatNumbers(value));
     }
 

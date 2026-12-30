@@ -5,7 +5,7 @@ import com.gregtechceu.gtceu.integration.ae2.gui.AEStackDisplayWidget;
 import com.gregtechceu.gtceu.integration.ae2.gui.ScrollPreservingGrid;
 import com.gregtechceu.gtceu.integration.ae2.machine.feature.IGridConnectedMachine;
 import com.gregtechceu.gtceu.integration.ae2.utils.KeyStorage;
-import com.gregtechceu.gtceu.utils.FormattingUtil;
+import com.gregtechceu.gtceu.utils.lang.FormattingUtil;
 
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
@@ -31,7 +31,7 @@ public final class MEOutputUI {
         syncManager.syncValue("is_online", online);
         var flow = Flow.col().coverChildren();
         flow.child(Text.dynamic(() -> Component.translatable(online.getBoolValue() ?
-                "gtceu.gui.me_network.online" : "gtceu.gui.me_network.offline"))
+                "gui.gtceu.machine.me_part.network.online" : "gui.gtceu.machine.me_part.network.offline"))
                 .asWidget().marginTop(2).marginBottom(4));
 
         var contents = new AEKeyStorageSyncHandler(buffer);
@@ -41,9 +41,9 @@ public final class MEOutputUI {
             var column = Flow.col().coverChildren();
             var list = value.getValue();
             if (list.isEmpty()) {
-                return column.child(Text.lang("gtceu.gui.waiting_list_empty").asWidget());
+                return column.child(Text.lang("gui.gtceu.machine.me_output.waiting_list_empty").asWidget());
             }
-            column.child(Text.lang("gtceu.gui.waiting_list").asWidget().margin(0, 2));
+            column.child(Text.lang("gui.gtceu.machine.me_output.waiting_list").asWidget().margin(0, 2));
             column.child(new ScrollPreservingGrid(scroll)
                     .size(167, 67)
                     .scrollable(new VerticalScrollData())
@@ -60,7 +60,7 @@ public final class MEOutputUI {
     private static Component describe(GenericStack stack) {
         String amount = FormattingUtil.formatNumbers(stack.amount());
         return Component.translatable(stack.what() instanceof AEFluidKey ?
-                "gtceu.universal.liters" : "cosmiccore.gui.me.item_amount", amount)
+                "cosmiccore.universal.liters" : "cosmiccore.gui.me.item_amount", amount)
                 .append(CommonComponents.SPACE).append(stack.what().getDisplayName());
     }
 }

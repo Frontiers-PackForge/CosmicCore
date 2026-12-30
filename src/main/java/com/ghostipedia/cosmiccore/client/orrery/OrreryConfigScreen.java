@@ -6,7 +6,7 @@ import com.ghostipedia.cosmiccore.common.orrery.*;
 
 import com.gregtechceu.gtceu.common.mui.GTGuiTextures;
 import com.gregtechceu.gtceu.common.mui.GTGuiTheme;
-import com.gregtechceu.gtceu.data.lang.LangHandler;
+import com.gregtechceu.gtceu.utils.lang.LangUtil;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
@@ -96,7 +96,7 @@ public final class OrreryConfigScreen extends ModularScreen {
         panel.child(Text.dynamic(OrreryClient::status).asWidget().pos(9, 21).size(width - 18, 10));
         panel.child(ButtonWidget.panelCloseButton().size(16));
         panel.child(new ButtonWidget<>().pos(width - 40, 4).size(16).padding(1).overlay(GTGuiTextures.INFO)
-                .playClickSound(false).tooltip(t -> LangHandler.getMultiLang("cosmiccore.orrery.help")
+                .playClickSound(false).tooltip(t -> LangUtil.getListMultiLang("cosmiccore.orrery.help")
                         .forEach(t::addLine)));
         int tabWidth = (width - 18) / OrreryState.LOADOUTS;
         for (int index = 0; index < OrreryState.LOADOUTS; index++) {
@@ -421,7 +421,7 @@ public final class OrreryConfigScreen extends ModularScreen {
         public void drawMovingState(GuiGraphics graphics, ModularGuiContext context, float partialTicks) {
             var design = OrreryClient.design(draggedDesign);
             if (design != null) new ItemDrawable(design.iconStack()).draw(context, context.getAbsMouseX() - 8,
-                    context.getAbsMouseY() - 8, 16, 16, getScreen().getCurrentTheme().getItemSlotTheme().theme());
+                    context.getAbsMouseY() - 8, 16, 16, getScreen().getCurrentTheme().getItemSlotThemeEntry().theme());
         }
 
         @Override

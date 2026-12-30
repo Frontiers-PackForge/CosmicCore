@@ -8,8 +8,8 @@ import com.gregtechceu.gtceu.api.machine.MetaMachine;
 import com.gregtechceu.gtceu.common.machine.electric.BatteryBufferMachine;
 import com.gregtechceu.gtceu.common.machine.electric.TransformerMachine;
 import com.gregtechceu.gtceu.common.machine.multiblock.part.DiodePartMachine;
-import com.gregtechceu.gtceu.utils.FormattingUtil;
 import com.gregtechceu.gtceu.utils.GTUtil;
+import com.gregtechceu.gtceu.utils.lang.FormattingUtil;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.Direction;
@@ -109,12 +109,13 @@ public enum PowerGridMachineProvider implements IBlockComponentProvider, IServer
         if (!nativeFaceRatings) {
             if (telemetry.getBoolean(FACE_INPUT)) {
                 tooltip.add(
-                        compactFaceRatings ? compactRating("gtceu.top.transform_input", inputVoltage, inputAmperage) :
+                        compactFaceRatings ?
+                                compactRating("integration.gtceu.jade.transform_input", inputVoltage, inputAmperage) :
                                 rating("cosmiccore.jade.power.input_rating", inputVoltage, inputAmperage));
             }
             if (telemetry.getBoolean(FACE_OUTPUT)) {
                 tooltip.add(compactFaceRatings ?
-                        compactRating("gtceu.top.transform_output", outputVoltage, outputAmperage) :
+                        compactRating("integration.gtceu.jade.transform_output", outputVoltage, outputAmperage) :
                         rating("cosmiccore.jade.power.output_rating", outputVoltage, outputAmperage));
             }
             if (shift && !telemetry.getBoolean(FACE_INPUT) && !telemetry.getBoolean(FACE_OUTPUT)) {

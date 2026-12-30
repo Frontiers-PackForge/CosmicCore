@@ -39,7 +39,7 @@ public class MagnetWorkableElectricMultiblockMachine extends WorkableElectricMul
                     } else if (found != coilEntry.getKey()) {
                         patternStates.get(substructureName).setError(
                                 new PatternStringError(
-                                        Component.translatable("gtceu.multiblock.pattern.error.coils")));
+                                        Component.translatable("multiblock.gtceu.pattern.coils_must_match")));
                         invalidateStructure(substructureName);
                         return;
                     }

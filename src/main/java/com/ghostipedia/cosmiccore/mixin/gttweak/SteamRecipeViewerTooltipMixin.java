@@ -5,7 +5,7 @@ import com.ghostipedia.cosmiccore.common.power.steam.SteamRecipeExecution;
 import com.gregtechceu.gtceu.api.recipe.GTRecipe;
 import com.gregtechceu.gtceu.api.recipe.RecipeHelper;
 import com.gregtechceu.gtceu.api.recipe.gui.GTRecipeViewerWidget;
-import com.gregtechceu.gtceu.utils.FormattingUtil;
+import com.gregtechceu.gtceu.utils.lang.FormattingUtil;
 
 import net.minecraft.ChatFormatting;
 
@@ -63,7 +63,7 @@ public abstract class SteamRecipeViewerTooltipMixin {
         var lowPressure = plan.lowPressure();
         var eu = RecipeHelper.getRealEUt(modifiedRecipe);
         var tooltip = new RichTooltip();
-        tooltip.addLine(Text.lang("gtceu.recipe.eu.total", FormattingUtil.formatNumbers(eu.getTotalEU()))
+        tooltip.addLine(Text.lang("cosmiccore.recipe.eu.total", FormattingUtil.formatNumbers(eu.getTotalEU()))
                 .withStyle(ChatFormatting.UNDERLINE));
         tooltip.addLine(Text.lang(
                 "cosmiccore.steam.recipe.high_pressure",

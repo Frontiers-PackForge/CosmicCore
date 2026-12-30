@@ -57,7 +57,7 @@ public abstract class TransformerBlockProviderConfigurationMixin {
         long outputVoltage = data.getLong("cosmiccoreOutputVoltage");
         long outputAmperage = data.getLong("cosmiccoreOutputAmperage");
         tooltip.add(Component.translatable(
-                transformUp ? "gtceu.top.transform_up" : "gtceu.top.transform_down",
+                transformUp ? "integration.gtceu.jade.transform_up" : "integration.gtceu.jade.transform_down",
                 cosmiccore$rating(inputVoltage, inputAmperage) + " -> " +
                         cosmiccore$rating(outputVoltage, outputAmperage)));
 
@@ -65,7 +65,7 @@ public abstract class TransformerBlockProviderConfigurationMixin {
         boolean frontFace = block.getHitResult().getDirection() == front;
         boolean inputFace = transformUp != frontFace;
         tooltip.add(Component.translatable(
-                inputFace ? "gtceu.top.transform_input" : "gtceu.top.transform_output",
+                inputFace ? "integration.gtceu.jade.transform_input" : "integration.gtceu.jade.transform_output",
                 inputFace ? cosmiccore$rating(inputVoltage, inputAmperage) :
                         cosmiccore$rating(outputVoltage, outputAmperage)));
         ci.cancel();

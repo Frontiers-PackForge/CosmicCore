@@ -14,7 +14,7 @@ import com.gregtechceu.gtceu.api.recipe.modifier.ParallelLogic;
 import com.gregtechceu.gtceu.api.recipe.modifier.RecipeModifier;
 import com.gregtechceu.gtceu.common.machine.multiblock.generator.LargeTurbineMachine;
 import com.gregtechceu.gtceu.common.machine.multiblock.part.RotorHolderPartMachine;
-import com.gregtechceu.gtceu.utils.FormattingUtil;
+import com.gregtechceu.gtceu.utils.lang.FormattingUtil;
 
 import net.minecraft.network.chat.Component;
 
@@ -159,17 +159,17 @@ public class CosmicLargeTurbineMachine extends WorkableElectricMultiblockMachine
             var rotorHolder = getRotorHolder();
 
             if (rotorHolder != null && rotorHolder.getRotorEfficiency() > 0) {
-                textList.add(Component.translatable("gtceu.multiblock.turbine.rotor_speed",
+                textList.add(Component.translatable("gui.gtceu.machine.large_turbine.rotor_speed",
                         FormattingUtil.formatNumbers(rotorHolder.getRotorSpeed()),
                         FormattingUtil.formatNumbers(rotorHolder.getMaxRotorHolderSpeed())));
-                textList.add(Component.translatable("gtceu.multiblock.turbine.efficiency",
+                textList.add(Component.translatable("gui.gtceu.machine.large_turbine.efficiency",
                         rotorHolder.getTotalEfficiency()));
 
                 long maxProduction = getOverclockVoltage();
                 long currentProduction = getCurrentProduction();
 
                 if (isActive()) {
-                    textList.add(3, Component.translatable("gtceu.multiblock.turbine.energy_per_tick",
+                    textList.add(3, Component.translatable("gui.gtceu.machine.large_turbine.energy_per_tick",
                             FormattingUtil.formatNumbers(currentProduction),
                             FormattingUtil.formatNumbers(maxProduction)));
                 }

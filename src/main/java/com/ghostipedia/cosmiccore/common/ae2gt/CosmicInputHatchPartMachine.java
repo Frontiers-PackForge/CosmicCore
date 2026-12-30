@@ -119,8 +119,8 @@ public class CosmicInputHatchPartMachine extends MEHatchPartMachine implements I
             tag.put("MEInputHatch", writeConfigToTag(player.registryAccess()));
             dataStick.set(GTDataComponents.DATA_COPY_TAG, CustomData.of(tag));
             dataStick.set(DataComponents.CUSTOM_NAME,
-                    Component.translatable("gtceu.machine.me.fluid_import.data_stick.name"));
-            player.sendSystemMessage(Component.translatable("gtceu.machine.me.import_copy_settings"));
+                    Component.translatable("machine.gtceu.me.fluid_import.data_stick.name"));
+            player.sendSystemMessage(Component.translatable("machine.gtceu.me.import_copy_settings"));
         }
         return InteractionResult.SUCCESS;
     }
@@ -135,7 +135,7 @@ public class CosmicInputHatchPartMachine extends MEHatchPartMachine implements I
         if (!isRemote()) {
             readConfigFromTag(player.registryAccess(), tag.copyTag().getCompound("MEInputHatch"));
             this.updateTankSubscription();
-            player.sendSystemMessage(Component.translatable("gtceu.machine.me.import_paste_settings"));
+            player.sendSystemMessage(Component.translatable("machine.gtceu.me.import_paste_settings"));
         }
         return InteractionResult.sidedSuccess(isRemote());
     }
