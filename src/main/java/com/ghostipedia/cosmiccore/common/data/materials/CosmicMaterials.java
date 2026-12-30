@@ -194,15 +194,18 @@ public class CosmicMaterials {
                 .liquid()
                 .color(0x65A83F).secondaryColor(0xB4D66C));
         PhytoGrease = REGISTRATE.material("phyto_grease", builder -> builder
+                .lang("Phyto-Grease")
                 .liquid()
                 .color(0xA0A943).secondaryColor(0x596427));
         BiomeldNutrientMV = REGISTRATE.material("biomeld_nutrient", builder -> builder
                 .liquid()
                 .color(0x7FAE58).secondaryColor(0xC77A82));
         BiomeldNutrientEV = REGISTRATE.material("biomeld_nutrient_ev", builder -> builder
+                .lang("Enriched Biomeld Nutrient")
                 .liquid()
                 .color(0x6F8F67).secondaryColor(0xB85D7B));
         BiomeldNutrientLuV = REGISTRATE.material("biomeld_nutrient_luv", builder -> builder
+                .lang("Blooming Biomeld Nutrient")
                 .liquid()
                 .color(0x5C7080).secondaryColor(0x9F4D85));
         AdvancedDrillingFluid = REGISTRATE.material("advanced_drilling_fluid", builder -> builder
@@ -270,18 +273,22 @@ public class CosmicMaterials {
                 .color(0x665132).secondaryColor(0xA98A52)
                 .flags(DISABLE_DECOMPOSITION));
         VolatileMultiPhaseOil = REGISTRATE.material("volatile_multi_phase_oil", builder -> builder
+                .lang("Volatile Multi-Phase Oil")
                 .liquid()
                 .color(0x5A3D22).secondaryColor(0xB9874C)
                 .flags(DISABLE_DECOMPOSITION));
         SaltLadenLightOil = REGISTRATE.material("salt_laden_light_oil", builder -> builder
+                .lang("Salt-Laden Light Oil")
                 .liquid()
                 .color(0x8D744C).secondaryColor(0xC8AF7B)
                 .flags(DISABLE_DECOMPOSITION));
         SaltLadenOil = REGISTRATE.material("salt_laden_oil", builder -> builder
+                .lang("Salt-Laden Oil")
                 .liquid()
                 .color(0x4D3828).secondaryColor(0x886647)
                 .flags(DISABLE_DECOMPOSITION));
         SaltLadenHeavyOil = REGISTRATE.material("salt_laden_heavy_oil", builder -> builder
+                .lang("Salt-Laden Heavy Oil")
                 .liquid()
                 .color(0x2A211D).secondaryColor(0x51423A)
                 .flags(DISABLE_DECOMPOSITION));
@@ -290,6 +297,7 @@ public class CosmicMaterials {
                 .color(0x8FA89A).secondaryColor(0xC1D1C8)
                 .flags(DISABLE_DECOMPOSITION));
         OilRichWastewater = REGISTRATE.material("oil_rich_wastewater", builder -> builder
+                .lang("Oil-Rich Wastewater")
                 .liquid()
                 .color(0x52635C).secondaryColor(0x899B92)
                 .flags(DISABLE_DECOMPOSITION));
@@ -334,6 +342,7 @@ public class CosmicMaterials {
                 .color(0xA96535).secondaryColor(0xD99B5A)
                 .flags(DISABLE_DECOMPOSITION));
         HotGasOilEffluents = REGISTRATE.material("hot_gas_oil_effluents", builder -> builder
+                .lang("Hot Gas-Oil Effluents")
                 .gas(new FluidBuilder().temperature(825))
                 .color(0x6B4138).secondaryColor(0xA66D5D)
                 .flags(DISABLE_DECOMPOSITION));
@@ -374,6 +383,7 @@ public class CosmicMaterials {
                 .color(0x28231F).secondaryColor(0x55483D)
                 .flags(DISABLE_DECOMPOSITION));
         HighOctaneReformate = REGISTRATE.material("high_octane_reformate", builder -> builder
+                .lang("High-Octane Reformate")
                 .liquid()
                 .color(0xB94E2F).secondaryColor(0xDC7E52)
                 .flags(DISABLE_DECOMPOSITION));
@@ -430,6 +440,7 @@ public class CosmicMaterials {
                 .color(0x2D2925).secondaryColor(0x6B5A48)
                 .flags(DISABLE_DECOMPOSITION));
         AmmoniaRichLiquor = REGISTRATE.material("ammonia_rich_liquor", builder -> builder
+                .lang("Ammonia-Rich Liquor")
                 .liquid()
                 .color(0x735F3B).secondaryColor(0xB5A06C)
                 .flags(DISABLE_DECOMPOSITION));
@@ -466,6 +477,7 @@ public class CosmicMaterials {
                 .blastTemp(3600, BlastProperty.GasTier.HIGH, GTValues.VA[GTValues.EV], 1200));
 
         EnergeticAluminium = REGISTRATE.material("energetic_aluminium", builder -> builder
+                .lang("Energized Aluminium")
                 .ingot()
                 .liquid(new FluidBuilder().temperature(933))
                 .color(0xffb545).secondaryColor(0xe13923).iconSet(MaterialIconSet.METALLIC)
@@ -940,6 +952,7 @@ public class CosmicMaterials {
         EarthenDew = REGISTRATE.material("earthen_dew", builder -> builder
                 .liquid().color(0x8F9C5A).iconSet(MaterialIconSet.DULL));
         SapOfEnrichment = REGISTRATE.material("sap_of_enrichment", builder -> builder
+                .lang("Sap of Enrichment")
                 .liquid().color(0xD4B94E).iconSet(MaterialIconSet.METALLIC));
 
         Somanone = REGISTRATE.material("somanone", builder -> builder

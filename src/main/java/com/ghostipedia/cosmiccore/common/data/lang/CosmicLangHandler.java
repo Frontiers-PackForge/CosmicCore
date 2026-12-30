@@ -9,15 +9,13 @@ import com.gregtechceu.gtceu.api.GTValues;
 import com.gregtechceu.gtceu.api.data.chemical.material.Material;
 import com.gregtechceu.gtceu.api.data.tag.TagPrefix;
 import com.gregtechceu.gtceu.api.recipe.GTRecipeType;
-import com.gregtechceu.gtceu.data.lang.LangHandler;
+import com.gregtechceu.gtceu.api.registry.registrate.provider.GTLangProvider;
 
 import net.minecraft.core.registries.BuiltInRegistries;
 
-import com.tterrag.registrate.providers.RegistrateLangProvider;
-
 import static com.ghostipedia.cosmiccore.common.data.worldgen.abyss.AbyssRegions.LAYER_EDGES;
 
-public class CosmicLangHandler extends LangHandler {
+public class CosmicLangHandler {
 
     private static final String[] COSMIC_RECIPE_TYPE_IDS = {
             "mechanical_mineshaft", "essence_reactor", "automated_rituals", "sludge_digestor", "powderizer",
@@ -56,7 +54,20 @@ public class CosmicLangHandler extends LangHandler {
         return out.toString();
     }
 
-    public static void init(RegistrateLangProvider provider) {
+    public static void init(GTLangProvider provider) {
+        provider.add("cosmiccore.creative.energy.amperage", "Amperage");
+        provider.add("cosmiccore.recipe.eu.total", "%s EU/t");
+        provider.add("cosmiccore.substation_capacitor.tooltip_filled", "§cEnergy Capacity: §f%s EU");
+        provider.add("cosmiccore.universal.liters", "%s mB");
+        provider.add("cosmiccore.universal.tooltip.amperage_in", "§eAmperage IN: §f%sA");
+        provider.add("cosmiccore.universal.tooltip.amperage_out", "§eAmperage OUT: §f%sA");
+        provider.add("cosmiccore.universal.tooltip.base_production_eut", "§eBase Production: §f%s EU/t");
+        provider.add("cosmiccore.universal.tooltip.fluid_storage_capacity", "§9Fluid Capacity: §f%s mB");
+        provider.add("cosmiccore.universal.tooltip.fluid_storage_capacity_mult",
+                "§9Fluid Capacity: §f%s §7Tanks, §f%s mB §7each");
+        provider.add("cosmiccore.universal.tooltip.voltage_in", "§aVoltage IN: §f%s EU/t (%s§f)");
+        provider.add("cosmiccore.universal.tooltip.voltage_out", "§aVoltage OUT: §f%s EU/t (%s§f)");
+        provider.add("cosmiccore.wire_coil.tooltip_extended_info", "§7Hold SHIFT to show Coil Bonus Info");
         provider.add("cosmiccore.fuel_grade.label", "Fuel Grade: Mk.%s (%s)");
         provider.add("cosmiccore.fuel_grade.normal", "Full Power Yield: %s and below");
         provider.add("cosmiccore.fuel_grade.migration_density", "%s: 50%% less EU from fuel");
@@ -277,7 +288,7 @@ public class CosmicLangHandler extends LangHandler {
         provider.add("cosmiccore.rate_calculator.status", "§eStatus: %s");
         provider.add("cosmiccore.rate_calculator.elapsed", "§bObserved: %s");
         provider.add("cosmiccore.rate_calculator.unknown", "§cUnknown");
-        multiLang(provider, "cosmiccore.sealant.tooltip",
+        provider.addMultiLang("cosmiccore.sealant.tooltip",
                 "§fSeals a §bsingle machine§f or §eall parts§f of a multiblock, including controller.",
                 "§fAll devices remain §brain §fand §bliquid §fresistant until broken.",
                 "§fBreaking a sealed device or multipart unseals them and returns the normal block.",
@@ -354,7 +365,7 @@ public class CosmicLangHandler extends LangHandler {
         provider.add("cosmiccore.tower_me.linked", "Connected");
         provider.add("cosmiccore.tower_me.unloaded", "Output unloaded");
         provider.add("cosmiccore.tower_me.external_connection", "Direct external ME connection");
-        multiLang(provider, "cosmiccore.tower_me.help",
+        provider.addMultiLang("cosmiccore.tower_me.help",
                 "§bShift + right-click an input with an AE2 Memory Card to copy its circuit.§r",
                 "Right-click outputs with that card to bind them. Shift + right-click an output to clear it.",
                 "All output hatches pull from the same channel count supplied to the input.",
@@ -407,7 +418,7 @@ public class CosmicLangHandler extends LangHandler {
         provider.add("cosmiccore.orrery.empty_catalogue", "No Designs");
         provider.add("cosmiccore.orrery.connect_hint", "Connect to AE2 to Search Designs");
         provider.add("cosmiccore.orrery.filter_hint", "Drag to assign | Click to select | Right-click to clear");
-        multiLang(provider, "cosmiccore.orrery.help",
+        provider.addMultiLang("cosmiccore.orrery.help",
                 "Bind the Orrery in an AE2 Wireless Access Point to use.",
                 "§7Packages stored in AE2 require being within range of wireless, carried packages do not.",
                 "",
@@ -522,7 +533,7 @@ public class CosmicLangHandler extends LangHandler {
         provider.add("cosmiccore.survey.command.player_only", "This command must be run by a player.");
 
         // items
-        replace(provider, "item.gtceu.tool.luv_meld_tool", "%s Meld Multitool");
+        provider.add("item.gtceu.tool.luv_meld_tool", "%s Meld Multitool");
         provider.add("item.cosmiccore.portable_gravity_core.tooltip", "§aNormalizes Gravity to Match Earth.");
         provider.add("item.cosmiccore.steam_conveyor.tooltip", "Moves items between adjacent inventories.");
         provider.add("item.cosmiccore.steam_pump.tooltip", "Moves fluids between adjacent tanks.");
@@ -538,80 +549,67 @@ public class CosmicLangHandler extends LangHandler {
         provider.add(TwelvefoldConductorRegistration.wirePrefix().value().getUnlocalizedName(), "12x %s Wire");
         provider.add(TwelvefoldConductorRegistration.cablePrefix().value().getUnlocalizedName(), "12x %s Cable");
 
-        replace(provider, "material.cosmiccore.blooming_sludge", "Blooming Sludge");
-        replace(provider, "material.cosmiccore.bloom_rich_algae_solution", "Bloom Rich Algae Solution");
-        replace(provider, "material.cosmiccore.biomeld_nutrient", "Biomeld Nutrient");
-        replace(provider, "material.cosmiccore.biomeld_nutrient_ev", "Enriched Biomeld Nutrient");
-        replace(provider, "material.cosmiccore.biomeld_nutrient_luv", "Blooming Biomeld Nutrient");
-        replace(provider, "material.cosmiccore.phyto_grease", "Phyto-Grease");
-        replace(provider, "material.cosmiccore.energetic_aluminium", "Energized Aluminium");
-        replace(provider, "material.cosmiccore.sap_of_enrichment", "Sap of Enrichment");
-        replace(provider, "material.gtceu.chromaplast", "Chromaplast");
-        replace(provider, "material.gtceu.multi_phase_oil", "Multi-Phase Oil");
-        replace(provider, "block.gtceu.multi_phase_oil", "Multi-Phase Oil");
-        replace(provider, "material.gtceu.sour_refinery_gas", "Sour Refinery Gas");
-        replace(provider, "material.gtceu.sour_naphtha", "Sour Naphtha");
-        replace(provider, "material.gtceu.sour_middle_fraction_distillates", "Sour Middle Fraction Distillates");
-        replace(provider, "material.gtceu.sour_gas_oils", "Sour Gas Oils");
-        replace(provider, "material.gtceu.light_naphtha", "Light Naphtha");
-        replace(provider, "material.gtceu.middle_fraction_distillates", "Middle Fraction Distillates");
-        replace(provider, "material.gtceu.gas_oils", "Gas Oils");
-        replace(provider, "material.gtceu.raw_coking_gas", "Raw Coking Gas");
-        replace(provider, "material.gtceu.mixed_xylenes", "Mixed Xylenes");
-        replace(provider, "material.cosmiccore.volatile_multi_phase_oil", "Volatile Multi-Phase Oil");
-        replace(provider, "material.cosmiccore.salt_laden_light_oil", "Salt-Laden Light Oil");
-        replace(provider, "material.cosmiccore.salt_laden_oil", "Salt-Laden Oil");
-        replace(provider, "material.cosmiccore.salt_laden_heavy_oil", "Salt-Laden Heavy Oil");
-        replace(provider, "material.cosmiccore.wet_natural_gases", "Wet Natural Gases");
-        replace(provider, "material.cosmiccore.oil_rich_wastewater", "Oil-Rich Wastewater");
-        replace(provider, "material.cosmiccore.oily_sludge", "Oily Sludge");
-        replace(provider, "material.cosmiccore.sour_brine", "Sour Brine");
-        replace(provider, "material.cosmiccore.sour_process_water", "Sour Process Water");
-        replace(provider, "material.cosmiccore.atmospheric_residue", "Atmospheric Residue");
-        replace(provider, "material.cosmiccore.lean_amine_solution", "Lean Amine Solution");
-        replace(provider, "material.cosmiccore.rich_amine_solution", "Rich Amine Solution");
-        replace(provider, "material.cosmiccore.acidic_gases", "Acidic Gases");
-        replace(provider, "material.cosmiccore.tail_gas", "Tail Gas");
-        replace(provider, "material.cosmiccore.hot_light_effluents", "Hot Light Effluents");
-        replace(provider, "material.cosmiccore.hot_naphtha_effluents", "Hot Naphtha Effluents");
-        replace(provider, "material.cosmiccore.hot_gas_oil_effluents", "Hot Gas-Oil Effluents");
-        replace(provider, "material.cosmiccore.heavy_pyrolysis_oils", "Heavy Pyrolysis Oils");
-        replace(provider, "material.cosmiccore.olefin_gases", "Olefin Gases");
-        replace(provider, "material.cosmiccore.cracked_naphtha", "Cracked Naphtha");
-        replace(provider, "material.cosmiccore.aromatic_oil", "Aromatic Oil");
-        replace(provider, "material.cosmiccore.condensed_refinery_gas", "Condensed Refinery Gas");
-        replace(provider, "material.cosmiccore.heavy_naphtha", "Heavy Naphtha");
-        replace(provider, "material.cosmiccore.cracked_gasoline", "Cracked Gasoline");
-        replace(provider, "material.cosmiccore.light_cycle_oil", "Light Cycle Oil");
-        replace(provider, "material.cosmiccore.slurry_oils", "Slurry Oils");
-        replace(provider, "material.cosmiccore.high_octane_reformate", "High-Octane Reformate");
-        replace(provider, "material.cosmiccore.vacuum_gas_oils", "Vacuum Gas Oils");
-        replace(provider, "material.cosmiccore.waxy_distillates", "Waxy Distillates");
-        replace(provider, "material.cosmiccore.vacuum_residuals", "Vacuum Residuals");
-        replace(provider, "material.cosmiccore.bitumen", "Bitumen");
-        replace(provider, "material.cosmiccore.petroleum_coke", "Petroleum Coke");
-        replace(provider, "material.cosmiccore.calcined_petroleum_coke", "Calcined Petroleum Coke");
-        replace(provider, "material.cosmiccore.syngas", "Syngas");
-        replace(provider, "material.cosmiccore.hot_pyrolysis_vapors", "Hot Pyrolysis Vapors");
-        replace(provider, "material.cosmiccore.crude_benzene", "Crude Benzene");
-        replace(provider, "material.cosmiccore.wood_spirit", "Wood Spirit");
-        replace(provider, "material.cosmiccore.acidic_wood_liquor", "Acidic Wood Liquor");
-        replace(provider, "material.cosmiccore.light_tar_oils", "Light Tar Oils");
-        replace(provider, "material.cosmiccore.phenolic_oils", "Phenolic Oils");
-        replace(provider, "material.cosmiccore.tar_pitch", "Tar Pitch");
-        replace(provider, "material.cosmiccore.hot_coking_vapors", "Hot Coking Vapors");
-        replace(provider, "material.cosmiccore.ammonia_rich_liquor", "Ammonia-Rich Liquor");
-        replace(provider, "material.cosmiccore.naphthalene_oils", "Naphthalene Oils");
-        replace(provider, "block.cosmiccore.rust_resistant_structural_casing", "Rust-Resistant Structural Casing");
-        replace(provider, "block.cosmiccore.refractory_structural_casing", "Refractory Structural Casing");
-        replace(provider, "block.cosmiccore.refractory_containment_casing", "Refractory Containment Casing");
-        replace(provider, "block.cosmiccore.vibrant_pipe_framework", "Vibrant Pipe Framework");
-        replace(provider, "block.cosmiccore.heat_exchanger_casing", "Heat Exchanger Casing");
-        replace(provider, "block.cosmiccore.condensation_mesh", "Condensation Mesh");
-        replace(provider, "material.gtceu.light_oil", "Light Oil");
-        replace(provider, "material.gtceu.heavy_oil", "Heavy Oil");
-        replace(provider, "block.gtceu.light_oil", "Light Oil");
-        replace(provider, "block.gtceu.heavy_oil", "Heavy Oil");
+        provider.add("material.cosmiccore.blooming_sludge", "Blooming Sludge");
+        provider.add("material.cosmiccore.bloom_rich_algae_solution", "Bloom Rich Algae Solution");
+        provider.add("material.cosmiccore.biomeld_nutrient", "Biomeld Nutrient");
+        provider.add("material.gtceu.chromaplast", "Chromaplast");
+        provider.add("material.gtceu.multi_phase_oil", "Multi-Phase Oil");
+        provider.add("block.gtceu.multi_phase_oil", "Multi-Phase Oil");
+        provider.add("material.gtceu.sour_refinery_gas", "Sour Refinery Gas");
+        provider.add("material.gtceu.sour_naphtha", "Sour Naphtha");
+        provider.add("material.gtceu.sour_middle_fraction_distillates", "Sour Middle Fraction Distillates");
+        provider.add("material.gtceu.sour_gas_oils", "Sour Gas Oils");
+        provider.add("material.gtceu.light_naphtha", "Light Naphtha");
+        provider.add("material.gtceu.middle_fraction_distillates", "Middle Fraction Distillates");
+        provider.add("material.gtceu.gas_oils", "Gas Oils");
+        provider.add("material.gtceu.raw_coking_gas", "Raw Coking Gas");
+        provider.add("material.gtceu.mixed_xylenes", "Mixed Xylenes");
+        provider.add("material.cosmiccore.wet_natural_gases", "Wet Natural Gases");
+        provider.add("material.cosmiccore.oily_sludge", "Oily Sludge");
+        provider.add("material.cosmiccore.sour_brine", "Sour Brine");
+        provider.add("material.cosmiccore.sour_process_water", "Sour Process Water");
+        provider.add("material.cosmiccore.atmospheric_residue", "Atmospheric Residue");
+        provider.add("material.cosmiccore.lean_amine_solution", "Lean Amine Solution");
+        provider.add("material.cosmiccore.rich_amine_solution", "Rich Amine Solution");
+        provider.add("material.cosmiccore.acidic_gases", "Acidic Gases");
+        provider.add("material.cosmiccore.tail_gas", "Tail Gas");
+        provider.add("material.cosmiccore.hot_light_effluents", "Hot Light Effluents");
+        provider.add("material.cosmiccore.hot_naphtha_effluents", "Hot Naphtha Effluents");
+        provider.add("material.cosmiccore.heavy_pyrolysis_oils", "Heavy Pyrolysis Oils");
+        provider.add("material.cosmiccore.olefin_gases", "Olefin Gases");
+        provider.add("material.cosmiccore.cracked_naphtha", "Cracked Naphtha");
+        provider.add("material.cosmiccore.aromatic_oil", "Aromatic Oil");
+        provider.add("material.cosmiccore.condensed_refinery_gas", "Condensed Refinery Gas");
+        provider.add("material.cosmiccore.heavy_naphtha", "Heavy Naphtha");
+        provider.add("material.cosmiccore.cracked_gasoline", "Cracked Gasoline");
+        provider.add("material.cosmiccore.light_cycle_oil", "Light Cycle Oil");
+        provider.add("material.cosmiccore.slurry_oils", "Slurry Oils");
+        provider.add("material.cosmiccore.vacuum_gas_oils", "Vacuum Gas Oils");
+        provider.add("material.cosmiccore.waxy_distillates", "Waxy Distillates");
+        provider.add("material.cosmiccore.vacuum_residuals", "Vacuum Residuals");
+        provider.add("material.cosmiccore.bitumen", "Bitumen");
+        provider.add("material.cosmiccore.petroleum_coke", "Petroleum Coke");
+        provider.add("material.cosmiccore.calcined_petroleum_coke", "Calcined Petroleum Coke");
+        provider.add("material.cosmiccore.syngas", "Syngas");
+        provider.add("material.cosmiccore.hot_pyrolysis_vapors", "Hot Pyrolysis Vapors");
+        provider.add("material.cosmiccore.crude_benzene", "Crude Benzene");
+        provider.add("material.cosmiccore.wood_spirit", "Wood Spirit");
+        provider.add("material.cosmiccore.acidic_wood_liquor", "Acidic Wood Liquor");
+        provider.add("material.cosmiccore.light_tar_oils", "Light Tar Oils");
+        provider.add("material.cosmiccore.phenolic_oils", "Phenolic Oils");
+        provider.add("material.cosmiccore.tar_pitch", "Tar Pitch");
+        provider.add("material.cosmiccore.hot_coking_vapors", "Hot Coking Vapors");
+        provider.add("material.cosmiccore.naphthalene_oils", "Naphthalene Oils");
+        provider.add("block.cosmiccore.rust_resistant_structural_casing", "Rust-Resistant Structural Casing");
+        provider.add("block.cosmiccore.refractory_structural_casing", "Refractory Structural Casing");
+        provider.add("block.cosmiccore.refractory_containment_casing", "Refractory Containment Casing");
+        provider.add("block.cosmiccore.vibrant_pipe_framework", "Vibrant Pipe Framework");
+        provider.add("block.cosmiccore.heat_exchanger_casing", "Heat Exchanger Casing");
+        provider.add("block.cosmiccore.condensation_mesh", "Condensation Mesh");
+        provider.add("material.gtceu.light_oil", "Light Oil");
+        provider.add("material.gtceu.heavy_oil", "Heavy Oil");
+        provider.add("block.gtceu.light_oil", "Light Oil");
+        provider.add("block.gtceu.heavy_oil", "Heavy Oil");
         provider.add("recipe_category.gtceu.arc_furnace_recycling", "Arc Scrapping");
         provider.add("recipe_category.gtceu.macerator_recycling", "Part Grinding");
         provider.add("recipe_category.gtceu.extractor_recycling", "Scrap Remelting");
@@ -628,7 +626,7 @@ public class CosmicLangHandler extends LangHandler {
         provider.add("tooltip.gt_scythe.energy", "Energy: %s / %s EU");
         provider.add("tooltip.gt_scythe.per_hit", "Cost: %s EU / hit");
 
-        multiLang(provider, "cosmiccore.machine.fluid_drilling_rig.description",
+        provider.addMultiLang("cosmiccore.machine.fluid_drilling_rig.description",
                 "§bDrills infinite fluid from",
                 "§bliquid pockets suspended throughout the void.");
 
@@ -657,27 +655,27 @@ public class CosmicLangHandler extends LangHandler {
         provider.add("block.gtceu.uhv_naquahine_mini_reactor", "§4Epic Micro Naquahine Reactor§r");
 
         provider.add("block.gtceu.hp_steam_bender", "High Pressure Steam Bender");
-        replace(provider, "block.gtceu.lp_steam_bender", "I Don't Actually Exist");
+        provider.add("block.gtceu.lp_steam_bender", "I Don't Actually Exist");
         provider.add("block.gtceu.hp_steam_wiremill", "High Pressure Steam Wiremill");
-        replace(provider, "block.gtceu.lp_steam_wiremill", "I Don't Actually Exist");
+        provider.add("block.gtceu.lp_steam_wiremill", "I Don't Actually Exist");
 
-        multiLang(provider, "cosmiccore.multiblock.naqreactor.tooltip",
+        provider.addMultiLang("cosmiccore.multiblock.naqreactor.tooltip",
                 "§cA massive reactor powered by explosions and reactive fuel",
                 "§bWill always attempt to parallel to 16x output.",
                 "§cOnly Accepts Laser hatches.");
 
         provider.add("gtceu.industrial_chemvat", "§aIndustrial Chemvat");
-        multiLang(provider, "cosmiccore.multiblock.chemvat.tooltip",
+        provider.addMultiLang("cosmiccore.multiblock.chemvat.tooltip",
                 "§aA massive chemical plant capable of parallel",
                 "§fWhen parallelized, adds the cumulative time of all recipes together.",
                 "§fReduces total time of any recipe ran by 75% afterwards.",
                 "§6Accepts Laser hatches.",
                 "§6Accepts Cosmic Parallel Hatches.");
 
-        multiLang(provider, "cosmiccore.multiblock.desalter.tooltip",
+        provider.addMultiLang("cosmiccore.multiblock.desalter.tooltip",
                 "§7Power and Maintenance: §fRefractory Structural Casings",
                 "§7Fluid Inputs and Outputs: §fLightweight Stainless Steel Casings");
-        multiLang(provider, "cosmiccore.multiblock.steam_cracking_furnace.tooltip",
+        provider.addMultiLang("cosmiccore.multiblock.steam_cracking_furnace.tooltip",
                 "§7Power and Maintenance: §fRefractory Structural Casings",
                 "§7Item and Fluid Inputs: §fSteel-Plated Bronze Casings",
                 "§7Fluid Output: §fRefractory Containment Casings",
@@ -685,17 +683,17 @@ public class CosmicLangHandler extends LangHandler {
         provider.add("cosmiccore.vacuum_bubbler.desc", "Processes fluids under a vacuum.");
         provider.add("item.occultism.ritual_dummy.rs.rune_ritual", "Ritual: Craft Runed Steel");
         provider.add("item.occultism.ritual_dummy.rs.fusion_ritual.ritual_miner", "Ritual: Bind Foliot Miner");
-        multiLang(provider, "cosmiccore.multiblock.fractional_condenser.tooltip",
+        provider.addMultiLang("cosmiccore.multiblock.fractional_condenser.tooltip",
                 "§7Power and Maintenance: §fRefractory Structural Casings",
                 "§7Fluid Inputs: §fLarge Tower of Lightweight Stainless Steel Casings",
                 "§7Fluid and Item Outputs: §fSmall Toweer of Lightweight Stainless Steel Casings");
-        multiLang(provider, "cosmiccore.multiblock.phase_separator.tooltip",
+        provider.addMultiLang("cosmiccore.multiblock.phase_separator.tooltip",
                 "§7Fluid Input: §fBottom most layer of Lightweight Stainless Casing",
                 "§7Power and Maintenance: §fRefractory Structural Casings",
                 "§7Fluid Outputs: §fONLY Light Stainless Casing that are Surrounding by Refractory Casings");
         provider.add("gtceu.multiblock.distillation_tower.description",
                 "The Distillation Tower uses multiple layers to refine output products. Each middle section and the top cap accepts at most one Fluid Output Hatch. Fluid input, power, maintenance, and the Item Output Bus belong on the base, while the top cap requires one Muffler Hatch.");
-        multiLang(provider, "cosmiccore.multiblock.conversion_complex.tooltip",
+        provider.addMultiLang("cosmiccore.multiblock.conversion_complex.tooltip",
                 "§bA modular refinery with various extensions.",
                 "§bChoose a blueprint while unformed; the completed structure detects it automatically");
         provider.add("cosmiccore.multiblock.conversion_complex.tooltip.shift_header",
@@ -718,7 +716,7 @@ public class CosmicLangHandler extends LangHandler {
         provider.add("cosmiccore.catalytic_reforming", "Catalytic Reforming");
         provider.add("cosmiccore.delayed_coking", "Delayed Coking");
 
-        multiLang(provider, "cosmiccore.multiblock.star_ladder.tooltip",
+        provider.addMultiLang("cosmiccore.multiblock.star_ladder.tooltip",
                 "§cThe peaks of creation reach out into the stars",
                 "§c§lDANGER: DATA LOSS PRESENT",
                 "§c§lDANGER: RECOVERY IS POSSIBLE",
@@ -882,14 +880,14 @@ public class CosmicLangHandler extends LangHandler {
         provider.add("cosmiccore.star_ladder.whisper.reflection.p3.one_more_push", "One more push, I can feel it");
         provider.add("cosmiccore.star_ladder.whisper.reflection.p3.can_feel_it", "I can feel everything around myself");
 
-        multiLang(provider, "cosmiccore.multiblock.iris.tooltip",
+        provider.addMultiLang("cosmiccore.multiblock.iris.tooltip",
                 "§cYour Mind Shatters Trying to Understand This",
                 "§c§lDANGER: DO NOT RENDER THE JEI PREVIEW",
                 "§c§lDANGER: YOU WILL LAG OR CRASH YOUR GAME",
                 "§aFuture Multiblock - JEI preview will be disabled/optimized");
 
         provider.add("block.gtceu.industrial_primitive_blast_furnace", "Industrial Primitive Blast Furnace");
-        multiLang(provider, "cosmiccore.multiblock.ipbf.tooltip",
+        provider.addMultiLang("cosmiccore.multiblock.ipbf.tooltip",
                 "§7§oTurn up the heat!",
                 "§fConsumes creosote with recipes to improve efficiency.",
                 "§aRecipes are §f25% §aFaster.",
@@ -897,20 +895,20 @@ public class CosmicLangHandler extends LangHandler {
                 "§aBlock Recipes are More Efficient! §f: §b8x§r");
 
         provider.add("block.gtceu.high_pressure_assembler", "High Pressure Assembler");
-        multiLang(provider, "cosmiccore.multiblock.hpsassem.tooltip",
+        provider.addMultiLang("cosmiccore.multiblock.hpsassem.tooltip",
                 "§7§oLet's build an empire!",
                 "§fA large but powerful assembler made of steel",
                 "§aParallel Amount§f: §b4x§r");
 
         // Dimensional Energy Tooltip
-        multiLang(provider, "gtceu.machine.dec.tooltip",
+        provider.addMultiLang("gtceu.machine.dec.tooltip",
                 "Stores power in an interdimensional pocket.",
                 "Can send/receive power to/from §bPower Substation Dimensional Interfaces",
                 "Can only create §cONE§r Power Substation per team/player.",
                 "§cDuplicates will not function.",
                 "§7Can Insert and Extract from your wireless networked linked to your §aPower Substation§r");
 
-        multiLang(provider, "cosmiccore.machine.capacitor_array.tooltip",
+        provider.addMultiLang("cosmiccore.machine.capacitor_array.tooltip",
                 "§7Local power storage for §aEarly power grids§7.",
                 "§7Stacks §f1-5§7 battery layers with §f9§7 capacitor batteries per layer.§r",
                 "§7Does not accept laser hatches, but accepts up to §a64A §7Energy/Dynamo hatches.§r");
@@ -1121,7 +1119,7 @@ public class CosmicLangHandler extends LangHandler {
         provider.add("cosmiccore.deployment.power_tower.tooltip.2",
                 "Aim up to 96 blocks away. Confirmation reserves one package, returned on failure.");
 
-        multiLang(provider, "cosmiccore.machine.me_computation_array.tooltip",
+        provider.addMultiLang("cosmiccore.machine.me_computation_array.tooltip",
                 "§aStorage Size§r : §b%s§r component bays.",
                 "Accepts §7%s-%s§r components. Each bay uses its installed component tier's listed EU and output values.",
                 "Requires one or two MV or higher Energy Input Hatches and one ME Computation Uplink",
@@ -1519,7 +1517,7 @@ public class CosmicLangHandler extends LangHandler {
                 "Provided Network Power: %s / %s EU/t");
         provider.add("cosmiccore.machine.me_computation_array.display.stored_power", "Stored Power: %s / %s EU");
 
-        multiLang(provider, "item.cosmiccore.the_one_ring.tooltip",
+        provider.addMultiLang("item.cosmiccore.the_one_ring.tooltip",
                 "§6§oOne Ring to rule them all, One Ring to find them, One Ring to bring them all and in the darkness bind them.§r",
                 "You might find it hard to take off.");
 
@@ -1638,7 +1636,7 @@ public class CosmicLangHandler extends LangHandler {
         provider.add("cosmiccore.wireless_pda.hud.compute", "  §bAE2 Compute:§r %s/%s");
         provider.add("cosmiccore.wireless_pda.hud.compute_unavailable", "  §bAE2 Compute:§r unavailable");
 
-        replace(provider, "item.cosmiccore.infinite_spray_can", "§lPrismatic Spray Can");
+        provider.add("item.cosmiccore.infinite_spray_can", "§lPrismatic Spray Can");
 
         // AE2 EU Display Mixin
         provider.add("gui.ae2.units.eu", "EU");
@@ -1810,7 +1808,7 @@ public class CosmicLangHandler extends LangHandler {
         provider.add("item.cosmiccore.wailing_cosmic_upgrade", "Wailing Upgrade");
         provider.add("item.cosmiccore.wailing_cosmic_upgrade.tooltip", "§cMaximum Mutation");
 
-        multiLang(provider, "cosmiccore.machine.me.stocking_item.tooltip",
+        provider.addMultiLang("cosmiccore.machine.me.stocking_item.tooltip",
                 "§fAutomatically pulls products into a singular item slot§r",
                 "§bAllows Advanced Automation of the Assembly line§r",
                 "§fCan be set to automatically pull the first item from AE2§r",
@@ -1854,13 +1852,13 @@ public class CosmicLangHandler extends LangHandler {
         provider.add("cosmiccore.booster.tooltip.prefix", "§bBooster:§r Tier %s");
 
         // Dreamer's Basin - Multithreaded Machine
-        multiLang(provider, "cosmiccore.machine.dreamers_basin.tooltip",
+        provider.addMultiLang("cosmiccore.machine.dreamers_basin.tooltip",
                 "§bRuns multiple unique recipes simultaneously",
                 "§fEach thread requires a uniquely §6colored§f input bus/hatch",
                 "§fMax threads = Energy Hatch amperage (4A=4, 16A=16)",
                 "§aAll threads share output buses/hatches");
         // Leyline Orrery
-        multiLang(provider, "item.cosmiccore.orrery_desc.tooltip",
+        provider.addMultiLang("item.cosmiccore.orrery_desc.tooltip",
                 "§6The Ultimate Interface§r",
                 "§fLinks to AE2 to allow easy Leyline package deployment§r",
                 "§7Can be filtered to any known Leyline Package within AE§r",
@@ -2011,7 +2009,7 @@ public class CosmicLangHandler extends LangHandler {
         initExtendedSubsystemLang(provider);
     }
 
-    private static void initExtendedSubsystemLang(RegistrateLangProvider provider) {
+    private static void initExtendedSubsystemLang(GTLangProvider provider) {
         provider.add("cosmiccore.tooltip.steam_boiler.maximum_steam_output", "§6Maximum Output§f: %s mB/t Steam");
         provider.add("cosmiccore.tooltip.steam_boiler.maximum_pressurized_output",
                 "§6Maximum Output§f: %s mB/t Pressurized Steam");
