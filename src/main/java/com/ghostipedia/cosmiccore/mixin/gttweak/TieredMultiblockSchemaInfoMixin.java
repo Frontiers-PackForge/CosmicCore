@@ -6,16 +6,16 @@ import com.ghostipedia.cosmiccore.common.machine.multiblock.tier.TieredMultibloc
 
 import com.gregtechceu.gtceu.api.machine.MetaMachine;
 import com.gregtechceu.gtceu.api.machine.MultiblockMachineDefinition;
-import com.gregtechceu.gtceu.api.mui.MultiblockSchemaInfo;
-import com.gregtechceu.gtceu.api.multiblock.pattern.IBlockPattern;
-import com.gregtechceu.gtceu.api.multiblock.util.AbstractStructureHelper;
+import com.gregtechceu.gtceu.api.multiblock.pattern.StructurePattern;
 import com.gregtechceu.gtceu.api.multiblock.util.BlockInfo;
+import com.gregtechceu.gtceu.api.multiblock.util.StructureHelper;
+import com.gregtechceu.gtceu.common.mui.multipreview.MultiblockSchemaInfo;
 
-import net.minecraft.core.Direction;
+import net.minecraft.core.BlockPos;
 
 import it.unimi.dsi.fastutil.ints.Int2IntMap;
 import it.unimi.dsi.fastutil.ints.IntList;
-import it.unimi.dsi.fastutil.longs.Long2ObjectMap;
+import it.unimi.dsi.fastutil.objects.Object2ObjectMap;
 import org.jetbrains.annotations.Nullable;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
@@ -39,12 +39,29 @@ public abstract class TieredMultiblockSchemaInfoMixin implements ITieredMultiblo
     private IntList userDimensions;
     @Shadow
     @Final
-    private Long2ObjectMap<BlockInfo> userGlobalBlockPreferences;
+    private Object2ObjectMap<BlockPos, BlockInfo> userGlobalBlockPreferences;
     @Shadow
-    private @Nullable AbstractStructureHelper structureHelper;
+    @Final
+    private MultiblockMachineDefinition definition;
+    @Shadow
+    private @Nullable StructureHelper structureHelper;
 
     @Unique
     private int cosmiccore$previewTier;
+
+    @Unique
+    private @Nullable BlockPos cosmiccore$previewController;
+
+    @Override
+    public @Nullable BlockPos cosmiccore$getPreviewController() {
+        return cosmiccore$previewController;
+    }
+
+    @Override
+    public void cosmiccore$bindPreviewController(BlockPos controller, int tier) {
+        cosmiccore$previewController = controller.immutable();
+        cosmiccore$previewTier = TieredMultiblockPatterns.clampTier(definition, tier);
+    }
 
     @Override
     public int cosmiccore$getPreviewTier() {
@@ -59,6 +76,7 @@ public abstract class TieredMultiblockSchemaInfoMixin implements ITieredMultiblo
         userSliceRepeats.clear();
         userDimensions.clear();
         userGlobalBlockPreferences.clear();
+        ((MultiblockSchemaInfo) (Object) this).getBlockPreferences().clear();
         structureHelper = null;
     }
 
@@ -66,10 +84,7 @@ public abstract class TieredMultiblockSchemaInfoMixin implements ITieredMultiblo
               method = "refreshSchema",
               at = @At(value = "INVOKE", target = "Ljava/util/function/Supplier;get()Ljava/lang/Object;"),
               require = 1)
-    private Object cosmiccore$selectPreviewTierPattern(Supplier<IBlockPattern> original,
-                                                       MultiblockMachineDefinition definition,
-                                                       Direction frontFacing, Direction upFacing, boolean isFlipped,
-                                                       @Nullable Runnable onSchemaRefresh) {
+    private Object cosmiccore$selectPreviewTierPattern(Supplier<StructurePattern> original) {
         if (TieredMultiblockPatterns.isTiered(definition)) {
             return TieredMultiblockPatterns.pattern(definition, cosmiccore$previewTier);
         }
@@ -77,9 +92,7 @@ public abstract class TieredMultiblockSchemaInfoMixin implements ITieredMultiblo
     }
 
     @Inject(method = "refreshSchema", at = @At("RETURN"))
-    private void cosmiccore$applyPreviewConfiguration(MultiblockMachineDefinition definition,
-                                                      Direction frontFacing, Direction upFacing, boolean isFlipped,
-                                                      @Nullable Runnable onSchemaRefresh, CallbackInfo ci) {
+    private void cosmiccore$applyPreviewConfiguration(CallbackInfo ci) {
         var schema = ((MultiblockSchemaInfo) (Object) this).getMapSchema();
         if (schema == null) return;
         MetaMachine machine = MetaMachine.getMachine(schema.getLevel(), schema.getControllerPos());

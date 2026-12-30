@@ -10,20 +10,21 @@ import com.ghostipedia.cosmiccore.common.network.packet.SetMultiblockStructureTi
 import com.gregtechceu.gtceu.api.machine.MetaMachine;
 import com.gregtechceu.gtceu.api.machine.MultiblockMachineDefinition;
 import com.gregtechceu.gtceu.api.machine.feature.IRecipeLogicMachine;
-import com.gregtechceu.gtceu.api.mui.MultiblockSchemaInfo;
-import com.gregtechceu.gtceu.api.multiblock.pattern.IBlockPattern;
-import com.gregtechceu.gtceu.integration.recipeviewer.widgets.MultiblockPreviewWidget;
+import com.gregtechceu.gtceu.api.multiblock.pattern.StructurePattern;
+import com.gregtechceu.gtceu.common.mui.multipreview.MultiblockPreviewWidget;
+import com.gregtechceu.gtceu.common.mui.multipreview.MultiblockSchemaInfo;
+import com.gregtechceu.gtceu.common.mui.multipreview.MultiblockSchemaWidget;
+import com.gregtechceu.gtceu.common.mui.multipreview.TerminalPreviewWidget;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 
 import brachy.modularui.api.widget.IWidget;
-import brachy.modularui.screen.viewport.GuiContext;
 import brachy.modularui.value.IntValue;
+import brachy.modularui.widgets.ListWidget;
 import brachy.modularui.widgets.dynamic.DynamicHandler;
 import brachy.modularui.widgets.dynamic.DynamicWidget;
 import brachy.modularui.widgets.layout.Flow;
-import com.mojang.blaze3d.platform.InputConstants;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -32,33 +33,54 @@ import org.spongepowered.asm.mixin.gen.Invoker;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.ModifyArg;
+import org.spongepowered.asm.mixin.injection.ModifyVariable;
 import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
-import java.util.function.Function;
 import java.util.function.Supplier;
 
-@Mixin(value = MultiblockPreviewWidget.class, remap = false)
+@Mixin(value = { MultiblockPreviewWidget.class, TerminalPreviewWidget.class }, remap = false)
 public abstract class TieredMultiblockPreviewWidgetMixin {
 
-    @Shadow
+    @Mixin(value = MultiblockSchemaWidget.class, remap = false)
+    public abstract static class Schema {
+
+        @Shadow
+        @Final
+        private MultiblockSchemaInfo schemaInfo;
+
+        @ModifyVariable(method = { "lambda$new$0", "lambda$drawAdditional$1" },
+                        at = @At("HEAD"),
+                        argsOnly = true,
+                        require = 2)
+        private StructurePattern cosmiccore$selectPredicatePattern(StructurePattern original) {
+            var definition = schemaInfo.getDefinition();
+            if (!TieredMultiblockPatterns.isTiered(definition)) return original;
+            return TieredMultiblockPatterns.pattern(definition,
+                    ((ITieredMultiblockPreview) schemaInfo).cosmiccore$getPreviewTier());
+        }
+    }
+
+    @Shadow(remap = false)
     @Final
     private MultiblockMachineDefinition multiblockDefinition;
-    @Shadow
+    @Shadow(remap = false)
     private MultiblockSchemaInfo multiblockSchemaInfo;
-    @Shadow
-    private @org.jetbrains.annotations.Nullable BlockPos controllerPos;
-    @Shadow
+    @Shadow(remap = false)
+    @Final
+    private MultiblockSchemaWidget schema;
+    @Unique
+    private BlockPos cosmiccore$controllerPos;
+    @Shadow(remap = false)
     @Final
     private DynamicHandler selectedBlockHandler;
 
-    @Shadow
+    @Shadow(remap = false)
     public abstract void refreshSchema();
 
-    @Invoker("refreshViewWidget")
+    @Invoker(value = "notifyWidgetHandlers", remap = false)
     abstract void cosmiccore$invokeRefreshViewWidget();
 
     @Unique
@@ -70,47 +92,32 @@ public abstract class TieredMultiblockPreviewWidgetMixin {
     @Unique
     private boolean cosmiccore$tierUpdateListenerRegistered;
 
-    @ModifyArg(
-               method = "<init>",
-               at = @At(value = "INVOKE",
-                        target = "Lbrachy/modularui/widgets/ListWidget;children(Ljava/lang/Iterable;Ljava/util/function/Function;)Lbrachy/modularui/widgets/ListWidget;"),
-               index = 0,
-               require = 1)
-    private Iterable<Map.Entry<String, IBlockPattern>> cosmiccore$filterConfigurationPatterns(
-                                                                                              Iterable<Map.Entry<String, IBlockPattern>> patterns) {
-        if (!TieredMultiblockPatterns.hasConfigurationLabels(multiblockDefinition)) return patterns;
-        List<Map.Entry<String, IBlockPattern>> filtered = new ArrayList<>(1);
-        for (Map.Entry<String, IBlockPattern> entry : patterns) {
-            if ("main".equals(entry.getKey())) filtered.add(entry);
-        }
-        return filtered;
-    }
+    @Unique
+    private boolean cosmiccore$buildingTierControls;
 
-    @ModifyArg(
-               method = "<init>",
-               at = @At(value = "INVOKE",
-                        target = "Lbrachy/modularui/widgets/ListWidget;children(Ljava/lang/Iterable;Ljava/util/function/Function;)Lbrachy/modularui/widgets/ListWidget;"),
-               index = 1,
-               require = 1)
-    private Function<Map.Entry<String, IBlockPattern>, IWidget> cosmiccore$makeTierControlsDynamic(
-                                                                                                   Function<Map.Entry<String, IBlockPattern>, IWidget> original) {
-        return entry -> {
-            if (!"main".equals(entry.getKey()) || !TieredMultiblockPatterns.isTiered(multiblockDefinition)) {
-                return original.apply(entry);
-            }
-            cosmiccore$tierControlsHandler.widgetProvider(() -> cosmiccore$buildTierControls(entry, original));
-            return new DynamicWidget<>().coverChildren().clientOnlyHandler(cosmiccore$tierControlsHandler);
-        };
+    @Invoker(value = "createPatternConfigurationWidgets", remap = false)
+    abstract Flow cosmiccore$createPatternConfigurationWidgets(StructurePattern pattern);
+
+    @Inject(method = "createPatternConfigurationWidgets", at = @At("HEAD"), cancellable = true)
+    private void cosmiccore$makeTierControlsDynamic(StructurePattern pattern, CallbackInfoReturnable<Flow> cir) {
+        if (cosmiccore$buildingTierControls || !TieredMultiblockPatterns.isTiered(multiblockDefinition)) return;
+        if ((Object) this instanceof TerminalPreviewWidget) {
+            cosmiccore$controllerPos = ((ITieredMultiblockPreview) multiblockSchemaInfo)
+                    .cosmiccore$getPreviewController();
+        }
+        cosmiccore$tierControlsHandler.widgetProvider(this::cosmiccore$buildTierControls);
+        cir.setReturnValue(Flow.col().coverChildren().child(
+                new DynamicWidget<>().coverChildren().clientOnlyHandler(cosmiccore$tierControlsHandler)));
     }
 
     @Unique
-    private IWidget cosmiccore$buildTierControls(Map.Entry<String, IBlockPattern> entry,
-                                                 Function<Map.Entry<String, IBlockPattern>, IWidget> original) {
+    private IWidget cosmiccore$buildTierControls() {
         ITieredMultiblockPreview preview = (ITieredMultiblockPreview) multiblockSchemaInfo;
-        IBlockPattern pattern = TieredMultiblockPatterns.pattern(multiblockDefinition,
+        StructurePattern pattern = TieredMultiblockPatterns.pattern(multiblockDefinition,
                 preview.cosmiccore$getPreviewTier());
-        IWidget widget = original.apply(Map.entry(entry.getKey(), pattern));
-        if (widget instanceof Flow patternColumn) {
+        cosmiccore$buildingTierControls = true;
+        try {
+            Flow patternColumn = cosmiccore$createPatternConfigurationWidgets(pattern);
             List<IWidget> children = patternColumn.getChildren();
             if (!children.isEmpty() && children.getLast() instanceof Flow predicatesRow) {
                 var button = TieredMultiblockUi.createTierButton(multiblockDefinition,
@@ -121,8 +128,10 @@ public abstract class TieredMultiblockPreviewWidgetMixin {
                 }
                 predicatesRow.addChild(button, 0);
             }
+            return patternColumn;
+        } finally {
+            cosmiccore$buildingTierControls = false;
         }
-        return widget;
     }
 
     @Unique
@@ -151,21 +160,21 @@ public abstract class TieredMultiblockPreviewWidgetMixin {
         selectedBlockHandler.notifyUpdate();
         refreshSchema();
         cosmiccore$invokeRefreshViewWidget();
-        if (multiblockSchemaInfo.getRenderer() != null && multiblockSchemaInfo.getMapSchema() != null) {
-            var camera = multiblockSchemaInfo.getRenderer().camera();
+        if (schema.getSchemaRenderer() != null && multiblockSchemaInfo.getMapSchema() != null) {
+            var camera = schema.getSchemaRenderer().camera();
             camera.setLookAtAndAngle(multiblockSchemaInfo.getMapSchema().getCenter(), camera.dist(), camera.yaw(),
                     camera.pitch());
         }
         cosmiccore$tierControlsHandler.notifyUpdate();
-        if (controllerPos != null) {
-            CCoreNetwork.sendToServer(new SetMultiblockStructureTierPacket(controllerPos, selectedTier));
+        if (cosmiccore$controllerPos != null) {
+            CCoreNetwork.sendToServer(new SetMultiblockStructureTierPacket(cosmiccore$controllerPos, selectedTier));
         }
     }
 
     @Unique
     private boolean cosmiccore$isControllerLocked() {
-        if (controllerPos == null || Minecraft.getInstance().level == null) return false;
-        MetaMachine machine = MetaMachine.getMachine(Minecraft.getInstance().level, controllerPos);
+        if (cosmiccore$controllerPos == null || Minecraft.getInstance().level == null) return false;
+        MetaMachine machine = MetaMachine.getMachine(Minecraft.getInstance().level, cosmiccore$controllerPos);
         if (machine instanceof IConfiguredMultiblockMachine configured) {
             return configured.isConfigurationSelectionLocked();
         }
@@ -173,26 +182,34 @@ public abstract class TieredMultiblockPreviewWidgetMixin {
     }
 
     @Redirect(
-              method = "lambda$new$4",
+              method = "createSelectedBlockList",
               at = @At(value = "INVOKE", target = "Ljava/util/Map;get(Ljava/lang/Object;)Ljava/lang/Object;"),
               require = 1)
     private Object cosmiccore$selectClickedBlockTierPattern(Map<?, ?> patterns, Object key) {
         if ("main".equals(key) && TieredMultiblockPatterns.isTiered(multiblockDefinition)) {
             ITieredMultiblockPreview preview = (ITieredMultiblockPreview) multiblockSchemaInfo;
-            return (Supplier<IBlockPattern>) () -> TieredMultiblockPatterns.pattern(multiblockDefinition,
+            return (Supplier<StructurePattern>) () -> TieredMultiblockPatterns.pattern(multiblockDefinition,
                     preview.cosmiccore$getPreviewTier());
         }
         return patterns.get(key);
     }
 
-    @Inject(method = "lambda$new$4", at = @At("HEAD"), cancellable = true, require = 1)
-    private void cosmiccore$hideStaleSelection(CallbackInfoReturnable<IWidget> cir) {
+    @Inject(method = "createSelectedBlockList", at = @At("HEAD"), cancellable = true, require = 1)
+    private void cosmiccore$hideStaleSelection(CallbackInfoReturnable<ListWidget<IWidget, ?>> cir) {
         if (cosmiccore$selectionSuppressed) cir.setReturnValue(null);
     }
 
-    @Inject(method = "lambda$new$0", at = @At("HEAD"), require = 1)
-    private void cosmiccore$enableFreshSelection(GuiContext context, int button,
-                                                 CallbackInfoReturnable<Boolean> cir) {
-        if (button == InputConstants.MOUSE_BUTTON_LEFT) cosmiccore$selectionSuppressed = false;
+    @ModifyArg(method = "<init>",
+               at = @At(value = "INVOKE",
+                        target = "Lcom/gregtechceu/gtceu/common/mui/multipreview/MultiblockSchemaWidget;setOnSelectionChanged(Ljava/lang/Runnable;)V"),
+               index = 0)
+    private Runnable cosmiccore$enableFreshSelection(Runnable original) {
+        return () -> {
+            cosmiccore$selectionSuppressed = false;
+            original.run();
+            if ((Object) this instanceof com.ghostipedia.cosmiccore.client.renderer.deployment.LeylineEncoderPreviewAccess receiver) {
+                receiver.cosmiccore$selectFacingTarget(schema.getSelectionInfo().pos());
+            }
+        };
     }
 }

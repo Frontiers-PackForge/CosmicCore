@@ -3,11 +3,13 @@ package com.ghostipedia.cosmiccore.client.renderer.deployment;
 import com.ghostipedia.cosmiccore.CosmicCore;
 
 import com.gregtechceu.gtceu.api.machine.MultiblockMachineDefinition;
-import com.gregtechceu.gtceu.api.mui.MultiblockSchemaInfo;
+import com.gregtechceu.gtceu.api.multiblock.util.PatternOrientation;
 import com.gregtechceu.gtceu.api.registry.GTRegistries;
+import com.gregtechceu.gtceu.common.mui.multipreview.MultiblockSchemaInfo;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
+import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.packs.resources.ResourceManagerReloadListener;
 import net.minecraft.world.item.ItemStack;
@@ -42,7 +44,19 @@ public final class LeylineEncoderCache {
         var key = new Key(definition, design);
         var schema = SCHEMAS.remove(key);
         if (schema != null) cachedBlocks -= schema.getStructureBlocks().size();
-        return new Lease(key, schema == null ? new MultiblockSchemaInfo() : schema, generation);
+        return new Lease(key, schema == null ? new EncoderSchema(definition) : schema, generation);
+    }
+
+    public static final class EncoderSchema extends MultiblockSchemaInfo {
+
+        private EncoderSchema(MultiblockMachineDefinition definition) {
+            super(definition);
+        }
+
+        @Override
+        public PatternOrientation getOrientation() {
+            return new PatternOrientation(Direction.NORTH, Direction.UP, isFlipped());
+        }
     }
 
     static synchronized List<MachineRow> machines() {
@@ -68,8 +82,6 @@ public final class LeylineEncoderCache {
     private static synchronized void release(Lease lease) {
         if (lease.released) return;
         lease.released = true;
-        lease.schema.setRenderer(null);
-        lease.schema.setMultiSchema(null);
         int blocks = lease.schema.getStructureBlocks().size();
         if (lease.generation != generation || lease.dirty || lease.schema.getMapSchema() == null ||
                 blocks > MAX_BLOCKS)

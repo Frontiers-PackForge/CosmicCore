@@ -72,9 +72,9 @@ public final class LeylinePrefabValidation {
         if (!(machine instanceof MultiblockControllerMachine controller)) return new Result(false, List.of());
         var state = new PatternState();
         state.setController(controller, BlockPos.ZERO);
-        boolean valid = definition.getStructurePatterns().get(MultiblockControllerMachine.DEFAULT_STRUCTURE).get()
-                .checkPatternAt(world, state, BlockPos.ZERO, Direction.NORTH, Direction.UP, false) &&
-                !state.hasErrors();
+        definition.getStructurePatterns().get(MultiblockControllerMachine.DEFAULT_STRUCTURE).get()
+                .checkPatternFastAt(world, state, BlockPos.ZERO, Direction.NORTH, Direction.UP, false);
+        boolean valid = state.getState().isValid() && !state.hasErrors();
         var errors = new ArrayList<Component>();
         for (var error : state.getErrors().stream().limit(16).toList()) {
             if (error instanceof SinglePredicateError count) {
@@ -87,11 +87,16 @@ public final class LeylinePrefabValidation {
                     case MAX_LAYER_COUNT -> count.predMaxLayerCount;
                 };
                 errors.add(label.copy().append(": ").append(Component.translatable(
-                        "gtceu.multiblock.pattern.error.limited." + count.type.getSerializedName(), limit,
+                        switch (count.type) {
+                            case MIN_COUNT -> "multiblock.gtceu.pattern_error.limit_min";
+                            case MAX_COUNT -> "multiblock.gtceu.pattern_error.limit_max";
+                            case MIN_LAYER_COUNT -> "multiblock.gtceu.pattern_error.limit_layer_min";
+                            case MAX_LAYER_COUNT -> "multiblock.gtceu.pattern_error.limit_layer_max";
+                        }, limit,
                         count.actualCount)));
             } else {
                 errors.add(Component.translatable("cosmiccore.leyline.invalid_at",
-                        error.getPos() == null ? "?" : error.getPos().toShortString()));
+                        error.pos() == null ? "?" : error.pos().toShortString()));
                 if (error instanceof com.gregtechceu.gtceu.api.multiblock.error.SimplePatternError simple) {
                     simple.getCandidates().stream().flatMap(Collection::stream).limit(4)
                             .forEach(candidate -> errors.add(candidate.getItemStackForm().getHoverName()));

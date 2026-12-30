@@ -3,7 +3,7 @@ package com.ghostipedia.cosmiccore.mixin.gttweak.preview;
 import com.ghostipedia.cosmiccore.api.machine.multiblock.GroupedSlicePreviewSupport;
 
 import com.gregtechceu.gtceu.api.multiblock.pattern.BlockPattern;
-import com.gregtechceu.gtceu.api.multiblock.util.BlockPatternHelper;
+import com.gregtechceu.gtceu.api.multiblock.util.BlockPatternStructureHelper;
 
 import it.unimi.dsi.fastutil.ints.Int2IntMap;
 import org.spongepowered.asm.mixin.Final;
@@ -13,7 +13,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-@Mixin(value = BlockPatternHelper.class, remap = false)
+@Mixin(value = BlockPatternStructureHelper.class, remap = false)
 public class GroupedSliceBlockPatternHelperMixin {
 
     @Shadow

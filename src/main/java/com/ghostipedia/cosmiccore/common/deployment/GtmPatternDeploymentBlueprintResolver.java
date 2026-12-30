@@ -4,9 +4,11 @@ import com.gregtechceu.gtceu.api.machine.MultiblockMachineDefinition;
 import com.gregtechceu.gtceu.api.machine.multiblock.MultiblockControllerMachine;
 import com.gregtechceu.gtceu.api.multiblock.pattern.BlockPattern;
 import com.gregtechceu.gtceu.api.multiblock.pattern.ExpandablePattern;
-import com.gregtechceu.gtceu.api.multiblock.pattern.IBlockPattern;
-import com.gregtechceu.gtceu.api.multiblock.util.AbstractStructureHelper;
+import com.gregtechceu.gtceu.api.multiblock.pattern.StructurePattern;
 import com.gregtechceu.gtceu.api.multiblock.util.BlockInfo;
+import com.gregtechceu.gtceu.api.multiblock.util.PatternOrientation;
+import com.gregtechceu.gtceu.api.multiblock.util.StructureHelper;
+import com.gregtechceu.gtceu.common.mui.multipreview.MultiblockSchemaInfo;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -27,13 +29,14 @@ public final class GtmPatternDeploymentBlueprintResolver {
     public static LeylineDeploymentBlueprint resolve(ResourceLocation blueprintId,
                                                      MultiblockMachineDefinition definition,
                                                      Direction frontFacing, Direction upFacing, boolean flipped) {
-        IBlockPattern pattern = definition.getStructurePatterns().get(MultiblockControllerMachine.DEFAULT_STRUCTURE)
+        StructurePattern pattern = definition.getStructurePatterns().get(MultiblockControllerMachine.DEFAULT_STRUCTURE)
                 .get();
-        AbstractStructureHelper structureHelper = createStructureHelper(pattern);
+        StructureHelper structureHelper = createStructureHelper(pattern);
         Map<BlockPos, BlockInfo> populated = new HashMap<>();
         // GTM Will always default to min repeatable counts, for the sake of Leylines we can just assume min works
         // Unlikely to ever stick a expandable multi like this in a leyline package, but uh, fuck whatever ig.
-        structureHelper.populate(populated, pattern, null, frontFacing, upFacing, flipped);
+        structureHelper.populate(new MultiblockSchemaInfo(definition), populated, pattern, null,
+                new PatternOrientation(frontFacing, upFacing, flipped));
         BlockPos controller = populated.entrySet().stream()
                 .filter(entry -> entry.getValue().getBlockState().getBlock() == definition.getBlock())
                 .map(Map.Entry::getKey)
@@ -46,13 +49,13 @@ public final class GtmPatternDeploymentBlueprintResolver {
         return LeylineDeploymentBlueprint.fromPopulated(blueprintId, definition.getId(), controller, states);
     }
 
-    private static AbstractStructureHelper createStructureHelper(IBlockPattern pattern) {
+    private static StructureHelper createStructureHelper(StructurePattern pattern) {
         if (pattern instanceof BlockPattern blockPattern) {
             Int2IntArrayMap repeats = new Int2IntArrayMap();
             for (int index = 0; index < blockPattern.getSlices().length; index++) {
                 repeats.put(index, blockPattern.getSlices()[index].getMinRepeats());
             }
-            return AbstractStructureHelper.blockPattern(repeats);
+            return StructureHelper.blockPattern(repeats);
         }
         if (pattern instanceof ExpandablePattern expandablePattern) {
             IntArrayList dimensions = new IntArrayList();
@@ -60,7 +63,7 @@ public final class GtmPatternDeploymentBlueprintResolver {
                 expandablePattern.getBoundsConstraints().apply().stream().mapToInt(Pair::left)
                         .forEach(dimensions::add);
             }
-            return AbstractStructureHelper.expandable(dimensions);
+            return StructureHelper.expandable(dimensions);
         }
         throw new IllegalArgumentException("Unsupported multiblock pattern type");
     }

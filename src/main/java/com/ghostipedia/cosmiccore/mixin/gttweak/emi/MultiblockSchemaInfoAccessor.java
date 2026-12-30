@@ -1,7 +1,7 @@
 package com.ghostipedia.cosmiccore.mixin.gttweak.emi;
 
-import com.gregtechceu.gtceu.api.mui.MultiblockSchemaInfo;
-import com.gregtechceu.gtceu.api.multiblock.util.AbstractStructureHelper;
+import com.gregtechceu.gtceu.api.multiblock.util.StructureHelper;
+import com.gregtechceu.gtceu.common.mui.multipreview.MultiblockSchemaInfo;
 
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.gen.Accessor;
@@ -10,5 +10,5 @@ import org.spongepowered.asm.mixin.gen.Accessor;
 public interface MultiblockSchemaInfoAccessor {
 
     @Accessor("structureHelper")
-    void cosmiccore$setStructureHelper(AbstractStructureHelper structureHelper);
+    void cosmiccore$setStructureHelper(StructureHelper structureHelper);
 }

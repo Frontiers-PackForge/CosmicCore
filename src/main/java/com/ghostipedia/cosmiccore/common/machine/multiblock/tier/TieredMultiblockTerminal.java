@@ -7,10 +7,12 @@ import com.gregtechceu.gtceu.api.machine.multiblock.MultiblockControllerMachine;
 import com.gregtechceu.gtceu.api.multiblock.MultiPredicate;
 import com.gregtechceu.gtceu.api.multiblock.pattern.BlockPattern;
 import com.gregtechceu.gtceu.api.multiblock.pattern.ExpandablePattern;
-import com.gregtechceu.gtceu.api.multiblock.pattern.IBlockPattern;
+import com.gregtechceu.gtceu.api.multiblock.pattern.StructurePattern;
 import com.gregtechceu.gtceu.api.multiblock.predicates.BasePredicate;
-import com.gregtechceu.gtceu.api.multiblock.util.AbstractStructureHelper;
 import com.gregtechceu.gtceu.api.multiblock.util.BlockInfo;
+import com.gregtechceu.gtceu.api.multiblock.util.PatternOrientation;
+import com.gregtechceu.gtceu.api.multiblock.util.StructureHelper;
+import com.gregtechceu.gtceu.common.mui.multipreview.MultiblockSchemaInfo;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.Level;
@@ -19,7 +21,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import it.unimi.dsi.fastutil.Pair;
 import it.unimi.dsi.fastutil.ints.Int2IntArrayMap;
 import it.unimi.dsi.fastutil.ints.IntArrayList;
-import it.unimi.dsi.fastutil.longs.Long2ObjectOpenHashMap;
+import it.unimi.dsi.fastutil.objects.Object2ObjectOpenHashMap;
 
 import java.util.HashMap;
 import java.util.IdentityHashMap;
@@ -32,30 +34,33 @@ public final class TieredMultiblockTerminal {
     private TieredMultiblockTerminal() {}
 
     public static boolean build(Level level, MultiblockControllerMachine controller,
-                                ITieredMultiblockMachine tiered, Map<BlockPos, BlockState> requestedPreferences) {
-        IBlockPattern pattern = TieredMultiblockPatterns.pattern(controller.getDefinition(),
+                                ITieredMultiblockMachine tiered, boolean flipped,
+                                Map<BlockPos, BlockState> requestedPreferences) {
+        StructurePattern pattern = TieredMultiblockPatterns.pattern(controller.getDefinition(),
                 tiered.getStructureTier());
-        AbstractStructureHelper helper;
+        StructureHelper helper;
         if (pattern instanceof BlockPattern blockPattern) {
             Int2IntArrayMap repeats = new Int2IntArrayMap();
             for (int index = 0; index < blockPattern.getSlices().length; index++) {
                 repeats.put(index, blockPattern.getSlices()[index].getMinRepeats());
             }
-            helper = AbstractStructureHelper.blockPattern(repeats);
+            helper = StructureHelper.blockPattern(repeats);
         } else if (pattern instanceof ExpandablePattern expandablePattern) {
             IntArrayList dimensions = new IntArrayList();
             expandablePattern.getBoundsConstraints().apply().stream()
                     .mapToInt(Pair::left)
                     .forEach(dimensions::add);
-            helper = AbstractStructureHelper.expandable(dimensions);
+            helper = StructureHelper.expandable(dimensions);
         } else {
             return false;
         }
 
+        var schema = new MultiblockSchemaInfo(controller.getDefinition());
+        schema.setFlipped(flipped);
+        var orientation = schema.getOrientation();
         Map<BlockPos, BlockInfo> canonicalStructure = new HashMap<>();
         try {
-            helper.populate(canonicalStructure, pattern, new Long2ObjectOpenHashMap<>(), controller.getFrontFacing(),
-                    controller.getUpwardsFacing(), controller.isFlipped());
+            helper.populate(schema, canonicalStructure, pattern, null, orientation);
         } catch (RuntimeException ignored) {
             return false;
         }
@@ -65,11 +70,11 @@ public final class TieredMultiblockTerminal {
         }
 
         Map<BlockPos, BlockInfo> structureBlocks = new HashMap<>();
-        Long2ObjectOpenHashMap<BlockInfo> preferences = new Long2ObjectOpenHashMap<>();
+        Object2ObjectOpenHashMap<BlockPos, BlockInfo> preferences = new Object2ObjectOpenHashMap<>();
         if (pattern instanceof BlockPattern) {
             for (var entry : requestedPreferences.entrySet()) {
-                MultiPredicate predicate = helper.getPredicateFromPos(pattern, entry.getKey(),
-                        controller.getFrontFacing(), controller.getUpwardsFacing(), controller.isFlipped());
+                MultiPredicate predicate = helper.getPredicateFromPos(pattern, entry.getKey(), orientation);
+                if (predicate == null) return false;
                 List<BlockInfo> candidates = predicate.expand().stream()
                         .flatMap(basePredicate -> basePredicate.getCandidates().stream())
                         .distinct()
@@ -86,7 +91,7 @@ public final class TieredMultiblockTerminal {
                     if (sameBlock.size() == 1) canonical = sameBlock.getFirst();
                 }
                 if (canonical == null) return false;
-                preferences.put(entry.getKey().asLong(), canonical);
+                preferences.put(entry.getKey(), canonical);
             }
         }
         if (requestedPreferences.isEmpty()) {
@@ -97,8 +102,7 @@ public final class TieredMultiblockTerminal {
                 return false;
             }
             try {
-                helper.populate(structureBlocks, pattern, preferences, controller.getFrontFacing(),
-                        controller.getUpwardsFacing(), controller.isFlipped());
+                helper.populate(schema, structureBlocks, pattern, preferences, orientation);
             } catch (RuntimeException ignored) {
                 return false;
             }
@@ -111,9 +115,9 @@ public final class TieredMultiblockTerminal {
                 .findFirst()
                 .orElse(null);
         if (patternControllerPos == null) return false;
-        BlockPos controllerOffset = controller.getBlockPos().offset(patternControllerPos.multiply(-1));
-        structureBlocks.forEach((pos, info) -> level.setBlockAndUpdate(
-                pos.offset(controllerOffset), info.getBlockState()));
+        var worldStructure = helper.reorient(structureBlocks, patternControllerPos, orientation,
+                controller.getBlockPos(), PatternOrientation.of(controller, flipped));
+        worldStructure.forEach((pos, info) -> level.setBlockAndUpdate(pos, info.getBlockState()));
         controller.getDefaultPatternState().getCache().clear();
         controller.getDefaultPatternState().setShouldUpdate(true);
         controller.getDefaultPatternState().setState(
@@ -123,7 +127,7 @@ public final class TieredMultiblockTerminal {
     }
 
     private static boolean satisfiesGlobalMinimums(BlockPattern pattern,
-                                                   Long2ObjectOpenHashMap<BlockInfo> preferences) {
+                                                   Object2ObjectOpenHashMap<BlockPos, BlockInfo> preferences) {
         Set<BasePredicate> checked = java.util.Collections.newSetFromMap(new IdentityHashMap<>());
         for (MultiPredicate predicate : pattern.getPredicates().values()) {
             for (BasePredicate basePredicate : predicate.expand()) {

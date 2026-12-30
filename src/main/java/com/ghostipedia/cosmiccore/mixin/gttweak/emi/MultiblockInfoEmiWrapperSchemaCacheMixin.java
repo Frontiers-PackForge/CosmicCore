@@ -2,38 +2,34 @@ package com.ghostipedia.cosmiccore.mixin.gttweak.emi;
 
 import com.ghostipedia.cosmiccore.integration.emi.MultiblockPreviewSchemaCache;
 
-import com.gregtechceu.gtceu.api.machine.MultiblockMachineDefinition;
-import com.gregtechceu.gtceu.api.multiblock.pattern.IBlockPattern;
-import com.gregtechceu.gtceu.api.multiblock.util.AbstractStructureHelper;
+import com.gregtechceu.gtceu.api.multiblock.pattern.StructurePattern;
 import com.gregtechceu.gtceu.api.multiblock.util.BlockInfo;
-import com.gregtechceu.gtceu.integration.recipeviewer.widgets.MultiblockPreviewWidget;
+import com.gregtechceu.gtceu.common.mui.multipreview.MultiblockSchemaInfo;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
 
-import it.unimi.dsi.fastutil.longs.Long2ObjectMap;
+import com.llamalad7.mixinextras.sugar.Local;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Redirect;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import java.util.Map;
 
-@Mixin(value = MultiblockPreviewWidget.class, remap = false)
+@Mixin(value = MultiblockSchemaInfo.class, remap = false)
 public class MultiblockInfoEmiWrapperSchemaCacheMixin {
 
-    @Redirect(method = "initializeContainedBlocks",
-              at = @At(value = "INVOKE",
-                       target = "Lcom/gregtechceu/gtceu/api/multiblock/util/AbstractStructureHelper;populate(Ljava/util/Map;Lcom/gregtechceu/gtceu/api/multiblock/pattern/IBlockPattern;Lit/unimi/dsi/fastutil/longs/Long2ObjectMap;Lnet/minecraft/core/Direction;Lnet/minecraft/core/Direction;Z)V"),
-              remap = false)
-    private static void cosmiccore$capturePreparedSchema(AbstractStructureHelper helper,
-                                                         Map<BlockPos, BlockInfo> resultStructure,
-                                                         IBlockPattern pattern,
-                                                         Long2ObjectMap<BlockInfo> userBlockPreferences,
-                                                         Direction frontFacing,
-                                                         Direction upFacing,
-                                                         boolean isFlipped,
-                                                         MultiblockMachineDefinition definition) {
-        helper.populate(resultStructure, pattern, userBlockPreferences, frontFacing, upFacing, isFlipped);
-        MultiblockPreviewSchemaCache.capture(definition, resultStructure);
+    @Inject(method = "refreshSchema",
+            at = @At(value = "NEW", target = "it/unimi/dsi/fastutil/longs/Long2ReferenceOpenHashMap"),
+            cancellable = true,
+            require = 1)
+    private void cosmiccore$capturePreparedSchema(Runnable onSchemaRefresh, CallbackInfo ci,
+                                                  @Local Map<BlockPos, BlockInfo> resultStructure,
+                                                  @Local StructurePattern pattern) {
+        var info = (MultiblockSchemaInfo) (Object) this;
+        if (MultiblockPreviewSchemaCache.capturePreview(info, pattern, resultStructure)) {
+            if (onSchemaRefresh != null) onSchemaRefresh.run();
+            ci.cancel();
+        }
     }
 }

@@ -26,7 +26,7 @@ import org.jetbrains.annotations.NotNull;
 import java.util.HashMap;
 import java.util.Map;
 
-public record BuildTieredMultiblockPacket(BlockPos machinePos, int tier,
+public record BuildTieredMultiblockPacket(BlockPos machinePos, int tier, boolean flipped,
                                           Map<BlockPos, BlockState> blockPreferences)
         implements CustomPacketPayload {
 
@@ -45,7 +45,7 @@ public record BuildTieredMultiblockPacket(BlockPos machinePos, int tier,
     }
 
     public BuildTieredMultiblockPacket(FriendlyByteBuf buffer) {
-        this(buffer.readBlockPos(), buffer.readVarInt(), decodeBlockPreferences(buffer));
+        this(buffer.readBlockPos(), buffer.readVarInt(), buffer.readBoolean(), decodeBlockPreferences(buffer));
     }
 
     private static Map<BlockPos, BlockState> decodeBlockPreferences(FriendlyByteBuf buffer) {
@@ -67,6 +67,7 @@ public record BuildTieredMultiblockPacket(BlockPos machinePos, int tier,
     public void encode(FriendlyByteBuf buffer) {
         buffer.writeBlockPos(machinePos);
         buffer.writeVarInt(tier);
+        buffer.writeBoolean(flipped);
         buffer.writeVarInt(blockPreferences.size());
         blockPreferences.forEach((pos, state) -> {
             buffer.writeBlockPos(pos);
@@ -91,13 +92,14 @@ public record BuildTieredMultiblockPacket(BlockPos machinePos, int tier,
                     controller instanceof IRecipeLogicMachine recipeMachine &&
                             recipeMachine.getRecipeLogic().isActive() ||
                     !TieredMultiblockPatterns.isTiered(controller.getDefinition()) ||
+                    flipped && !controller.allowFlip() ||
                     tier != TieredMultiblockPatterns.clampTier(controller.getDefinition(), tier) ||
                     !MachineOwner.canOpenOwnerMachine(player, controller)) {
                 return;
             }
             tiered.setStructureTier(tier);
             if (tiered.getStructureTier() != tier) return;
-            TieredMultiblockTerminal.build(player.level(), controller, tiered, blockPreferences);
+            TieredMultiblockTerminal.build(player.level(), controller, tiered, flipped, blockPreferences);
         });
     }
 

@@ -3,10 +3,8 @@ package com.ghostipedia.cosmiccore.mixin.gttweak.emi;
 import com.ghostipedia.cosmiccore.integration.emi.MultiblockPreviewSchemaCache;
 
 import com.gregtechceu.gtceu.api.machine.MultiblockMachineDefinition;
-import com.gregtechceu.gtceu.api.mui.MultiblockSchemaInfo;
-import com.gregtechceu.gtceu.integration.recipeviewer.widgets.MultiblockPreviewWidget;
-
-import net.minecraft.core.Direction;
+import com.gregtechceu.gtceu.common.mui.multipreview.MultiblockPreviewWidget;
+import com.gregtechceu.gtceu.common.mui.multipreview.MultiblockSchemaInfo;
 
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
@@ -23,21 +21,14 @@ public class MultiblockPreviewWidgetSchemaCacheMixin {
     private MultiblockMachineDefinition multiblockDefinition;
 
     @Shadow
+    @Final
     private MultiblockSchemaInfo multiblockSchemaInfo;
-
-    @Shadow
-    private boolean isFlipped;
-
-    @Shadow
-    private Direction frontFacing;
-
-    @Shadow
-    private Direction upFacing;
 
     @Inject(method = "refreshSchema", at = @At("HEAD"), cancellable = true, remap = false)
     private void cosmiccore$reusePreparedSchema(CallbackInfo ci) {
+        var orientation = multiblockSchemaInfo.getOrientation();
         if (MultiblockPreviewSchemaCache.apply(this.multiblockDefinition, this.multiblockSchemaInfo,
-                this.frontFacing, this.upFacing, this.isFlipped)) {
+                orientation.front(), orientation.upwards(), orientation.flipped())) {
             ci.cancel();
         }
     }

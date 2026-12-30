@@ -8,11 +8,11 @@ import com.gregtechceu.gtceu.api.block.MetaMachineBlock;
 import com.gregtechceu.gtceu.api.block.property.GTBlockStateProperties;
 import com.gregtechceu.gtceu.api.data.RotationState;
 import com.gregtechceu.gtceu.api.machine.MultiblockMachineDefinition;
-import com.gregtechceu.gtceu.api.mui.MultiblockSchemaInfo;
 import com.gregtechceu.gtceu.api.multiblock.util.BlockInfo;
 import com.gregtechceu.gtceu.api.registry.GTRegistries;
 import com.gregtechceu.gtceu.common.mui.GTGuiTextures;
-import com.gregtechceu.gtceu.integration.recipeviewer.widgets.MultiblockPreviewWidget;
+import com.gregtechceu.gtceu.common.mui.multipreview.MultiblockPreviewWidget;
+import com.gregtechceu.gtceu.common.mui.multipreview.MultiblockSchemaInfo;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
@@ -64,6 +64,7 @@ public final class LeylineEncoderUI {
         private final DynamicHandler facingControls = new DynamicHandler();
         private MultiblockMachineDefinition definition;
         private MultiblockSchemaInfo schema;
+        private EncoderPreviewWidget activePreview;
         private LeylineEncoderCache.Lease lease;
         private Map<BlockPos, Direction> facingPreferences = Map.of();
         private BlockPos facingTarget;
@@ -321,7 +322,9 @@ public final class LeylineEncoderUI {
         private void cycleFacingTarget(List<BlockPos> targets, int step) {
             int index = targets.indexOf(facingTarget);
             facingTarget = targets.get(Math.floorMod(index + step, targets.size()));
-            LeylineEncoderHighlight.flash(schema.getRenderer(), facingTarget);
+            if (activePreview != null && activePreview.getMultiblockSchemaInfo() == schema) {
+                LeylineEncoderHighlight.flash(activePreview.getSchema().getSchemaRenderer(), facingTarget);
+            }
             facingControls.notifyUpdate();
         }
 
@@ -342,12 +345,16 @@ public final class LeylineEncoderUI {
                     info.getBlockState().is(definition.getBlock()) || !machine.getRotationState().test(direction))
                 return;
             facingPreferences.put(facingTarget, direction);
-            applyFacingPreferences(schema, definition, facingPreferences);
+            if (applyFacingPreferences(schema, definition, facingPreferences) && activePreview != null) {
+                activePreview.getSchema().getSchemaRenderer().notifyRecompile();
+            }
             loaded = null;
             validated = null;
             cached = null;
             lease.changed();
-            LeylineEncoderHighlight.flash(schema.getRenderer(), facingTarget);
+            if (activePreview != null && activePreview.getMultiblockSchemaInfo() == schema) {
+                LeylineEncoderHighlight.flash(activePreview.getSchema().getSchemaRenderer(), facingTarget);
+            }
             facingControls.notifyUpdate();
             saveDraft();
         }
@@ -383,15 +390,19 @@ public final class LeylineEncoderUI {
             }
         }
 
+        private BlockPos controllerOrigin() {
+            return schema.getStructureBlocks().entrySet().stream()
+                    .filter(e -> e.getValue().getBlockState().is(definition.getBlock()))
+                    .map(Map.Entry::getKey).findFirst().orElseThrow();
+        }
+
         private LeylinePrefab current() {
             if (schema == null) throw new IllegalStateException();
             var selectedIcon = BuiltInRegistries.ITEM.getKey(icon.isEmpty() ? definition.asItem() : icon.getItem());
             if (cached != null && cached.name().equals(name.getStringValue().strip()) &&
                     cached.icon().equals(selectedIcon))
                 return cached;
-            var origin = schema.getStructureBlocks().entrySet().stream()
-                    .filter(e -> e.getValue().getBlockState().is(definition.getBlock())).findFirst().orElseThrow()
-                    .getKey();
+            var origin = controllerOrigin();
             cached = new LeylinePrefab(definition.getId(), name.getStringValue(), selectedIcon,
                     schema.getStructureBlocks().entrySet().stream().filter(e -> e.getValue().nonAir())
                             .map(e -> new LeylineBlockPlacement(e.getKey().subtract(origin),
@@ -421,6 +432,7 @@ public final class LeylineEncoderUI {
 
         private void selectSupported(MultiblockMachineDefinition definition, LeylinePrefab saved) {
             if (this.definition == definition && schema != null && saved == null) return;
+            activePreview = null;
             this.definition = definition;
             lease = LeylineEncoderCache.acquire(definition, saved == null ? null : saved.id());
             schema = lease.schema();
@@ -435,20 +447,20 @@ public final class LeylineEncoderUI {
                     saved.dimensions().forEach(value -> schema.getUserDimensions().add(value.intValue()));
                 }
                 if (!MultiblockPreviewSchemaCache.apply(definition, schema, Direction.NORTH, Direction.UP, false)) {
-                    schema.refreshSchema(definition, Direction.NORTH, Direction.UP, false, null);
+                    schema.refreshSchema(null);
                     if (saved == null && definition.getRotationState().defaultDirection == Direction.NORTH) {
                         MultiblockPreviewSchemaCache.capture(definition, schema.getStructureBlocks());
                     }
                 }
                 if (saved != null) {
-                    var origin = schema.getMapSchema().getControllerPos();
+                    var origin = controllerOrigin();
                     saved.blocks().forEach(p -> {
                         BlockPos pos = p.relativeOffset().offset(origin);
                         rememberFacing(facingPreferences, definition, pos, p.state());
-                        schema.getUserGlobalBlockPreferences().put(pos.asLong(),
+                        schema.getUserGlobalBlockPreferences().put(pos,
                                 new BlockInfo(normalizeFacing(p.state())));
                     });
-                    schema.refreshSchema(definition, Direction.NORTH, Direction.UP, false, null);
+                    schema.refreshSchema(null);
                     applyFacingPreferences(schema, definition, facingPreferences);
                 }
             }
@@ -463,18 +475,18 @@ public final class LeylineEncoderUI {
             preview.widgetProvider(() -> {
                 var widget = new EncoderPreviewWidget(definition, selectedLease, facingPreferences,
                         this::selectFacingTarget);
-                widget.setFrontFacing(Direction.NORTH).setUpFacing(Direction.UP)
-                        .setOnSchemaRefresh(() -> {
-                            selectedLease.changed();
-                            if (schema != selectedSchema) return;
-                            loaded = null;
-                            validated = null;
-                            cached = null;
-                            blockCount = schema.getStructureBlocks().values().stream().filter(BlockInfo::nonAir)
-                                    .count();
-                            facingControls.notifyUpdate();
-                            saveDraft();
-                        });
+                activePreview = widget;
+                widget.onSchemaRefresh = () -> {
+                    selectedLease.changed();
+                    if (schema != selectedSchema) return;
+                    loaded = null;
+                    validated = null;
+                    cached = null;
+                    blockCount = schema.getStructureBlocks().values().stream().filter(BlockInfo::nonAir)
+                            .count();
+                    facingControls.notifyUpdate();
+                    saveDraft();
+                };
                 return widget;
             });
             preview.notifyUpdate();
@@ -485,7 +497,9 @@ public final class LeylineEncoderUI {
         private void selectFacingTarget(BlockPos pos) {
             if (!facingTargets().contains(pos)) return;
             facingTarget = pos.immutable();
-            LeylineEncoderHighlight.flash(schema.getRenderer(), facingTarget);
+            if (activePreview != null && activePreview.getMultiblockSchemaInfo() == schema) {
+                LeylineEncoderHighlight.flash(activePreview.getSchema().getSchemaRenderer(), facingTarget);
+            }
             facingControls.notifyUpdate();
         }
 
@@ -559,10 +573,10 @@ public final class LeylineEncoderUI {
         }
     }
 
-    private static void applyFacingPreferences(MultiblockSchemaInfo schema,
-                                               MultiblockMachineDefinition definition,
-                                               Map<BlockPos, Direction> preferences) {
-        if (schema == null || schema.getMapSchema() == null) return;
+    private static boolean applyFacingPreferences(MultiblockSchemaInfo schema,
+                                                  MultiblockMachineDefinition definition,
+                                                  Map<BlockPos, Direction> preferences) {
+        if (schema == null || schema.getMapSchema() == null) return false;
         boolean changed = false;
         var iterator = preferences.entrySet().iterator();
         while (iterator.hasNext()) {
@@ -582,10 +596,12 @@ public final class LeylineEncoderUI {
             BlockState state = info.getBlockState().setValue(rotation.property, entry.getValue());
             if (state.equals(info.getBlockState())) continue;
             schema.getStructureBlocks().put(entry.getKey(), BlockInfo.fromBlockState(state));
-            schema.getMapSchema().updateBlockState(entry.getKey(), state);
+            if (!schema.getMapSchema().getBlocks().isEmpty()) {
+                schema.getMapSchema().updateBlockState(entry.getKey(), state);
+            }
             changed = true;
         }
-        if (changed && schema.getRenderer() != null) schema.getRenderer().notifyRecompile();
+        return changed;
     }
 
     private static final class EncoderListScrollData extends VerticalScrollData {
@@ -608,6 +624,7 @@ public final class LeylineEncoderUI {
     private static final class EncoderPreviewWidget extends MultiblockPreviewWidget
                                                     implements LeylineEncoderPreviewAccess {
 
+        private Runnable onSchemaRefresh;
         private boolean initialized;
         private boolean acceptButtons;
         private final LeylineEncoderCache.Lease lease;
@@ -618,13 +635,15 @@ public final class LeylineEncoderUI {
         private EncoderPreviewWidget(MultiblockMachineDefinition definition, LeylineEncoderCache.Lease lease,
                                      Map<BlockPos, Direction> facingPreferences,
                                      java.util.function.Consumer<BlockPos> selection) {
-            super(definition, lease.schema(), 176, previewHeight(definition));
+            super(definition, lease.schema());
+            height(previewHeight(definition));
+            getSchema().width(176);
             this.lease = lease;
             this.definition = definition;
             this.facingPreferences = facingPreferences;
             this.selection = selection;
             this.acceptButtons = true;
-            getMultiblockSchemaInfo().getRenderer().highlightRenderer(
+            getSchema().getSchemaRenderer().highlightRenderer(
                     new BlockHighlight(Color.withAlpha(Color.RED.brighter(1), 0.95F), 1 / 24.0F));
             IWidget parts = WidgetTree.findFirstWithNameNullable(this, "parts_view");
             if (parts != null && parts.hasParent() && parts.getParent() instanceof ParentWidget<?> parent) {
@@ -642,7 +661,7 @@ public final class LeylineEncoderUI {
 
         @Override
         public void dispose() {
-            LeylineEncoderHighlight.clear(getMultiblockSchemaInfo().getRenderer());
+            LeylineEncoderHighlight.clear(getSchema().getSchemaRenderer());
             super.dispose();
             lease.release();
         }
@@ -661,6 +680,7 @@ public final class LeylineEncoderUI {
             initialized = true;
             if (facingPreferences != null) {
                 applyFacingPreferences(getMultiblockSchemaInfo(), definition, facingPreferences);
+                if (onSchemaRefresh != null) onSchemaRefresh.run();
             }
         }
 

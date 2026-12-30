@@ -11,6 +11,7 @@ import com.gregtechceu.gtceu.api.machine.mui.MachineUIPanel;
 import com.gregtechceu.gtceu.api.machine.mui.MachineUIPanelBuilder;
 import com.gregtechceu.gtceu.api.recipe.GTRecipeType;
 
+import brachy.modularui.factory.PosGuiData;
 import brachy.modularui.screen.UISettings;
 import brachy.modularui.value.sync.IntSyncValue;
 import brachy.modularui.value.sync.PanelSyncManager;
@@ -43,7 +44,7 @@ public class TieredMachinePanelMixin {
     }
 
     @Inject(method = "build", at = @At("RETURN"))
-    private void cosmiccore$addStructureTierButton(PanelSyncManager syncManager, UISettings settings,
+    private void cosmiccore$addStructureTierButton(PosGuiData data, PanelSyncManager syncManager, UISettings settings,
                                                    CallbackInfoReturnable<MachineUIPanel> cir) {
         if (!(machine instanceof ITieredMultiblockMachine tiered) ||
                 !(machine.getDefinition() instanceof MultiblockMachineDefinition definition) ||

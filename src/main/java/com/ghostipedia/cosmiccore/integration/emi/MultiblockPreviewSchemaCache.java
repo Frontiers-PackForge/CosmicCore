@@ -6,13 +6,12 @@ import com.ghostipedia.cosmiccore.mixin.CosmicCoreMixinPlugin;
 import com.ghostipedia.cosmiccore.mixin.gttweak.emi.MultiblockSchemaInfoAccessor;
 
 import com.gregtechceu.gtceu.api.machine.MultiblockMachineDefinition;
-import com.gregtechceu.gtceu.api.mui.MultiblockSchemaInfo;
-import com.gregtechceu.gtceu.api.multiblock.pattern.BlockPattern;
-import com.gregtechceu.gtceu.api.multiblock.pattern.ExpandablePattern;
-import com.gregtechceu.gtceu.api.multiblock.pattern.IBlockPattern;
-import com.gregtechceu.gtceu.api.multiblock.util.AbstractStructureHelper;
+import com.gregtechceu.gtceu.api.multiblock.pattern.StructurePattern;
 import com.gregtechceu.gtceu.api.multiblock.util.BlockInfo;
+import com.gregtechceu.gtceu.api.multiblock.util.PatternOrientation;
+import com.gregtechceu.gtceu.api.multiblock.util.StructureHelper;
 import com.gregtechceu.gtceu.client.mui.schema.MutableSchema;
+import com.gregtechceu.gtceu.common.mui.multipreview.MultiblockSchemaInfo;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -50,10 +49,51 @@ public final class MultiblockPreviewSchemaCache {
         LeylineEncoderCache.clear();
     }
 
+    public static boolean capturePreview(MultiblockSchemaInfo info, StructurePattern pattern,
+                                         Map<BlockPos, BlockInfo> blocks) {
+        var definition = info.getDefinition();
+        boolean standard = info.getMapSchema() == null && info.getUserGlobalBlockPreferences().isEmpty() &&
+                info.getBlockPreferences().isEmpty() && !info.isIgnorePreviewCount() &&
+                info.getOrientation().equals(PatternOrientation.of(definition, false)) &&
+                (!(info instanceof ITieredMultiblockPreview preview) || preview.cosmiccore$getPreviewTier() == 0);
+        if (standard) {
+            var defaults = new MultiblockSchemaInfo(definition);
+            pattern.createStructureHelperFromSchemaInfo(defaults);
+            if (info.getUserSliceRepeats().equals(defaults.getUserSliceRepeats()) &&
+                    info.getUserDimensions().equals(defaults.getUserDimensions())) {
+                capture(definition, blocks);
+            }
+        }
+        if (!shouldGuard(blocks.size())) return false;
+        info.getBlockCounts().clear();
+        blocks.values().stream().filter(BlockInfo::nonAir)
+                .forEach(block -> info.getBlockCounts().mergeInt(block.getBlockState().getBlock(), 1, Integer::sum));
+        info.getStructureBlocks().clear();
+        if (info instanceof LeylineEncoderCache.EncoderSchema) info.getStructureBlocks().putAll(blocks);
+        if (info.getMapSchema() == null) {
+            info.setMapSchema(emptyPreview());
+        } else {
+            info.getMapSchema().setBlocks(Long2ReferenceMaps.emptyMap());
+        }
+        return true;
+    }
+
+    private static MutableSchema emptyPreview() {
+        return new MutableSchema() {
+
+            @Override
+            public com.mojang.datafixers.util.Pair<BlockPos, BlockPos> getBounds() {
+                return getBlocks().isEmpty() ? com.mojang.datafixers.util.Pair.of(BlockPos.ZERO, BlockPos.ZERO) :
+                        super.getBounds();
+            }
+        };
+    }
+
     public static void capture(MultiblockMachineDefinition definition, Map<BlockPos, BlockInfo> blocks) {
         if (shouldGuard(blocks.size())) {
             Reference2IntMap<Block> blockCounts = new Reference2IntOpenHashMap<>();
-            blocks.forEach((pos, info) -> blockCounts.mergeInt(info.getBlockState().getBlock(), 1, Integer::sum));
+            blocks.values().stream().filter(BlockInfo::nonAir)
+                    .forEach(info -> blockCounts.mergeInt(info.getBlockState().getBlock(), 1, Integer::sum));
             GUARDED_CACHE.put(definition, new GuardedSchema(Reference2IntMaps.unmodifiable(blockCounts)));
             CACHE.remove(definition);
             return;
@@ -67,30 +107,30 @@ public final class MultiblockPreviewSchemaCache {
 
     public static boolean apply(MultiblockMachineDefinition definition, MultiblockSchemaInfo schemaInfo,
                                 Direction frontFacing, Direction upFacing, boolean isFlipped) {
+        if (schemaInfo.getMapSchema() != null || !schemaInfo.getBlockPreferences().isEmpty() ||
+                schemaInfo.isIgnorePreviewCount() || !schemaInfo.getUserGlobalBlockPreferences().isEmpty() ||
+                !schemaInfo.getUserSliceRepeats().isEmpty() || !schemaInfo.getUserDimensions().isEmpty() ||
+                isFlipped || frontFacing != definition.getRotationState().defaultDirection ||
+                upFacing != getDefaultUpFacing(definition) ||
+                schemaInfo instanceof ITieredMultiblockPreview preview && preview.cosmiccore$getPreviewTier() != 0)
+            return false;
         GuardedSchema guardedSchema = GUARDED_CACHE.get(definition);
         if (guardedSchema != null) {
+            if (schemaInfo instanceof LeylineEncoderCache.EncoderSchema) return false;
             schemaInfo.getBlockCounts().clear();
             schemaInfo.getBlockCounts().putAll(guardedSchema.blockCounts());
             schemaInfo.getStructureBlocks().clear();
-            schemaInfo.setMapSchema(new MutableSchema());
-            AbstractStructureHelper structureHelper = createStructureHelper(definition, schemaInfo);
+            schemaInfo.setMapSchema(emptyPreview());
+            StructureHelper structureHelper = createStructureHelper(definition, schemaInfo);
             if (structureHelper != null) {
                 ((MultiblockSchemaInfoAccessor) schemaInfo).cosmiccore$setStructureHelper(structureHelper);
             }
             return true;
         }
 
-        if (schemaInfo instanceof ITieredMultiblockPreview preview && preview.cosmiccore$getPreviewTier() != 0) {
+        if (schemaInfo.getStructureHelper() != null || !schemaInfo.getBlockCounts().isEmpty() ||
+                !schemaInfo.getStructureBlocks().isEmpty())
             return false;
-        }
-        if (schemaInfo.getMapSchema() != null || schemaInfo.getStructureHelper() != null ||
-                !schemaInfo.getBlockCounts().isEmpty() || !schemaInfo.getStructureBlocks().isEmpty() ||
-                !schemaInfo.getUserGlobalBlockPreferences().isEmpty() ||
-                !schemaInfo.getUserSliceRepeats().isEmpty() || !schemaInfo.getUserDimensions().isEmpty() ||
-                isFlipped || frontFacing != definition.getRotationState().defaultDirection ||
-                upFacing != getDefaultUpFacing(definition)) {
-            return false;
-        }
 
         SoftReference<PreparedSchema> reference = CACHE.get(definition);
         PreparedSchema preparedSchema = reference == null ? null : reference.get();
@@ -101,7 +141,7 @@ public final class MultiblockPreviewSchemaCache {
             return false;
         }
 
-        AbstractStructureHelper structureHelper = createStructureHelper(definition, schemaInfo);
+        StructureHelper structureHelper = createStructureHelper(definition, schemaInfo);
         if (structureHelper == null) {
             return false;
         }
@@ -110,7 +150,7 @@ public final class MultiblockPreviewSchemaCache {
         preparedSchema.states().long2ReferenceEntrySet().forEach(entry -> {
             BlockState state = entry.getValue();
             structureBlocks.put(BlockPos.of(entry.getLongKey()), BlockInfo.fromBlockState(state));
-            schemaInfo.getBlockCounts().mergeInt(state.getBlock(), 1, Integer::sum);
+            if (!state.isAir()) schemaInfo.getBlockCounts().mergeInt(state.getBlock(), 1, Integer::sum);
         });
 
         schemaInfo.setMapSchema(new MutableSchema(preparedSchema.states()));
@@ -125,33 +165,14 @@ public final class MultiblockPreviewSchemaCache {
                         !CosmicCoreMixinPlugin.isAeronauticsSchemaBypassAvailable();
     }
 
-    private static AbstractStructureHelper createStructureHelper(MultiblockMachineDefinition definition,
-                                                                 MultiblockSchemaInfo schemaInfo) {
-        IBlockPattern pattern = definition.getStructurePatterns().get(DEFAULT_STRUCTURE).get();
-        if (pattern instanceof BlockPattern blockPattern) {
-            for (int i = 0; i < blockPattern.getSlices().length; i++) {
-                if (!schemaInfo.getUserSliceRepeats().containsKey(i)) {
-                    schemaInfo.getUserSliceRepeats().put(i, blockPattern.getSlices()[i].getMinRepeats());
-                }
-            }
-            return AbstractStructureHelper.blockPattern(schemaInfo.getUserSliceRepeats());
-        }
-        if (pattern instanceof ExpandablePattern expandablePattern) {
-            if (schemaInfo.getUserDimensions().isEmpty()) {
-                expandablePattern.getBoundsConstraints().apply().stream()
-                        .mapToInt(Pair::left)
-                        .forEach(schemaInfo.getUserDimensions()::add);
-            }
-            return AbstractStructureHelper.expandable(schemaInfo.getUserDimensions());
-        }
-        return null;
+    private static StructureHelper createStructureHelper(MultiblockMachineDefinition definition,
+                                                         MultiblockSchemaInfo schemaInfo) {
+        StructurePattern pattern = definition.getStructurePatterns().get(DEFAULT_STRUCTURE).get();
+        return pattern.createStructureHelperFromSchemaInfo(schemaInfo);
     }
 
     private static Direction getDefaultUpFacing(MultiblockMachineDefinition definition) {
-        return switch (definition.getRotationState()) {
-            case Y_AXIS -> Direction.NORTH;
-            case ALL, NON_Y_AXIS, NONE -> Direction.UP;
-        };
+        return PatternOrientation.of(definition, false).upwards();
     }
 
     private record PreparedSchema(Long2ReferenceMap<BlockState> states) {}

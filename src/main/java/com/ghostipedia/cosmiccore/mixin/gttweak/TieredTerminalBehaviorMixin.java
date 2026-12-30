@@ -8,12 +8,11 @@ import com.ghostipedia.cosmiccore.common.network.CCoreNetwork;
 import com.ghostipedia.cosmiccore.common.network.packet.BuildTieredMultiblockPacket;
 
 import com.gregtechceu.gtceu.api.machine.MetaMachine;
-import com.gregtechceu.gtceu.api.machine.MultiblockMachineDefinition;
 import com.gregtechceu.gtceu.api.machine.multiblock.MultiblockControllerMachine;
-import com.gregtechceu.gtceu.api.mui.MultiblockSchemaInfo;
+import com.gregtechceu.gtceu.common.data.item.GTDataComponents;
 import com.gregtechceu.gtceu.common.item.behavior.TerminalBehavior;
 import com.gregtechceu.gtceu.common.machine.owner.MachineOwner;
-import com.gregtechceu.gtceu.integration.recipeviewer.widgets.MultiblockPreviewWidget;
+import com.gregtechceu.gtceu.common.mui.multipreview.MultiblockSchemaInfo;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.InteractionResult;
@@ -21,12 +20,11 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.block.state.BlockState;
 
-import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
+import com.llamalad7.mixinextras.sugar.Local;
 import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.Shadow;
-import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.ModifyVariable;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import java.util.HashMap;
@@ -35,42 +33,18 @@ import java.util.Map;
 @Mixin(value = TerminalBehavior.class, remap = false)
 public class TieredTerminalBehaviorMixin {
 
-    @Shadow
-    private MultiblockMachineDefinition multiblockDefinition;
-    @Shadow
-    private MultiblockSchemaInfo multiblockSchemaInfo;
-
-    @Unique
-    private int cosmiccore$capturedStructureTier;
-    @Unique
-    private boolean cosmiccore$capturedTierPending;
-
-    @Inject(method = "onItemUseFirst", at = @At("RETURN"))
-    private void cosmiccore$captureStructureTier(net.minecraft.world.item.ItemStack itemStack,
-                                                 UseOnContext context,
-                                                 CallbackInfoReturnable<InteractionResult> cir) {
-        if (MetaMachine.getMachine(context.getLevel(),
-                context.getClickedPos()) instanceof ITieredMultiblockMachine tiered) {
-            cosmiccore$capturedStructureTier = tiered.getStructureTier();
-            cosmiccore$capturedTierPending = true;
-        } else {
-            cosmiccore$capturedStructureTier = 0;
-            cosmiccore$capturedTierPending = false;
+    @ModifyVariable(method = "buildUI", at = @At("STORE"), ordinal = 0, require = 1)
+    private MultiblockSchemaInfo cosmiccore$initializeTerminalPreviewTier(MultiblockSchemaInfo info,
+                                                                          @Local TerminalBehavior.ControllerInfo controller,
+                                                                          @Local(argsOnly = true) brachy.modularui.factory.PlayerInventoryGuiData<?> data) {
+        if (data.getLevel().isClientSide() && TieredMultiblockPatterns.isTiered(controller.definition()) &&
+                data.getLevel().dimension().equals(controller.pos().dimension()) &&
+                MetaMachine.getMachine(data.getLevel(),
+                        controller.pos().pos()) instanceof ITieredMultiblockMachine tiered) {
+            ((ITieredMultiblockPreview) info).cosmiccore$bindPreviewController(controller.pos().pos(),
+                    tiered.getStructureTier());
         }
-    }
-
-    @ModifyExpressionValue(
-                           method = "clientPanel",
-                           at = @At(value = "INVOKE",
-                                    target = "Lcom/gregtechceu/gtceu/integration/recipeviewer/widgets/MultiblockPreviewWidget;setFlipped(Z)Lcom/gregtechceu/gtceu/integration/recipeviewer/widgets/MultiblockPreviewWidget;"),
-                           require = 1)
-    private MultiblockPreviewWidget cosmiccore$initializeTerminalPreviewTier(MultiblockPreviewWidget widget) {
-        if (TieredMultiblockPatterns.isTiered(multiblockDefinition) && cosmiccore$capturedTierPending) {
-            ((ITieredMultiblockPreview) widget.getMultiblockSchemaInfo())
-                    .cosmiccore$setPreviewTier(cosmiccore$capturedStructureTier);
-            cosmiccore$capturedTierPending = false;
-        }
-        return widget;
+        return info;
     }
 
     @Inject(method = "useOn", at = @At("HEAD"), cancellable = true)
@@ -93,16 +67,19 @@ public class TieredTerminalBehaviorMixin {
         if (context.getLevel().isClientSide()) {
             int selectedTier = tiered.getStructureTier();
             Map<BlockPos, BlockState> preferences = Map.of();
-            if (multiblockSchemaInfo != null && multiblockDefinition == controller.getDefinition()) {
-                multiblockSchemaInfo.refreshSchema(multiblockDefinition, controller.getFrontFacing(),
-                        controller.getUpwardsFacing(), controller.isFlipped(), null);
-                selectedTier = ((ITieredMultiblockPreview) multiblockSchemaInfo).cosmiccore$getPreviewTier();
+            boolean flipped = controller.isFlipped();
+            var info = context.getItemInHand().get(GTDataComponents.MULTI_SCHEMA_INFO);
+            if (info != null && info.getDefinition() == controller.getDefinition()) {
+                ((ITieredMultiblockPreview) info).cosmiccore$bindPreviewController(controller.getBlockPos(),
+                        selectedTier);
+                info.refreshSchema(null);
+                flipped = info.isFlipped();
                 preferences = new HashMap<>();
-                for (var entry : multiblockSchemaInfo.getStructureBlocks().entrySet()) {
+                for (var entry : info.getStructureBlocks().entrySet()) {
                     preferences.put(entry.getKey(), entry.getValue().getBlockState());
                 }
             }
-            CCoreNetwork.sendToServer(new BuildTieredMultiblockPacket(controller.getBlockPos(), selectedTier,
+            CCoreNetwork.sendToServer(new BuildTieredMultiblockPacket(controller.getBlockPos(), selectedTier, flipped,
                     preferences));
         }
         cir.setReturnValue(InteractionResult.sidedSuccess(context.getLevel().isClientSide()));

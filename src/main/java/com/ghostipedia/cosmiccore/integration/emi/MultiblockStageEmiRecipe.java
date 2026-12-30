@@ -3,17 +3,16 @@ package com.ghostipedia.cosmiccore.integration.emi;
 import com.ghostipedia.cosmiccore.api.machine.multiblock.GroupedSlicePreviewSupport;
 
 import com.gregtechceu.gtceu.api.machine.MultiblockMachineDefinition;
-import com.gregtechceu.gtceu.api.mui.MultiblockSchemaInfo;
 import com.gregtechceu.gtceu.api.multiblock.pattern.BlockPattern;
 import com.gregtechceu.gtceu.api.multiblock.pattern.PatternSlice;
-import com.gregtechceu.gtceu.api.multiblock.util.AbstractStructureHelper;
 import com.gregtechceu.gtceu.api.multiblock.util.BlockInfo;
+import com.gregtechceu.gtceu.api.multiblock.util.StructureHelper;
 import com.gregtechceu.gtceu.api.registry.GTRegistries;
+import com.gregtechceu.gtceu.common.mui.multipreview.MultiblockPreviewWidget;
+import com.gregtechceu.gtceu.common.mui.multipreview.MultiblockSchemaInfo;
 import com.gregtechceu.gtceu.integration.recipeviewer.emi.MultiblockInfoEmiCategory;
-import com.gregtechceu.gtceu.integration.recipeviewer.widgets.MultiblockPreviewWidget;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
@@ -70,9 +69,9 @@ public final class MultiblockStageEmiRecipe extends ModularUIEmiRecipe {
 
     private static MultiblockPreviewWidget createWidget(MultiblockMachineDefinition definition, BlockPattern pattern,
                                                         GroupedSlicePreviewSupport.Group group, int stage) {
-        MultiblockSchemaInfo schemaInfo = new MultiblockSchemaInfo();
+        MultiblockSchemaInfo schemaInfo = new MultiblockSchemaInfo(definition);
         schemaInfo.getUserSliceRepeats().putAll(createRepeats(pattern, group, stage));
-        return new MultiblockPreviewWidget(definition, schemaInfo, 200, 180);
+        return new MultiblockPreviewWidget(definition, schemaInfo);
     }
 
     private static List<EmiIngredient> createInputs(MultiblockMachineDefinition definition, BlockPattern pattern,
@@ -80,19 +79,13 @@ public final class MultiblockStageEmiRecipe extends ModularUIEmiRecipe {
         Int2IntMap repeats = createRepeats(pattern, group, stage);
 
         Map<BlockPos, BlockInfo> structure = new HashMap<>();
-        AbstractStructureHelper.blockPattern(repeats).populate(
-                structure,
-                pattern,
-                null,
-                definition.getRotationState().defaultDirection,
-                switch (definition.getRotationState()) {
-                    case Y_AXIS -> Direction.NORTH;
-                    case ALL, NON_Y_AXIS, NONE -> Direction.UP;
-                },
-                false);
+        var schema = new MultiblockSchemaInfo(definition);
+        schema.getUserSliceRepeats().putAll(repeats);
+        StructureHelper.blockPattern(repeats).populate(schema, structure, pattern, null, schema.getOrientation());
 
         Object2IntMap<Block> counts = new Object2IntOpenHashMap<>();
-        structure.values().forEach(info -> counts.mergeInt(info.getBlockState().getBlock(), 1, Integer::sum));
+        structure.values().stream().filter(BlockInfo::nonAir)
+                .forEach(info -> counts.mergeInt(info.getBlockState().getBlock(), 1, Integer::sum));
         List<EmiIngredient> inputs = new ArrayList<>(counts.size());
         counts.forEach((block, count) -> inputs.add(EmiStack.of(new ItemStack(block.asItem(), count))));
         return List.copyOf(inputs);
