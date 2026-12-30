@@ -7,6 +7,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.tags.FluidTags;
 import net.minecraft.world.level.Level;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -42,6 +43,10 @@ public final class AbyssMachineRestrictions {
 
     public static boolean inAbyss(Level level, BlockPos pos) {
         return level != null && MurkbloomServerLogic.inHollow(level, pos.getY());
+    }
+
+    public static boolean isAbyssWater(Level level, BlockPos pos) {
+        return inAbyss(level, pos) && level.getFluidState(pos).is(FluidTags.WATER);
     }
 
     @SubscribeEvent

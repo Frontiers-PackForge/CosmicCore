@@ -17,6 +17,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.vehicle.AbstractMinecart;
 import net.minecraft.world.entity.vehicle.Boat;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -57,21 +58,25 @@ public final class HollowAnticheese {
     public static final double NOISE_HOOKSHOT = 22;
     public static final int HOOK_GRACE_TICKS = 100;
 
-    private static final Map<UUID, Long> HOOK_GRACE = new HashMap<>();
+    private static final Map<UUID, Long> BOOST_GRACE = new HashMap<>();
     private static final Map<UUID, Boolean> HOOK_LIVE = new HashMap<>();
 
     @SubscribeEvent
     public static void onTeleport(EntityTeleportEvent event) {
         Entity entity = event.getEntity();
-        if (entity.level().isClientSide) return;
+        if (blocksTeleport(entity, entity.level(), event.getTargetY())) event.setCanceled(true);
+    }
+
+    public static boolean blocksTeleport(Entity entity, Level destination, double targetY) {
+        if (entity.level().isClientSide) return false;
         boolean fromHollow = MurkbloomServerLogic.inHollow(entity.level(), entity.getY());
-        boolean toHollow = MurkbloomServerLogic.inHollow(entity.level(), event.getTargetY());
-        if (!fromHollow && !toHollow) return;
-        if (entity instanceof Player player && (player.isCreative() || player.isSpectator())) return;
-        event.setCanceled(true);
+        boolean toHollow = MurkbloomServerLogic.inHollow(destination, targetY);
+        if (!fromHollow && !toHollow) return false;
+        if (entity instanceof Player player && (player.isCreative() || player.isSpectator())) return false;
         if (entity instanceof ServerPlayer player) {
             player.displayClientMessage(Component.translatable("cosmiccore.abyss.no_teleport"), true);
         }
+        return true;
     }
 
     @SubscribeEvent
@@ -99,13 +104,13 @@ public final class HollowAnticheese {
 
         boolean hookLive = HookedCompat.hookActive(player);
         if (hookLive && !HOOK_LIVE.getOrDefault(player.getUUID(), false)) {
-            grantHookGrace(player);
+            recordBoost(player);
         }
         HOOK_LIVE.put(player.getUUID(), hookLive);
 
-        if (player.getDeltaMovement().lengthSqr() > SPEED_KILL_SQ && !hookGraceActive(player)) {
+        if (player.getDeltaMovement().lengthSqr() > SPEED_KILL_SQ && !boostGraceActive(player)) {
             if (hookLive) {
-                grantHookGrace(player);
+                recordBoost(player);
             } else {
                 player.hurt(CosmicDamageTypes.source(player.level(), CosmicDamageTypes.TOO_LOUD), Float.MAX_VALUE);
             }
@@ -116,24 +121,30 @@ public final class HollowAnticheese {
         }
     }
 
-    private static boolean hookGraceActive(ServerPlayer player) {
-        Long until = HOOK_GRACE.get(player.getUUID());
+    private static boolean boostGraceActive(ServerPlayer player) {
+        Long until = BOOST_GRACE.get(player.getUUID());
         if (until == null) return false;
         if (player.level().getGameTime() > until) {
-            HOOK_GRACE.remove(player.getUUID());
+            BOOST_GRACE.remove(player.getUUID());
             return false;
         }
         return true;
     }
 
-    private static void grantHookGrace(ServerPlayer player) {
-        HOOK_GRACE.put(player.getUUID(), player.level().getGameTime() + HOOK_GRACE_TICKS);
+    public static void onAirSigilBoost(ServerPlayer player) {
+        if (player.isCreative() || player.isSpectator() || !MurkbloomServerLogic.inHollow(player)) return;
+        recordBoost(player);
+        player.displayClientMessage(Component.translatable("cosmiccore.abyss.air_sigil"), true);
+    }
+
+    private static void recordBoost(ServerPlayer player) {
+        BOOST_GRACE.put(player.getUUID(), player.level().getGameTime() + HOOK_GRACE_TICKS);
         MurkbloomServerLogic.impulse(player, NOISE_HOOKSHOT, false, MurkbloomServerLogic.KIND_HIT);
     }
 
     @SubscribeEvent
     public static void onLogout(PlayerEvent.PlayerLoggedOutEvent event) {
-        HOOK_GRACE.remove(event.getEntity().getUUID());
+        BOOST_GRACE.remove(event.getEntity().getUUID());
         HOOK_LIVE.remove(event.getEntity().getUUID());
     }
 

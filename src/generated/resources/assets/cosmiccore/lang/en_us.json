@@ -294,6 +294,7 @@
     "cosmic.multiblock.parallel.exact": "Performing %d Recipes in Parallel",
     "cosmic.multiblock.parallel_fixed_64": "Max Parallel: %d",
     "cosmic.multiblock.parallel_fixed_64.exact": "Performing %d Recipes in Parallel",
+    "cosmiccore.abyss.air_sigil": "Your body trembles as you use this.",
     "cosmiccore.abyss.crush_ascend": "CRUSH DEPTH! ASCEND IMMEDIATELY!",
     "cosmiccore.abyss.descent": "As you descend, the water becomes darker and more violent",
     "cosmiccore.abyss.machine_forbidden": "This machine cannot operate in the deep",

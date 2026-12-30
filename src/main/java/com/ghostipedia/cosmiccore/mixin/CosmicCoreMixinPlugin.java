@@ -68,6 +68,7 @@ public class CosmicCoreMixinPlugin implements IMixinConfigPlugin {
                 Map.entry(".architectury.", "dev/architectury/impl/NetworkAggregator.class"),
                 Map.entry(".aero.", AERONAUTICS_MARKER),
                 Map.entry(".malum.", "com/sammy/malum/client/renderer/renderpass/ParallelWorldRenderer.class"),
+                Map.entry(".neovitae.", "com/breakinblocks/neovitae/util/helper/BlockProtectionHelper.class"),
                 Map.entry(".iris.", "net/irisshaders/iris/api/v0/IrisApi.class"),
                 Map.entry(".immediatelyfast.",
                         "net/raphimc/immediatelyfast/feature/batching/HudBatchingBufferSource.class"),

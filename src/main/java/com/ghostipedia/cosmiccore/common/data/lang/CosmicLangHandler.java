@@ -2527,6 +2527,7 @@ public class CosmicLangHandler {
         provider.add("cosmiccore.abyss.no_teleport", "The deep does not permit passage");
         provider.add("cosmiccore.abyss.no_mount", "Nothing will carry you down here");
         provider.add("cosmiccore.abyss.machine_forbidden", "This machine cannot operate in the deep");
+        provider.add("cosmiccore.abyss.air_sigil", "Your body trembles as you use this.");
         provider.add("cosmiccore.abyss.descent", "As you descend, the water becomes darker and more violent");
         provider.add("cosmiccore.abyss.swarm_title", "The Murkbloom Swarms");
         provider.add("cosmiccore.abyss.swarm_subtitle", "Stop disturbing the water and hide!");
