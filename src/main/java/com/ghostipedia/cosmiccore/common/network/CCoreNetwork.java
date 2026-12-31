@@ -40,6 +40,7 @@ import com.ghostipedia.cosmiccore.common.network.packet.SyncOxygenBarPacket;
 import com.ghostipedia.cosmiccore.common.network.packet.SyncPredictedVeinsPacket;
 import com.ghostipedia.cosmiccore.common.network.packet.SyncTimeBarPacket;
 import com.ghostipedia.cosmiccore.common.network.packet.SyncWirelessPDAHudPacket;
+import com.ghostipedia.cosmiccore.common.vitae.SpawnerMobControl;
 
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.server.level.ServerPlayer;
@@ -62,6 +63,8 @@ public class CCoreNetwork {
     public static void registerPayloads(RegisterPayloadHandlersEvent event) {
         PayloadRegistrar registrar = event.registrar(PROTOCOL_VERSION);
         registrar.playToClient(AeroponicsCrops.Sync.TYPE, AeroponicsCrops.Sync.CODEC,
+                (packet, context) -> packet.accept());
+        registrar.playToClient(SpawnerMobControl.Sync.TYPE, SpawnerMobControl.Sync.CODEC,
                 (packet, context) -> packet.accept());
         com.ghostipedia.cosmiccore.common.network.packet.OrreryPackets.register(registrar);
         registrar.playToServer(LeylinePrefabRequestPacket.TYPE, LeylinePrefabRequestPacket.CODEC,

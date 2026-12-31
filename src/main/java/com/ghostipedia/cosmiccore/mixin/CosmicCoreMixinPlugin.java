@@ -57,7 +57,6 @@ public class CosmicCoreMixinPlugin implements IMixinConfigPlugin {
                 Map.entry(".qualityfood.", QUALITY_FOOD_MARKER),
                 Map.entry(".gtfix.kjs.", "dev/latvian/mods/kubejs/registry/RegistryEventHandler.class"),
                 Map.entry(".apothic.", "dev/shadowsoffire/apothic_attributes/api/ALCombatRules.class"),
-                Map.entry(".apothicspawners.", "dev/shadowsoffire/apothic_spawners/block/ApothSpawnerTile.class"),
                 Map.entry(".apothicenchanting.", "dev/shadowsoffire/apothic_enchanting/objects/EnderLeadItem.class"),
                 Map.entry(".emi.", "dev/emi/emi/api/EmiApi.class"),
                 Map.entry(".ae2.", "appeng/integration/modules/itemlists/EncodingHelper.class"),

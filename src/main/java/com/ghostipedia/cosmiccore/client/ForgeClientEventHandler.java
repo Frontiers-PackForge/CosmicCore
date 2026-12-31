@@ -12,6 +12,7 @@ import com.ghostipedia.cosmiccore.common.block.AeroponicsCropHolderBlock.Seedlin
 import com.ghostipedia.cosmiccore.common.compat.effortlessbuilding.EffortlessBuildingAE2Bridge;
 import com.ghostipedia.cosmiccore.common.machine.multiblock.multi.AeroponicsCrops;
 import com.ghostipedia.cosmiccore.common.machine.multiblock.multi.AeroponicsTower;
+import com.ghostipedia.cosmiccore.common.vitae.SpawnerMobControl;
 
 import com.gregtechceu.gtceu.api.capability.GTCapabilityHelper;
 import com.gregtechceu.gtceu.api.item.armor.ArmorUtils;
@@ -71,6 +72,16 @@ public class ForgeClientEventHandler {
     }
 
     @SubscribeEvent
+    public static void onSpawnerTooltip(ItemTooltipEvent event) {
+        if (SpawnerMobControl.showsDropCurse(event.getItemStack())) {
+            event.getToolTip().add(Component.translatable("tooltip.cosmiccore.drop_curse")
+                    .withStyle(ChatFormatting.DARK_PURPLE));
+            event.getToolTip().add(Component.translatable("tooltip.cosmiccore.drop_curse.description")
+                    .withStyle(ChatFormatting.GRAY));
+        }
+    }
+
+    @SubscribeEvent
     public static void onAeroponicsPlantTooltip(ItemTooltipEvent event) {
         if (event.getItemStack().is(GTItems.COVER_ENDER_ITEM_LINK.get()) ||
                 event.getItemStack().is(GTItems.COVER_ENDER_FLUID_LINK.get())) {
@@ -120,6 +131,7 @@ public class ForgeClientEventHandler {
     @SubscribeEvent
     public static void onLoggingOut(ClientPlayerNetworkEvent.LoggingOut event) {
         AeroponicsCrops.clearClientCatalog();
+        SpawnerMobControl.clearClientCurse();
         EffortlessBuildingAE2Bridge.clearClientCache();
         FoundryCampusClientState.clear();
         ClientDeedCache.clear();

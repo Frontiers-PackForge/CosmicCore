@@ -3497,6 +3497,8 @@
     "tooltip.cosmiccore.asteroid_chip.tier": "Acquisition Tier: %s",
     "tooltip.cosmiccore.asteroid_chip.type": "Type: %s",
     "tooltip.cosmiccore.asteroid_chip.unprogrammed": "Unprogrammed — no target data",
+    "tooltip.cosmiccore.drop_curse": "Drop Curse",
+    "tooltip.cosmiccore.drop_curse.description": "Some drops are blocked when a spawner creates this mob.",
     "tooltip.cosmiccore.ember_hatch.capacity": "§cMax Ember capacity§f:§6 %s",
     "tooltip.cosmiccore.ember_hatch.consumption": "§cMax Ember Consumption§f:§6 %s",
     "tooltip.cosmiccore.quintessentia_hatch.limit": "§cAtomic Quintessentia Limit§f:§6 %s",

@@ -156,8 +156,6 @@
     "gttweak.ender.DeprecatedEnderLinkMixin",
     "qualityfood.QualityFoodAcquisitionMixin",
     "qualityfood.QualityFoodCookingMixin",
-    "apothicspawners.ApothSpawnerEntityPolicyMixin",
-    "apothicspawners.YeetCapturingMixin",
     "apothicenchanting.EnderLeadPolicyMixin",
     "FiniteAbsorptionMixin",
     "FiniteSavedHealthMixin",

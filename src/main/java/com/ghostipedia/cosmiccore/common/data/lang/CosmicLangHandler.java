@@ -1227,6 +1227,9 @@ public class CosmicLangHandler {
         provider.add("cosmiccore.vitae_campus.recipe.anima", "Anima Input: %s");
         provider.add("cosmiccore.vitae_campus.recipe.spiritus", "Spiritus Input: %s");
         provider.add("tooltip.cosmiccore.spawner_hatch", "Holds one attuned Ender IO Powered Spawner as a blueprint");
+        provider.add("tooltip.cosmiccore.drop_curse", "Drop Curse");
+        provider.add("tooltip.cosmiccore.drop_curse.description",
+                "Some drops are blocked when a spawner creates this mob.");
         provider.add("tooltip.cosmiccore.ember_hatch.consumption", "§cMax Ember Consumption§f:§6 %s");
         provider.add("tooltip.cosmiccore.ember_hatch.capacity", "§cMax Ember capacity§f:§6 %s");
         provider.add("tooltip.cosmiccore.thermia_hatch_limit", "§cTemp. Limit: %sK");

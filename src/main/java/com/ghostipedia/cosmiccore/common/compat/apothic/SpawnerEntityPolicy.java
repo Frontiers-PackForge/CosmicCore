@@ -1,41 +1,28 @@
 package com.ghostipedia.cosmiccore.common.compat.apothic;
 
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.resources.ResourceLocation;
+
+import java.util.Set;
 
 public final class SpawnerEntityPolicy {
 
     private SpawnerEntityPolicy() {}
 
-    public static CompoundTag sanitize(CompoundTag original) {
-        boolean reset = containsModdedEntity(original.getCompound("SpawnData").getCompound("entity"));
-        for (Tag entry : original.getList("SpawnPotentials", Tag.TAG_COMPOUND)) {
-            reset |= containsModdedEntity(((CompoundTag) entry).getCompound("data").getCompound("entity"));
+    public static boolean hasDropCurse(CompoundTag spawner, Set<ResourceLocation> affected) {
+        if (matches(spawner.getCompound("SpawnData").getCompound("entity"), affected)) return true;
+        for (Tag entry : spawner.getList("SpawnPotentials", Tag.TAG_COMPOUND)) {
+            if (matches(((CompoundTag) entry).getCompound("data").getCompound("entity"), affected)) return true;
         }
-        if (!reset) return original;
-
-        CompoundTag result = original.copy();
-        CompoundTag entity = new CompoundTag();
-        entity.putString("id", "minecraft:pig");
-        CompoundTag data = new CompoundTag();
-        data.put("entity", entity);
-        result.put("SpawnData", data);
-        CompoundTag potential = new CompoundTag();
-        potential.putInt("weight", 1);
-        potential.put("data", data.copy());
-        ListTag potentials = new ListTag();
-        potentials.add(potential);
-        result.put("SpawnPotentials", potentials);
-        return result;
+        return false;
     }
 
-    private static boolean containsModdedEntity(CompoundTag entity) {
+    private static boolean matches(CompoundTag entity, Set<ResourceLocation> affected) {
         ResourceLocation id = ResourceLocation.tryParse(entity.getString("id"));
-        if (id != null && !id.getNamespace().equals("minecraft")) return true;
+        if (id != null && affected.contains(id)) return true;
         for (Tag passenger : entity.getList("Passengers", Tag.TAG_COMPOUND)) {
-            if (containsModdedEntity((CompoundTag) passenger)) return true;
+            if (matches((CompoundTag) passenger, affected)) return true;
         }
         return false;
     }
