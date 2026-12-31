@@ -157,6 +157,7 @@ public class CosmicLangHandler {
         provider.add("gtceu.key.enable_boots", "Enable Boosted Jump");
         provider.add("gtceu.key.armor_charging", "Armor Charging to Inventory Toggle");
         provider.add("gtceu.key.enable_step_assist", "Enable StepAssist");
+        provider.add("cosmiccore.armor.module_requires_power", "%s requires power for its bonus to apply.");
         provider.add("cosmiccore.armor.legacy_air_supplier",
                 "Retired air supplier. Remove it in the Equipment Foundry to reclaim, but it cannot be installed again.");
         provider.add("cosmiccore.armor.legacy_fluid_storage",

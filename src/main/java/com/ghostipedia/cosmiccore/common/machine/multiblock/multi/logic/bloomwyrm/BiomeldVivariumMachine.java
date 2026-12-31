@@ -8,6 +8,7 @@ import com.ghostipedia.cosmiccore.api.machine.trait.NotifiableSoulContainer;
 import com.ghostipedia.cosmiccore.api.recipe.ingredient.SoulStack;
 import com.ghostipedia.cosmiccore.common.machine.multiblock.LinkedMultiblockHelper;
 import com.ghostipedia.cosmiccore.common.machine.multiblock.part.SpawnerHatchPartMachine;
+import com.ghostipedia.cosmiccore.common.power.MultiblockRecipeTierBoost;
 import com.ghostipedia.cosmiccore.common.vitae.CultivationProfile;
 import com.ghostipedia.cosmiccore.common.vitae.CultivationProfileManager;
 import com.ghostipedia.cosmiccore.common.vitae.EnderIOSpawnerResolver;
@@ -107,9 +108,7 @@ public final class BiomeldVivariumMachine extends WorkableElectricMultiblockMach
 
     public static ModifierFunction recipeModifier(MetaMachine machine, GTRecipe recipe) {
         if (!(machine instanceof BiomeldVivariumMachine vivarium)) return ModifierFunction.NULL;
-        long voltage = vivarium.getEnergyContainer().getHighestInputVoltage();
-        if (recipe.getInputEUt().voltage() > voltage) return ModifierFunction.NULL;
-        return original -> VivariumYieldOverclock.apply(original, voltage);
+        return VivariumYieldOverclock.modifier(recipe, MultiblockRecipeTierBoost.evaluate(vivarium, false));
     }
 
     public Mode getMode() {

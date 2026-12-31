@@ -392,6 +392,7 @@
     "cosmiccore.armor.legacy_air_supplier": "Retired air supplier. Remove it in the Equipment Foundry to reclaim, but it cannot be installed again.",
     "cosmiccore.armor.legacy_fluid_contents": "Recoverable contents: %s mB of %s",
     "cosmiccore.armor.legacy_fluid_storage": "Retired armor tank. Remove it in the Equipment Foundry to reclaim, but it cannot be installed again.",
+    "cosmiccore.armor.module_requires_power": "%s requires power for its bonus to apply.",
     "cosmiccore.armor.sanguinewarptech.hud.LP": "§4Life Force: §c%s",
     "cosmiccore.armor.sanguinewarptech.hud.shieldstate": "Sanguine Shield: %s",
     "cosmiccore.armor.sanguinewarptech.message.death_defiance": "Your sanguine armor protected you from death!",

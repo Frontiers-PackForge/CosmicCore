@@ -13,16 +13,23 @@ import com.ghostipedia.cosmiccore.common.compat.effortlessbuilding.EffortlessBui
 import com.ghostipedia.cosmiccore.common.machine.multiblock.multi.AeroponicsCrops;
 import com.ghostipedia.cosmiccore.common.machine.multiblock.multi.AeroponicsTower;
 
+import com.gregtechceu.gtceu.api.capability.GTCapabilityHelper;
+import com.gregtechceu.gtceu.api.item.armor.ArmorUtils;
+import com.gregtechceu.gtceu.api.item.module.ModuleContext;
+import com.gregtechceu.gtceu.api.item.module.TieredAttributeItemModule;
 import com.gregtechceu.gtceu.common.data.GTItems;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.FogRenderer;
 import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.ItemStack;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.client.event.AddAttributeTooltipsEvent;
 import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
+import net.neoforged.neoforge.client.event.GatherSkippedAttributeTooltipsEvent;
 import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
 import net.neoforged.neoforge.client.event.ViewportEvent;
 import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
@@ -31,9 +38,37 @@ import net.neoforged.neoforge.event.level.LevelEvent;
 import brachy.modularui.utils.RegistryAccessContainer;
 import com.mojang.blaze3d.shaders.FogShape;
 
+import java.util.function.Consumer;
+
 @SuppressWarnings("unused")
 @EventBusSubscriber(modid = CosmicCore.MOD_ID, bus = EventBusSubscriber.Bus.GAME, value = Dist.CLIENT)
 public class ForgeClientEventHandler {
+
+    @SubscribeEvent
+    public static void onGatherSkippedAttributeTooltips(GatherSkippedAttributeTooltipsEvent event) {
+        forEachUnpoweredAttributeModule(event.getStack(), context -> event.skipId(context.getModule().getId()));
+    }
+
+    @SubscribeEvent
+    public static void onAddAttributeTooltips(AddAttributeTooltipsEvent event) {
+        if (!event.shouldShow()) return;
+        forEachUnpoweredAttributeModule(event.getStack(), context -> event.addTooltipLines(
+                Component
+                        .translatable("cosmiccore.armor.module_requires_power",
+                                context.getModule().getDisplayName(context))
+                        .withStyle(ChatFormatting.GRAY)));
+    }
+
+    private static void forEachUnpoweredAttributeModule(ItemStack stack, Consumer<ModuleContext> action) {
+        var modular = GTCapabilityHelper.getModularItem(stack);
+        if (modular == null) return;
+        for (var context : modular.getAllModuleInstances()) {
+            if (!(context.getModule() instanceof TieredAttributeItemModule module) || !module.isEnabled(context))
+                continue;
+            long cost = ArmorUtils.toModuleEnergyCredits(module.getEnergyCost(context));
+            if (!ArmorUtils.useModuleEnergy(stack, cost, true)) action.accept(context);
+        }
+    }
 
     @SubscribeEvent
     public static void onAeroponicsPlantTooltip(ItemTooltipEvent event) {

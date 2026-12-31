@@ -1,13 +1,25 @@
 package com.ghostipedia.cosmiccore.common.machine.multiblock.multi.logic.bloomwyrm;
 
+import com.ghostipedia.cosmiccore.api.machine.multiblock.RecipeTierBoostState;
+
 import com.gregtechceu.gtceu.api.capability.recipe.EURecipeCapability;
 import com.gregtechceu.gtceu.api.capability.recipe.ItemRecipeCapability;
 import com.gregtechceu.gtceu.api.recipe.GTRecipe;
 import com.gregtechceu.gtceu.api.recipe.content.ContentModifier;
+import com.gregtechceu.gtceu.api.recipe.modifier.ModifierFunction;
 
 public final class VivariumYieldOverclock {
 
     private VivariumYieldOverclock() {}
+
+    static ModifierFunction modifier(GTRecipe recipe, RecipeTierBoostState power) {
+        var input = recipe.getInputEUt();
+        long packetBudget = power.maximumThroughput() / input.amperage();
+        if (input.voltage() > power.highestInputVoltage() || input.voltage() > packetBudget) {
+            return ModifierFunction.NULL;
+        }
+        return original -> apply(original, packetBudget);
+    }
 
     public static GTRecipe apply(GTRecipe original, long voltage) {
         GTRecipe result = original.copy();

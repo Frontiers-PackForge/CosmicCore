@@ -41,8 +41,8 @@ public class IndustrialFlotationPlant {
                     .where(' ', Predicates.any())
                     .where('A', blocks(LIGHTWEIGHT_DARK_STEEL_CASING.get())
                             .or(autoAbilitiesNoEnergyIn(CosmicRecipeTypes.INDUSTRIAL_FLOTATION_PLANT))
-                            .or(abilities(PartAbility.INPUT_ENERGY).setExactLimit(1))
-                            .or(abilities(PartAbility.MAINTENANCE).setExactLimit(1)))
+                            .and(abilities(PartAbility.INPUT_ENERGY).setExactLimit(1))
+                            .and(abilities(PartAbility.MAINTENANCE).setExactLimit(1)))
                     .where('B', blocks(CASING_STEEL_PIPE.get()))
                     .build())
             .model(createWorkableCasingMachineModel(
