@@ -4,6 +4,8 @@ import com.ghostipedia.cosmiccore.api.CosmicCoreAPI;
 import com.ghostipedia.cosmiccore.api.machine.feature.IStellarModuleReceiver;
 import com.ghostipedia.cosmiccore.common.data.CosmicBlocks;
 
+import com.gregtechceu.gtceu.api.GTCEuAPI;
+import com.gregtechceu.gtceu.api.GTValues;
 import com.gregtechceu.gtceu.api.machine.MetaMachine;
 import com.gregtechceu.gtceu.api.machine.multiblock.MultiblockControllerMachine;
 import com.gregtechceu.gtceu.api.multiblock.MultiPredicate;
@@ -18,6 +20,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Comparator;
 import java.util.List;
@@ -73,11 +76,16 @@ public class CosmicPredicates {
     }
 
     public static MultiPredicate powerCapacitorBatteries() {
-        return Predicates.blocks("PowerCapacitorBatteries",
+        List<Block> batteries = new ArrayList<>(List.of(
                 CosmicBlocks.LV_CAPACITOR_BATTERY.get(),
                 CosmicBlocks.MV_CAPACITOR_BATTERY.get(),
-                CosmicBlocks.HV_CAPACITOR_BATTERY.get(),
-                CosmicBlocks.EMPTY_TIER_0_CAPACITOR.get())
+                CosmicBlocks.HV_CAPACITOR_BATTERY.get()));
+        GTCEuAPI.PSS_BATTERIES.entrySet().stream()
+                .filter(entry -> entry.getKey().getTier() > GTValues.HV && entry.getKey().getCapacity() > 0)
+                .sorted(Comparator.comparingInt(entry -> entry.getKey().getTier()))
+                .forEach(entry -> batteries.add(entry.getValue().get()));
+        batteries.add(CosmicBlocks.EMPTY_TIER_0_CAPACITOR.get());
+        return Predicates.blocks("PowerCapacitorBatteries", batteries)
                 .addTooltips(Component.translatable("cosmiccore.multiblock.pattern.power_capacitor_batteries"));
     }
 

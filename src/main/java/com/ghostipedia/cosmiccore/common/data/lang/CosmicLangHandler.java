@@ -910,12 +910,12 @@ public class CosmicLangHandler {
                 "§7Can Insert and Extract from your wireless networked linked to your §aPower Substation§r");
 
         provider.addMultiLang("cosmiccore.machine.capacitor_array.tooltip",
-                "§7Local power storage for §aEarly power grids§7.",
-                "§7Stacks §f1-5§7 battery layers with §f9§7 capacitor batteries per layer.§r",
-                "§7Does not accept laser hatches, but accepts up to §a64A §7Energy/Dynamo hatches.§r");
+                "§7Local Power Storage for your early power grids.§r",
+                "§7Stacks §f1-5§7 layers of §f9§7 cells.§r",
+                "§7Accepts all energy inputs/outputs excluding Laser Hatches.§r");
         provider.add("cosmiccore.multiblock.power_capacitor.local_buffer", "Local Buffer");
         provider.add("cosmiccore.multiblock.pattern.power_capacitor_batteries",
-                "Use Empty Tier 0 or LV-HV Capacitor Batteries");
+                "Use empty capacitors or any tier of battery capacitor block.");
         provider.add("cosmiccore.block.power_capacitor.tooltip_empty",
                 "Fills an unused battery position in a Power Capacitor");
 

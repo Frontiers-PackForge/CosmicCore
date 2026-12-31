@@ -84,7 +84,7 @@ public abstract class TieredMultiblockPreviewWidgetMixin {
     abstract void cosmiccore$invokeRefreshViewWidget();
 
     @Unique
-    private final DynamicHandler cosmiccore$tierControlsHandler = new DynamicHandler();
+    private DynamicHandler cosmiccore$tierControlsHandler;
     @Unique
     private boolean cosmiccore$selectionSuppressed;
     @Unique
@@ -105,7 +105,7 @@ public abstract class TieredMultiblockPreviewWidgetMixin {
             cosmiccore$controllerPos = ((ITieredMultiblockPreview) multiblockSchemaInfo)
                     .cosmiccore$getPreviewController();
         }
-        cosmiccore$tierControlsHandler.widgetProvider(this::cosmiccore$buildTierControls);
+        cosmiccore$tierControlsHandler = new DynamicHandler().widgetProvider(this::cosmiccore$buildTierControls);
         cir.setReturnValue(Flow.col().coverChildren().child(
                 new DynamicWidget<>().coverChildren().clientOnlyHandler(cosmiccore$tierControlsHandler)));
     }
